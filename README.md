@@ -5,8 +5,6 @@
 <iframe src="https://lnkamaki.github.io/Projects/projects/clock.html" frameborder="0" style="width: 654px;
 height: 516px;"></iframe>
 
-<li><a href= "https://lnkamaki.github.io/Projects/projects/modclock.html"><span style=" font-weight: normal; font-size: 1.3em;">Mod(n) Clock</span></a></li> 
-
 # LNKmaphys
 <li><a href= "https://lnkamaki.github.io/Projects/projects/lnkmaphys.html"><span style=" font-weight: normal; font-size: 1.3em;">LNKmaphys</span></a></li> 
 
@@ -23,6 +21,8 @@ height: 516px;"></iframe>
 # Math
 
 <li><a href= "https://lnkamaki.github.io/Projects/projects/clock.html"><span style=" font-weight: normal; font-size: 1.3em;">Standard Clock</span></a></li> 
+
+<li><a href= "https://lnkamaki.github.io/Projects/projects/modclock.html"><span style=" font-weight: normal; font-size: 1.3em;">Mod(n) Clock</span></a></li> 
 
  <li><a href= "https://lnkamaki.github.io/Projects/projects/piechart.html"><span style=" font-weight: normal; font-size: 1.3em;">Gráfico de Setores</span></a></li> 
 
@@ -43,7 +43,9 @@ height: 516px;"></iframe>
 # Physics
  <li><a href= "https://lnkamaki.github.io/Projects/projects/conversor-temperatura.html"><span style=" font-weight: normal; font-size: 1.3em;">Conversor de Temperatura</span></a></li> 
  
- <li><a href= "https://lnkamaki.github.io/Projects/Simulator/case1.html"><span style=" font-weight: normal; font-size: 1.3em;">WAVE SIMULATOR</span></a></li> 
+ <li><a href= "https://lnkamaki.github.io/Projects/Simulator/case1.html"><span style=" font-weight: normal; font-size: 1.3em;">WAVE SIMULATOR CASE 1</span></a></li> 
+
+ <li><a href= "https://lnkamaki.github.io/Projects/Simulator/case2.html"><span style=" font-weight: normal; font-size: 1.3em;">WAVE SIMULATOR CASE 2</span></a></li> 
 
 <li><a href= "https://lnkamaki.github.io/Projects/projects/canv.html"><span style=" font-weight: normal; font-size: 1.3em;">Refração em prismas</span></a></li> 
 

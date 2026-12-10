@@ -5,7 +5,7 @@ function start() {
     L = 270
     beedsnumber = 60
     radius = (L/beedsnumber)/2
-    modos = 14
+    modos = 19
     ans = []
     bns = []
     beeds = []
@@ -22,7 +22,7 @@ function start() {
 
     for (n = 0; n < beedsnumber; n++) {
         if (n == 0) {
-      object = {xinf: n*radius*2, xcenter: n*radius*2 + radius, xsup: n*radius*2 + 2*radius, y: -40,ycenter: yinitial, yinf: yinitial - radius,ysup: yinitial + radius,  velocity: 0}
+      object = {xinf: n*radius*2, xcenter: n*radius*2 + radius, xsup: n*radius*2 + 2*radius, y: 0,ycenter: yinitial, yinf: yinitial - radius,ysup: yinitial + radius,  velocity: 0}
       beeds.push(object)
         }else{
             object = {xinf: n*radius*2, xcenter: n*radius*2 + radius, xsup: n*radius*2 + 2*radius, y: 0, velocity: 0}
@@ -197,6 +197,7 @@ function cos(number) {
 let an = -(2*intlimits[0].y)/(n*Math.PI)
 let bn = - (2*velocities[0])/(n*Math.PI)
 */
+/*
    gamma = -0.1
    if (i != dot) {
       intlimits[i].y = Math.exp(gamma*timer) * (intlimits[0].y*(1 - x_center/L))
@@ -204,3 +205,4 @@ let bn = - (2*velocities[0])/(n*Math.PI)
    
 let an = -(2*intlimits[0].y)/(n*Math.PI)
 let bn = - (2*velocities[0])/(n*Math.PI)
+*/
