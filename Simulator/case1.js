@@ -524,8 +524,6 @@ function makeWave2(tensao, densidade, comp, contas, mods, yin, xin) {
             return Math.exp(gamma*this.timer)
             }
 
-    
-    
     /*
     setInterval(() => {
         this.t = 0
