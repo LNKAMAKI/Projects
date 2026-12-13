@@ -120,7 +120,6 @@ function start() {
             doty = []
             if (func2 != 0) {
             //console.log('quebrou')
-            //update2()
             }
             func2 = 0
             still = true
@@ -141,7 +140,6 @@ function start() {
                 doty = []
                 if (func2 != 0) {
                 //console.log('quebrou')
-                //update2()
                 }
                 func2 = 0
             }
@@ -166,7 +164,6 @@ function start() {
         if (still == true) {
             if (func2 != 0) {
         console.log('quebrou')
-        //update2()
             }
         func2 = 0
         still = false
@@ -174,26 +171,6 @@ function start() {
         drawWave()
     }
 },0)
-
-function update2 () {
-    ans = []
-        bns = []
-        for (n = 1; n <= modos; n++) {
-            w = (n*pi*v)/L
-            an = 0
-            bn = 0
-            for (beed in beeds) {
-                y = 10 //beeds[beed].y
-                velocity = 0 //beeds[beed].velocity
-                xf = beeds[beed].xsup // limite superior
-                xi = beeds[beed].xinf // limite inferior
-                an += (2/(w*L))*velocity*(-(L/(n*pi))*(cos((n*pi*xf)/L) - cos((n*pi*xi)/L)))
-                bn += (2/L)*y*(-(L/(n*pi))*(cos((n*pi*xf)/L) - cos((n*pi*xi)/L)))
-            }
-            ans.push(an)
-            bns.push(bn)
-        }
-}
 
 // chamar update da onda
     setInterval(() => {
