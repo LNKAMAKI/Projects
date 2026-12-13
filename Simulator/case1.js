@@ -114,7 +114,9 @@ function start() {
 
     timer += 0.02
 
+    drawWave()
     // pinning condition
+    /*
      if (mousedown == true && dot != -1) {
         if (still == false || nowdot != dot) {
             doty = []
@@ -170,6 +172,7 @@ function start() {
         }
         drawWave()
     }
+    */
 },0)
 
 // chamar update da onda
