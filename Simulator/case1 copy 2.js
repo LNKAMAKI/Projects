@@ -1,5 +1,3 @@
-let nan = 1
-//let timer = 0
 let changetension = false
 let changedamping = false
 let doty = []
@@ -7,7 +5,7 @@ let nowdot = -1
 let still = false
 function start() {
     func2 = 0
-    tension = 80
+    tension = 50
     density = 0.02
     v = (Math.sqrt(tension/density))
     L = 270
@@ -23,9 +21,8 @@ function start() {
     xinitial = 15 // espaçamento horizontal
     pi = Math.PI
     dot = -1
-    gamma = -(pi * v)/L - 0.1
+    gamma = -(pi * v)/L - 0.3
     mousedown = false
-    constant = 1
     //Math.exp(gamma*t) //f()
     c = document.getElementById('canvas').getContext('2d')
     canv = document.getElementById('canvas')
@@ -35,7 +32,7 @@ function start() {
 
     for (n = 0; n < beedsnumber; n++) {
         if (0 == 0) {
-      object = {xinf: n*radius*2, xcenter: n*radius*2 + radius, xsup: n*radius*2 + 2*radius, y: 20,ycenter: yinitial, yinf: yinitial - radius,ysup: yinitial + radius,  velocity: 0}
+      object = {xinf: n*radius*2, xcenter: n*radius*2 + radius, xsup: n*radius*2 + 2*radius, y: -60,ycenter: yinitial, yinf: yinitial - radius,ysup: yinitial + radius,  velocity: 0}
       beeds.push(object)
         }else{
             object = {xinf: n*radius*2, xcenter: n*radius*2 + radius, xsup: n*radius*2 + 2*radius, y: 0, velocity: 0}
@@ -99,10 +96,10 @@ function start() {
             beeds[beed].velocity = 0
             for (n = 1; n <= modos; n++) {
         
-            wn = (((n*pi*v)/L)**2 - gamma**2)**(1/2)
-            beeds[beed].y += 10 //constant*f()*sen((n*pi*x)/L)*(ans[n - 1]*sen(wn*t) + bns[n - 1]*cos(wn*t))
-            nan = constant*f()
-            beeds[beed].velocity += 0 //constant*f()*wn*sen((n*pi*x)/L)*(ans[n - 1]*cos(wn*t) - bns[n - 1]*sen(wn*t)) +  gamma*constant*f()*sen((n*pi*x)/L)*(ans[n - 1]*sen(wn*t) + bns[n - 1]*cos(wn*t))
+            wn = (gamma**2 - ((n*pi*v)/L)**2)**(1/2)
+            beeds[beed].y += (bns[n - 1] * Math.exp((gamma + w) * t) + ans[n - 1] * Math.exp((gamma - w) * t)) * sen(n * pi * x / L)
+
+            beeds[beed].velocity += ((gamma + w) * bns[n - 1] * Math.exp((gamma + w) * t) + (gamma - w) * ans[n - 1] * Math.exp((gamma - w) * t)) * sen(n * pi * x / L) //0 
         }
     }
 
@@ -206,7 +203,6 @@ function update2 () {
             //tension += 0.1
             gamma = Number(document.getElementById('damping').value)*-1
             v = (Math.sqrt(tension/density))
-            constant = 1
             timer = 0
             t = 0
             update()
@@ -324,11 +320,6 @@ window.addEventListener('mouseup', function (event) {
 // quando o atrito muda
 function changeDamping() {
     changedamping = true
-    //constant2 = f()
-    //constant = nan
-    //timer = 0
-    //document.getElementById('par3').innerText = ': ' + + ', constant2: ' + constant2
-    //gamma = Number(document.getElementById('damping').value)*-1
 }
 
 // quando a tensão muda
