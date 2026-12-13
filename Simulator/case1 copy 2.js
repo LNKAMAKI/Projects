@@ -21,7 +21,7 @@ function start() {
     xinitial = 15 // espaçamento horizontal
     pi = Math.PI
     dot = -1
-    gamma = -(pi * v)/L - 0.3
+    gamma = -(pi * v)/L - 0.1
     mousedown = false
     //Math.exp(gamma*t) //f()
     c = document.getElementById('canvas').getContext('2d')
