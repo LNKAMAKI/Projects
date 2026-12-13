@@ -12,7 +12,7 @@ function start() {
     L = 270
     beedsnumber = 60//(L/500)*250
     radius = (L/beedsnumber)/2
-    modos = 19 //beedsnumber/4.3 
+    modos = 1 //beedsnumber/4.3 
     ans = []
     bns = []
     beeds = []
@@ -22,7 +22,7 @@ function start() {
     xinitial = 15 // espaçamento horizontal
     pi = Math.PI
     dot = -1
-    gamma = - 0.1
+    gamma = -(pi * v)/L // -0.1
     mousedown = false
     //Math.exp(gamma*t) //f()
     c = document.getElementById('canvas').getContext('2d')
@@ -31,7 +31,7 @@ function start() {
 
     for (n = 0; n < beedsnumber; n++) {
         if (0 == 0) {
-      object = {xinf: n*radius*2, xcenter: n*radius*2 + radius, xsup: n*radius*2 + 2*radius, y: 0,ycenter: yinitial, yinf: yinitial - radius,ysup: yinitial + radius,  velocity: 0}
+      object = {xinf: n*radius*2, xcenter: n*radius*2 + radius, xsup: n*radius*2 + 2*radius, y: -60,ycenter: yinitial, yinf: yinitial - radius,ysup: yinitial + radius,  velocity: 0}
       beeds.push(object)
         }else{
             object = {xinf: n*radius*2, xcenter: n*radius*2 + radius, xsup: n*radius*2 + 2*radius, y: 0, velocity: 0}
@@ -51,7 +51,7 @@ function start() {
          ans = []
          bns = []
      for (n = 1; n <= modos; n++) {
-        w = (((n*pi*v)/L)**2 - gamma**2)**(1/2) // (n*pi*v)/L cerne do bug
+        //w = (((n*pi*v)/L)**2 - gamma**2)**(1/2) // (n*pi*v)/L cerne do bug
         an = 0
         bn = 0
         for (beed in beeds) {
@@ -61,8 +61,10 @@ function start() {
             xi = beeds[beed].xinf // limite inferior
             an += (2/(L))*velocity*(-(L/(n*pi))*(cos((n*pi*xf)/L) - cos((n*pi*xi)/L)))
             bn += (2/L)*y*(-(L/(n*pi))*(cos((n*pi*xf)/L) - cos((n*pi*xi)/L)))
+            if (beed == 20)
+            console.log('adicionar a bns','y:' + y + ' , rp: ' + (-(L/(n*pi))*(cos((n*pi*xf)/L) - cos((n*pi*xi)/L))), ',  bn:' + bn)
         }
-        ans.push((an - gamma*bn)/w)
+        ans.push((an - gamma*bn))
         //document.getElementById('par4').innerText += Math.round(an) + ', '
         bns.push(bn)
         if (n == 1) {
@@ -85,8 +87,9 @@ function start() {
             for (n = 1; n <= modos; n++) {
         
             wn = (((n*pi*v)/L)**2 - gamma**2)**(1/2) // cerne do bug
-            beeds[beed].y += f()*sen((n*pi*x)/L)*(ans[n - 1]*sen(wn*t) + bns[n - 1]*cos(wn*t))
-            beeds[beed].velocity += f()*wn*sen((n*pi*x)/L)*(ans[n - 1]*cos(wn*t) - bns[n - 1]*sen(wn*t)) +  gamma*f()*sen((n*pi*x)/L)*(ans[n - 1]*sen(wn*t) + bns[n - 1]*cos(wn*t))
+            beeds[beed].y += (bns[n - 1] * t) * f() * sen(n * pi * x / L) //f()*sen((n*pi*x)/L)*(ans[n - 1]*sen(wn*t) + bns[n - 1]*cos(wn*t))
+            beeds[beed].velocity +=  f() * (bns[n - 1] + gamma * (ans[n - 1] + bns[n - 1] * t)) * sen(n * pi * x / L)  
+            //f()*wn*sen((n*pi*x)/L)*(ans[n - 1]*cos(wn*t) - bns[n - 1]*sen(wn*t)) +  gamma*f()*sen((n*pi*x)/L)*(ans[n - 1]*sen(wn*t) + bns[n - 1]*cos(wn*t))
         }
     }
 
