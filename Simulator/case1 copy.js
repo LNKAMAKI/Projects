@@ -31,10 +31,10 @@ function start() {
 
     for (n = 0; n < beedsnumber; n++) {
         if (0 == 0) {
-      object = {xinf: n*radius*2, xcenter: n*radius*2 + radius, xsup: n*radius*2 + 2*radius, y: -60,ycenter: yinitial, yinf: yinitial - radius,ysup: yinitial + radius,  velocity: 0}
+      object = {xinf: n*radius*2, xcenter: n*radius*2 + radius, xsup: n*radius*2 + 2*radius, y: -10,ycenter: yinitial, yinf: yinitial - radius,ysup: yinitial + radius,  velocity: 0}
       beeds.push(object)
         }else{
-            object = {xinf: n*radius*2, xcenter: n*radius*2 + radius, xsup: n*radius*2 + 2*radius, y: 0, velocity: 0}
+            object = {xinf: n*radius*2, xcenter: n*radius*2 + radius, xsup: n*radius*2 + 2*radius, y: 40, velocity: 0}
       beeds.push(object)
         }
     }
@@ -87,8 +87,10 @@ function start() {
             for (n = 1; n <= modos; n++) {
         
             wn = (((n*pi*v)/L)**2 - gamma**2)**(1/2) // cerne do bug
-            beeds[beed].y += (bns[n - 1] * t) * f() * sen(n * pi * x / L) //f()*sen((n*pi*x)/L)*(ans[n - 1]*sen(wn*t) + bns[n - 1]*cos(wn*t))
-            beeds[beed].velocity +=  f() * (bns[n - 1] + gamma * (ans[n - 1] + bns[n - 1] * t)) * sen(n * pi * x / L)  
+
+
+            beeds[beed].y +=  (bns[n - 1] + ans[n - 1] * t) * f() * sen(n * pi * x / L) //f()*sen((n*pi*x)/L)*(ans[n - 1]*sen(wn*t) + bns[n - 1]*cos(wn*t))
+            beeds[beed].velocity +=  f() * (ans[n - 1] - gamma * (bns[n - 1] + ans[n - 1] * t)) * sen(n * pi * x / L)
             //f()*wn*sen((n*pi*x)/L)*(ans[n - 1]*cos(wn*t) - bns[n - 1]*sen(wn*t)) +  gamma*f()*sen((n*pi*x)/L)*(ans[n - 1]*sen(wn*t) + bns[n - 1]*cos(wn*t))
         }
     }
