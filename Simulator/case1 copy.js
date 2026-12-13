@@ -1,4 +1,3 @@
-let nan = 1
 //let timer = 0
 let changetension = false
 let changedamping = false
@@ -25,7 +24,6 @@ function start() {
     dot = -1
     gamma = - 0.1
     mousedown = false
-    constant = 1
     //Math.exp(gamma*t) //f()
     c = document.getElementById('canvas').getContext('2d')
     canv = document.getElementById('canvas')
@@ -87,9 +85,8 @@ function start() {
             for (n = 1; n <= modos; n++) {
         
             wn = (((n*pi*v)/L)**2 - gamma**2)**(1/2) // cerne do bug
-            beeds[beed].y += constant*f()*sen((n*pi*x)/L)*(ans[n - 1]*sen(wn*t) + bns[n - 1]*cos(wn*t))
-            nan = constant*f()
-            beeds[beed].velocity += constant*f()*wn*sen((n*pi*x)/L)*(ans[n - 1]*cos(wn*t) - bns[n - 1]*sen(wn*t)) +  gamma*constant*f()*sen((n*pi*x)/L)*(ans[n - 1]*sen(wn*t) + bns[n - 1]*cos(wn*t))
+            beeds[beed].y += f()*sen((n*pi*x)/L)*(ans[n - 1]*sen(wn*t) + bns[n - 1]*cos(wn*t))
+            beeds[beed].velocity += f()*wn*sen((n*pi*x)/L)*(ans[n - 1]*cos(wn*t) - bns[n - 1]*sen(wn*t)) +  gamma*f()*sen((n*pi*x)/L)*(ans[n - 1]*sen(wn*t) + bns[n - 1]*cos(wn*t))
         }
     }
 
@@ -112,7 +109,6 @@ function start() {
             //tension += 0.1
             gamma = Number(document.getElementById('damping').value)*-1
             v = (Math.sqrt(tension/density))
-            constant = 1
             timer = 0
             t = 0
             update()
@@ -201,11 +197,6 @@ window.addEventListener('mouseup', function (event) {
 // quando o atrito muda
 function changeDamping() {
     changedamping = true
-    //constant2 = f()
-    //constant = nan
-    //timer = 0
-    //document.getElementById('par3').innerText = ': ' + + ', constant2: ' + constant2
-    //gamma = Number(document.getElementById('damping').value)*-1
 }
 
 // quando a tensão muda
