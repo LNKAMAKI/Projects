@@ -90,7 +90,7 @@ function start() {
 
 
             beeds[beed].y +=  (bns[n - 1] + ans[n - 1] * t) * f() * sen(n * pi * x / L) //f()*sen((n*pi*x)/L)*(ans[n - 1]*sen(wn*t) + bns[n - 1]*cos(wn*t))
-            beeds[beed].velocity +=  f() * (ans[n - 1] - gamma * (bns[n - 1] + ans[n - 1] * t)) * sen(n * pi * x / L)
+            beeds[beed].velocity +=  f() * (ans[n - 1] + gamma * (bns[n - 1] + ans[n - 1] * t)) * sen(n * pi * x / L)
             //f()*wn*sen((n*pi*x)/L)*(ans[n - 1]*cos(wn*t) - bns[n - 1]*sen(wn*t)) +  gamma*f()*sen((n*pi*x)/L)*(ans[n - 1]*sen(wn*t) + bns[n - 1]*cos(wn*t))
         }
     }
