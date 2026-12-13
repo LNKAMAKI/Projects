@@ -14,7 +14,7 @@ function start() {
     xinitial = 20 // espaçamento horizontal
     pi = Math.PI
     dot = -1
-    gamma = -0
+    gamma = -10
     mousedown = false
     c = document.getElementById('canvas').getContext('2d')
     canv = document.getElementById('canvas')
