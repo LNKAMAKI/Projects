@@ -565,18 +565,41 @@ function makeWave2(tensao, densidade, comp, contas, mods, yin, xin) {
                 this.ans = []
                 this.bns = []
             for (n = 1; n <= this.modos; n++) {
-                w = (((n*pi*this.v)/this.L)**2 - gamma**2)**(1/2)
+                switch (((n*pi*this.v)/this.L)**2 - gamma**2 > 0) {
+                        case true:
+                            w = (((n*pi*this.v)/this.L)**2 - gamma**2)**(1/2)
+                            this.casedamping = 1
+                            break
+                        case false:
+                            w = (gamma**2 - ((n*pi*this.v)/this.L)**2)**(1/2) 
+                            this.casedamping = 3
+                            break
+                    }
+
                 an =  0//-(2*this.beeds[0].velocity)/(n*pi)
                 bn = -(2*this.beeds[0].y)/(n*pi)
+                if (this.casedamping == 3) {
+                  bn += -(this.beeds[0].y)/(n*pi*w)
+                }
+
                 for (i = 0; i < this.beedsnumber; i++) {
                     y = this.beeds[i].y //beeds[Number(dot) + i].y
                     velocity = this.beeds[i].velocity //beeds[Number(dot) + i].velocity
                     xf = beeds[i].xsup // limite superior
                     xi = beeds[i].xinf // limite inferior
+                    if (this.casedamping == 1) {
                     an += (2/(this.L))*velocity*(-(this.L/(n*pi))*(cos((n*pi*xf)/this.L) - cos((n*pi*xi)/this.L)))
                     bn += (2/this.L)*y*(-(this.L/(n*pi))*(cos((n*pi*xf)/this.L) - cos((n*pi*xi)/this.L)))
+                    }else if (this.casedamping == 3) {
+                        an += (((1 / this.L)*y - 1/(w * this.L)*velocity + (gamma/(w * this.L)) * y))*(-(this.L/(n*pi))*(cos((n*pi*xf)/this.L) - cos((n*pi*xi)/this.L)))
+                        bn += (((1 / this.L)*y + 1/(w * this.L)*velocity - (gamma/(this.L * w)) * y))*(-(this.L/(n*pi))*(cos((n*pi*xf)/this.L) - cos((n*pi*xi)/this.L)))
+                    }
                 }
-                this.ans.push((an - gamma*bn)/w)
+                if (this.casedamping == 1 || this.casedamping == 2) {
+                    this.ans.push((an - gamma*bn)/w)
+                }else{
+                    this.ans.push(an)
+                }
                 this.bns.push(bn)
             }
             //}
@@ -593,10 +616,28 @@ function makeWave2(tensao, densidade, comp, contas, mods, yin, xin) {
                 
                 for (n = 1; n <= this.modos; n++) {
             
-                wn = (((n*pi*this.v)/this.L)**2 - gamma**2)**(1/2)
                 if (beed != 0) {
-                this.beeds[beed].y += this.f()*sen((n*pi*x)/this.L)*(this.ans[n - 1]*sen(wn*this.t) + this.bns[n - 1]*cos(wn*this.t))
-                this.beeds[beed].velocity += this.f()*wn*sen((n*pi*x)/this.L)*(this.ans[n - 1]*cos(wn*this.t) - this.bns[n - 1]*sen(wn*this.t)) + gamma*this.f()*sen((n*pi*x)/this.L)*(this.ans[n - 1]*sen(wn*this.t) + this.bns[n - 1]*cos(wn*this.t))
+
+                      switch (((n*pi*this.v)/this.L)**2 - gamma**2 > 0) {
+                        case true:
+                            wn = (((n*pi*this.v)/this.L)**2 - gamma**2)**(1/2)
+                            this.casedamping = 1
+                            break
+                        case false:
+                            wn = (gamma**2 - ((n*pi*this.v)/this.L)**2)**(1/2) 
+                            this.casedamping = 3
+                            break
+                    }
+
+                    if (this.casedamping == 1) {
+                      this.beeds[beed].y += this.f()*sen((n*pi*x)/this.L)*(this.ans[n - 1]*sen(wn*this.t) + this.bns[n - 1]*cos(wn*this.t))
+                      this.beeds[beed].velocity += this.f()*wn*sen((n*pi*x)/this.L)*(this.ans[n - 1]*cos(wn*this.t) - this.bns[n - 1]*sen(wn*this.t)) + gamma*f()*sen((n*pi*x)/this.L)*(this.ans[n - 1]*sen(wn*this.t) + this.bns[n - 1]*cos(wn*this.t))
+
+                    }else if (this.casedamping == 3) {
+                        this.beeds[beed].y += (this.bns[n - 1] * Math.exp((gamma + wn) * this.t) + this.ans[n - 1] * Math.exp((gamma - wn) * this.t)) * sen(n * pi * x / this.L)
+
+                        this.beeds[beed].velocity += ((gamma + wn) * this.bns[n - 1] * Math.exp((gamma + wn) * this.t) + (gamma - wn) * this.ans[n - 1] * Math.exp((gamma - wn) * this.t)) * sen(n * pi * x / this.L)
+                    }
                 }
 
                 }
