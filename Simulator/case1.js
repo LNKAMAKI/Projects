@@ -53,7 +53,18 @@ function start() {
          ans = []
          bns = []
      for (n = 1; n <= modos; n++) {
-        w = (((n*pi*v)/L)**2 - gamma**2)**(1/2) // (n*pi*v)/L
+        casedamping = 1
+        switch (((n*pi*v)/L)**2 - gamma**2 > 0) {
+            case true:
+                w = (((n*pi*v)/L)**2 - gamma**2)**(1/2)
+                casedamping = 1
+                break
+            case false:
+                w = (gamma**2 - ((n*pi*v)/L)**2)**(1/2) 
+                casedamping = 3
+                break
+        }
+       
         an = 0
         bn = 0
         for (beed in beeds) {
@@ -61,10 +72,19 @@ function start() {
             velocity = beeds[beed].velocity
             xf = beeds[beed].xsup // limite superior
             xi = beeds[beed].xinf // limite inferior
-            an += (2/(L))*velocity*(-(L/(n*pi))*(cos((n*pi*xf)/L) - cos((n*pi*xi)/L)))
-            bn += (2/L)*y*(-(L/(n*pi))*(cos((n*pi*xf)/L) - cos((n*pi*xi)/L)))
+            if (casedamping == 1) {
+                an += (2/(L))*velocity*(-(L/(n*pi))*(cos((n*pi*xf)/L) - cos((n*pi*xi)/L)))
+                bn += (2/L)*y*(-(L/(n*pi))*(cos((n*pi*xf)/L) - cos((n*pi*xi)/L)))
+            }else if (casedamping == 3) {
+                an += (((1 / L)*y - 1/(w * L)*velocity + (gamma/(w * L)) * y))*(-(L/(n*pi))*(cos((n*pi*xf)/L) - cos((n*pi*xi)/L)))
+                bn += (((1 / L)*y + 1/(w * L)*velocity - (gamma/(L * w)) * y))*(-(L/(n*pi))*(cos((n*pi*xf)/L) - cos((n*pi*xi)/L)))
+            }
         }
-        ans.push((an - gamma*bn)/w)
+        if (casedamping == 1 || casedamping == 2) {
+         ans.push((an - gamma*bn)/w)
+        }else{
+         ans.push(an)
+        }
         //document.getElementById('par4').innerText += Math.round(an) + ', '
         bns.push(bn)
         if (n == 1) {
@@ -78,6 +98,10 @@ function start() {
     // determinar y + pinning condition + drawWave
     setInterval( () => {
         
+        this.document.getElementById('par1').innerText = 'wn: ' + (pi * v)/L 
+        this.document.getElementById('par2').innerText = ' gamma: ' + gamma
+        this.document.getElementById('par3').innerText = ' caso: ' + casedamping
+
         t += 0.018
         //c.clearRect(0, 0, 300, 150)
         for (beed in beeds) {
@@ -95,10 +119,28 @@ function start() {
             beeds[beed].velocity = 0
             for (n = 1; n <= modos; n++) {
         
-            wn = (((n*pi*v)/L)**2 - gamma**2)**(1/2)
-            beeds[beed].y += constant*f()*sen((n*pi*x)/L)*(ans[n - 1]*sen(wn*t) + bns[n - 1]*cos(wn*t))
-            nan = constant*f()
-            beeds[beed].velocity += constant*f()*wn*sen((n*pi*x)/L)*(ans[n - 1]*cos(wn*t) - bns[n - 1]*sen(wn*t)) +  gamma*constant*f()*sen((n*pi*x)/L)*(ans[n - 1]*sen(wn*t) + bns[n - 1]*cos(wn*t))
+            switch (((n*pi*v)/L)**2 - gamma**2 > 0) {
+            case true:
+                wn = (((n*pi*v)/L)**2 - gamma**2)**(1/2)
+                casedamping = 1
+                break
+            case false:
+                wn = (gamma**2 - ((n*pi*v)/L)**2)**(1/2) 
+                casedamping = 3
+                break
+        }
+       
+            if (casedamping == 1) {
+                beeds[beed].y += constant*f()*sen((n*pi*x)/L)*(ans[n - 1]*sen(wn*t) + bns[n - 1]*cos(wn*t))
+                
+                beeds[beed].velocity += constant*f()*wn*sen((n*pi*x)/L)*(ans[n - 1]*cos(wn*t) - bns[n - 1]*sen(wn*t)) +  gamma*constant*f()*sen((n*pi*x)/L)*(ans[n - 1]*sen(wn*t) + bns[n - 1]*cos(wn*t))
+
+            }else if (casedamping == 3) {
+                 beeds[beed].y += (bns[n - 1] * Math.exp((gamma + wn) * t) + ans[n - 1] * Math.exp((gamma - wn) * t)) * sen(n * pi * x / L)
+
+                 beeds[beed].velocity += ((gamma + wn) * bns[n - 1] * Math.exp((gamma + wn) * t) + (gamma - wn) * ans[n - 1] * Math.exp((gamma - wn) * t)) * sen(n * pi * x / L)
+            }
+       
         }
     }
 
