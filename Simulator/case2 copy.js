@@ -23,7 +23,7 @@ function start() {
     xinitial = 15 // espaçamento horizontal
     pi = Math.PI
     dot = -1
-    gamma = -0.1
+    gamma = -0
     mousedown = false
     constant = 1
     //Math.exp(gamma*t) //f()
@@ -65,8 +65,14 @@ function start() {
                 break
         }
        
-        an = 0
-        bn = 0
+         if (this.casedamping == 1) {
+                an = -(2*beeds[0].velocity)/(n*pi)
+                bn = -(2*beeds[0].y)/(n*pi)
+        }else if (this.casedamping == 3) {
+                bn = -(this.beeds[0].y)/(n*pi) + (this.beeds[0].y*gamma)/(n*pi*w)
+                an = -(this.beeds[0].y)/(n*pi) - (this.beeds[0].y*gamma)/(n*pi*w)
+        }
+
         for (beed in beeds) {
             y = beeds[beed].y
             velocity = beeds[beed].velocity
@@ -114,9 +120,9 @@ function start() {
       //document.getElementById('par2').innerText = 'timer: ' + timer
       //document.getElementById('par3').innerText = 't: ' + t + ' tension: ' + tension
       
-            if (beed != dot) {
-            beeds[beed].y = 0
-            beeds[beed].velocity = 0
+            if (beed != 0) {
+            this.beeds[beed].y = this.beeds[0].y*(1 - x/this.L)
+            this.beeds[beed].velocity = this.beeds[0].velocity*(1 - x/this.L)
             for (n = 1; n <= modos; n++) {
         
             switch (((n*pi*v)/L)**2 - gamma**2 > 0) {
@@ -156,10 +162,10 @@ function start() {
 
     timer += 0.02
 
-    //drawWave()
+    drawWave()
     // pinning condition
     
-    
+    /*
      if (mousedown == true && dot != -1) {
         if (still == false || nowdot != dot) {
             doty = []
@@ -215,14 +221,14 @@ function start() {
         }
         drawWave()
     }
-    
+    */
     
 },0)
 
 // chamar update da onda
     setInterval(() => {
         if ((mousedown == true && dot != -1) || changetension == true || changedamping == true) {
-            //beeds[dot].y = mousey - yinitial
+            beeds[dot].y = mousey - yinitial
             //tension += 0.1
             gamma = Number(document.getElementById('damping').value)*-1
             v = (Math.sqrt(tension/density))
@@ -316,17 +322,19 @@ window.addEventListener('mousemove', function (event) {
 
 //this.document.getElementById('par3').innerText = 'mousey: ' + mousey
 
+/*
  if (mousedown == true && dot != -1) {
  beeds[dot].y = mousey - yinitial
    
  }else{
     dot = -1
  }
+    */
   
  for (beed in beeds) {
    if (mousedown == true && mousex < beeds[beed].xsup + xinitial && mousex > beeds[beed].xinf + xinitial && mousey2 < beeds[beed].ysup && mousey2 > beeds[beed].yinf && beed == 0 && beed < beedsnumber - 5) {
          dot = beed
-         beeds[beed].y = mousey - yinitial
+         //beeds[beed].y = mousey - yinitial
    }
  }
  

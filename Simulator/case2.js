@@ -14,7 +14,7 @@ function start() {
     xinitial = 20 // espaçamento horizontal
     pi = Math.PI
     dot = -1
-    gamma = -10
+    gamma = -0
     mousedown = false
     c = document.getElementById('canvas').getContext('2d')
     canv = document.getElementById('canvas')
@@ -196,8 +196,8 @@ function cos(number) {
    
 let an = -(2*intlimits[0].y)/(n*Math.PI)
 let bn = - (2*velocities[0])/(n*Math.PI)
-
-
+*/
+/*
    gamma = -0.1
    if (i != dot) {
       intlimits[i].y = Math.exp(gamma*timer) * (intlimits[0].y*(1 - x_center/L))
@@ -206,4 +206,3 @@ let bn = - (2*velocities[0])/(n*Math.PI)
 let an = -(2*intlimits[0].y)/(n*Math.PI)
 let bn = - (2*velocities[0])/(n*Math.PI)
 */
-
