@@ -425,10 +425,13 @@ function makeWave(tensao, densidade, comp, contas, mods, yin, xin) {
                     }
 
                 //w = (((n*pi*this.v)/this.L)**2 - gamma**2)**(1/2) // tem q remover isso aqui
-                an =  0//-(2*this.beeds[0].velocity)/(n*pi)
+                //-(2*this.beeds[0].velocity)/(n*pi)
+                if (this.casedamping == 1) {
+                an =  0
                 bn = -(2*this.beeds[0].y)/(n*pi)
-                if (this.casedamping == 3) {
-                  bn += -(this.beeds[0].y)/(n*pi*w)
+                }else if (this.casedamping == 3) {
+                  bn = -(this.beeds[0].y)/(n*pi) + (this.beeds[0].y*gamma)/(n*pi*w)
+                  an = -(this.beeds[0].y)/(n*pi) - (this.beeds[0].y*gamma)/(n*pi*w)
                 }
                 for (i = 0; i < this.beedsnumber; i++) {
                     y = this.beeds[i].y //beeds[Number(dot) + i].y
@@ -576,10 +579,20 @@ function makeWave2(tensao, densidade, comp, contas, mods, yin, xin) {
                             break
                     }
 
+                /*
                 an =  0//-(2*this.beeds[0].velocity)/(n*pi)
                 bn = -(2*this.beeds[0].y)/(n*pi)
                 if (this.casedamping == 3) {
-                  bn += -(this.beeds[0].y)/(n*pi*w)
+                  //bn += -(this.beeds[0].y)/(n*pi*w)
+                }
+                */
+
+                if (this.casedamping == 1) {
+                  an =  0
+                  bn = -(2*this.beeds[0].y)/(n*pi)
+                }else if (this.casedamping == 3) {
+                  bn = -(this.beeds[0].y)/(n*pi) + (this.beeds[0].y*gamma)/(n*pi*w)
+                  an = -(this.beeds[0].y)/(n*pi) - (this.beeds[0].y*gamma)/(n*pi*w)
                 }
 
                 for (i = 0; i < this.beedsnumber; i++) {
@@ -638,6 +651,7 @@ function makeWave2(tensao, densidade, comp, contas, mods, yin, xin) {
 
                         this.beeds[beed].velocity += ((gamma + wn) * this.bns[n - 1] * Math.exp((gamma + wn) * this.t) + (gamma - wn) * this.ans[n - 1] * Math.exp((gamma - wn) * this.t)) * sen(n * pi * x / this.L)
                     }
+
                 }
 
                 }

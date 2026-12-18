@@ -61,8 +61,6 @@ function start() {
             xi = beeds[beed].xinf // limite inferior
             an += (2/(L))*velocity*(-(L/(n*pi))*(cos((n*pi*xf)/L) - cos((n*pi*xi)/L)))
             bn += (2/L)*y*(-(L/(n*pi))*(cos((n*pi*xf)/L) - cos((n*pi*xi)/L)))
-            if (beed == 20)
-            console.log('adicionar a bns','y:' + y + ' , rp: ' + (-(L/(n*pi))*(cos((n*pi*xf)/L) - cos((n*pi*xi)/L))), ',  bn:' + bn)
         }
         ans.push((an - gamma*bn))
         //document.getElementById('par4').innerText += Math.round(an) + ', '
@@ -78,6 +76,9 @@ function start() {
     // determinar y + pinning condition + drawWave
     setInterval( () => {
         
+        this.document.getElementById('par1').innerText = 'wn: ' + (pi * v)/L 
+        this.document.getElementById('par2').innerText = ' gamma: ' + gamma
+
         t += 0.018
         for (beed in beeds) {
         x = beeds[beed].xcenter
@@ -112,7 +113,7 @@ function start() {
         if ((mousedown == true && dot != -1) || changetension == true || changedamping == true) {
             //beeds[dot].y = mousey - yinitial
             //tension += 0.1
-            gamma = Number(document.getElementById('damping').value)*-1
+            //gamma = Number(document.getElementById('damping').value)*-1
             v = (Math.sqrt(tension/density))
             timer = 0
             t = 0
