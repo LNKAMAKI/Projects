@@ -13,7 +13,7 @@ function start() {
     L = 270
     beedsnumber = 60//(L/500)*250
     radius = (L/beedsnumber)/2
-    modos = 19 //beedsnumber/4.3 
+    modos = beedsnumber/4.3 
     ans = []
     bns = []
     beeds = []
