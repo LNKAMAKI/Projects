@@ -8,7 +8,7 @@ let still = false
 function start() {
     func2 = 0
     tension = 80
-    density = 0.02
+    density = 0.015
     v = (Math.sqrt(tension/density))
     L = 270
     beedsnumber = 60//(L/500)*250
@@ -121,7 +121,7 @@ function start() {
         this.document.getElementById('par2').innerText = ' gamma: ' + gamma
         this.document.getElementById('par3').innerText = ' caso: ' + casedamping
 
-        t += 0.01
+        t += 0.018
         //c.clearRect(0, 0, 300, 150)
         for (beed in beeds) {
         x = beeds[beed].xcenter
@@ -325,11 +325,11 @@ window.addEventListener('mousemove', function (event) {
  alt = ((event.y)/cHeight)*150 // alt = com limites de y inclusos
  alt2 = ((event.y)/cHeight)*150 // alt2 = sem limites de y inclusos
  mousex = ((event.x - (bodyWidth - cWidth)/2)/cWidth)*300 // mousex dentro das coordenadas do canva
- if (alt >= 50 && alt <= 100) {
- } else if (alt < 40) {
-  alt = 40
- }else if (alt > 110){
-  alt = 110
+ if (alt >= 50 && alt <= 120) {
+ } else if (alt < 50) {
+  alt = 50
+ }else if (alt > 120){
+  alt = 120
  }
  mousey = alt + 65.5 - yinitial // 65.5 - referente ao padding superior
  mousey2 = alt2 + 65.5 - yinitial
