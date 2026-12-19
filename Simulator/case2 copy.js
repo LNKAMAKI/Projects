@@ -1,5 +1,6 @@
 let nan = 1
 //let timer = 0
+mousey = 0
 let changetension = false
 let changedamping = false
 let doty = []
@@ -8,10 +9,10 @@ let still = false
 function start() {
     func2 = 0
     tension = 80
-    density = 0.015
+    density = 0.018
     v = (Math.sqrt(tension/density))
     L = 270
-    beedsnumber = 60//(L/500)*250
+    beedsnumber = 90//(L/500)*250
     radius = (L/beedsnumber)/2
     modos = beedsnumber/4.3 
     ans = []
@@ -103,7 +104,17 @@ function start() {
     // determinar y + pinning condition + drawWave
     setInterval( () => {
 
-         if ((mousedown == true && dot != -1) || changetension == true || changedamping == true) {
+        if (doty.length == 0) {
+                doty.push(mousey)
+            }else if (doty[doty.length - 1] != mousey) {
+                doty = [mousey]
+            }else {
+                doty.push(mousey)
+            }
+
+         if ((mousedown == true && dot != -1)) {
+            if (doty.length == 1) {
+            console.log('doty',doty.length)
             if (dot != -1) {
             beeds[dot].y = mousey - yinitial
             }
@@ -116,6 +127,23 @@ function start() {
             changetension = false
             changedamping = false
         }
+        }
+
+         if (changetension == true || changedamping == true) {
+            console.log('doty',doty.length)
+            if (dot != -1) {
+            beeds[dot].y = mousey - yinitial
+            }
+            //tension += 0.1
+            gamma = Number(document.getElementById('damping').value)*-1
+            v = (Math.sqrt(tension/density))
+            timer = 0
+            t = 0
+            update()
+            changetension = false
+            changedamping = false
+        }
+
 
         this.document.getElementById('par1').innerText = 'wn: ' + (pi * v)/L 
         this.document.getElementById('par2').innerText = ' gamma: ' + gamma
@@ -233,6 +261,7 @@ function start() {
         drawWave()
     }
     */
+    
     
 },0)
 
