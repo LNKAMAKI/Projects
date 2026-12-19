@@ -9,10 +9,10 @@ let still = false
 function start() {
     func2 = 0
     tension = 80
-    density = 0.018
+    density = 0.02
     v = (Math.sqrt(tension/density))
     L = 270
-    beedsnumber = 90//(L/500)*250
+    beedsnumber = 60//(L/500)*250
     radius = (L/beedsnumber)/2
     modos = beedsnumber/4.3 
     ans = []
@@ -263,7 +263,7 @@ function start() {
     */
     
     
-},0)
+},5)
 
 // chamar update da onda
 /*
