@@ -102,12 +102,26 @@ function start() {
     
     // determinar y + pinning condition + drawWave
     setInterval( () => {
-        
+
+         if ((mousedown == true && dot != -1) || changetension == true || changedamping == true) {
+            if (dot != -1) {
+            beeds[dot].y = mousey - yinitial
+            }
+            //tension += 0.1
+            gamma = Number(document.getElementById('damping').value)*-1
+            v = (Math.sqrt(tension/density))
+            timer = 0
+            t = 0
+            update()
+            changetension = false
+            changedamping = false
+        }
+
         this.document.getElementById('par1').innerText = 'wn: ' + (pi * v)/L 
         this.document.getElementById('par2').innerText = ' gamma: ' + gamma
         this.document.getElementById('par3').innerText = ' caso: ' + casedamping
 
-        t += 0.018
+        t += 0.01
         //c.clearRect(0, 0, 300, 150)
         for (beed in beeds) {
         x = beeds[beed].xcenter
@@ -117,7 +131,7 @@ function start() {
       // if (beed != dot) { 
       //document.getElementById('par1').innerText = 
       //document.getElementById('par2').innerText = 'timer: ' + timer
-      //document.getElementById('par3').innerText = 't: ' + t + ' tension: ' + tension
+      document.getElementById('par3').innerText = 't: ' + t + ' tension: ' + tension
       
             if (beed != 0) {
             this.beeds[beed].y = this.beeds[0].y*(1 - x/this.L)
@@ -137,12 +151,10 @@ function start() {
        
             if (casedamping == 1) {
                 beeds[beed].y += f()*sen((n*pi*x)/L)*(ans[n - 1]*sen(wn*t) + bns[n - 1]*cos(wn*t))
-                
                 beeds[beed].velocity += f()*wn*sen((n*pi*x)/L)*(ans[n - 1]*cos(wn*t) - bns[n - 1]*sen(wn*t)) +  gamma*f()*sen((n*pi*x)/L)*(ans[n - 1]*sen(wn*t) + bns[n - 1]*cos(wn*t))
 
             }else if (casedamping == 3) {
                  beeds[beed].y += (bns[n - 1] * Math.exp((gamma + wn) * t) + ans[n - 1] * Math.exp((gamma - wn) * t)) * sen(n * pi * x / L)
-
                  beeds[beed].velocity += ((gamma + wn) * bns[n - 1] * Math.exp((gamma + wn) * t) + (gamma - wn) * ans[n - 1] * Math.exp((gamma - wn) * t)) * sen(n * pi * x / L)
             }
        
@@ -159,7 +171,7 @@ function start() {
     //document.getElementById('par2').innerText =  'mousedown: ' + mousedown
 
 
-    timer += 0.02
+    timer += 0.01
 
     drawWave()
     // pinning condition
@@ -225,9 +237,12 @@ function start() {
 },0)
 
 // chamar update da onda
+/*
     setInterval(() => {
         if ((mousedown == true && dot != -1) || changetension == true || changedamping == true) {
+            if (dot != -1) {
             beeds[dot].y = mousey - yinitial
+            }
             //tension += 0.1
             gamma = Number(document.getElementById('damping').value)*-1
             v = (Math.sqrt(tension/density))
@@ -239,6 +254,7 @@ function start() {
         }
         //this.document.getElementById('par2').innerText = mousedown
     }, 0)
+    */
 
     // desenhar onda
    function drawWave() {
@@ -274,7 +290,7 @@ function start() {
         //tension = 20
         v = (Math.sqrt(tension/density))
         t = 0
-        timer = 0
+        //timer = 0
         
         ans = []
         bns = []
@@ -320,18 +336,19 @@ window.addEventListener('mousemove', function (event) {
 
 //this.document.getElementById('par3').innerText = 'mousey: ' + mousey
 
-/*
+
  if (mousedown == true && dot != -1) {
- beeds[dot].y = mousey - yinitial
+ //beeds[dot].y = mousey - yinitial
    
  }else{
     dot = -1
  }
-    */
+    
   
  for (beed in beeds) {
    if (mousedown == true && mousex < beeds[beed].xsup + xinitial && mousex > beeds[beed].xinf + xinitial && mousey2 < beeds[beed].ysup && mousey2 > beeds[beed].yinf && beed == 0 && beed < beedsnumber - 5) {
          dot = beed
+         //beeds[dot].y = mousey - yinitial
          //beeds[beed].y = mousey - yinitial
    }
  }
@@ -350,7 +367,6 @@ window.addEventListener('mouseup', function (event) {
 // quando o atrito muda
 function changeDamping() {
     changedamping = true
-    //timer = 0
     gamma = Number(document.getElementById('damping').value)*-1
 }
 
