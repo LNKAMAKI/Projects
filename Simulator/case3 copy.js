@@ -41,9 +41,6 @@ function start() {
         }
     }
 
-
-    //an = 2/(w*L)*Integral(velocity.sen(n*pi*x/L).dx)
-    //bn = (2/L)*Integral(y.sen(n*pi*x/L).dx)
     
     update()
     
@@ -52,9 +49,10 @@ function start() {
         //document.getElementById('par4').innerText = ''
          ans = []
          bns = []
-     for (n = 1; n <= modos; n++) {
+     for (n = 0; n <= modos; n++) {
         casedamping = 1
         kn = n*pi/L 
+        kn = (2*n + 1)*pi/L
         switch ((kn*v)**2 - gamma**2 > 0) {
             case true:
                 w = ((kn*v)**2 - gamma**2)**(1/2)
@@ -67,8 +65,8 @@ function start() {
         }
        
          if (this.casedamping == 1) {
-                an = -(2*beeds[0].velocity)/(n*pi)
-                bn = -(2*beeds[0].y)/(n*pi)
+                an = -((2*beeds[0].velocity)/L)*(1/kn)
+                bn = -((2*beeds[0].y)/L)*(1/kn)
         }else if (this.casedamping == 3) {
                 bn = (1/kn)*(-(this.beeds[0].y)/L + (this.beeds[0].velocity)/(w*L) + (this.beeds[0].y*gamma)/(w*L))
                 an = (1/kn)*(-(this.beeds[0].y)/L - (this.beeds[0].velocity)/(w*L) - (this.beeds[0].y*gamma)/(w*L))
@@ -80,7 +78,7 @@ function start() {
             xf = beeds[beed].xsup // limite superior
             xi = beeds[beed].xinf // limite inferior
             if (casedamping == 1) {
-                an += (2/(L))*velocity*((-1/kn)*(cos(kn*xf) - cos(kn*xi)))
+                an += (2/L)*velocity*((-1/kn)*(cos(kn*xf) - cos(kn*xi)))
                 bn += (2/L)*y*((-1/kn)*(cos(kn*xf) - cos(kn*xi)))
             }else if (casedamping == 3) {
                 an += (((1 / L)*y - 1/(w * L)*velocity + (gamma/(w * L)) * y))*(-(1/kn)*(cos(kn*xf) - cos(kn*xi)))
@@ -164,11 +162,12 @@ function start() {
       
             if (beed != 0) {
 
-            this.beeds[beed].y = this.beeds[0].y*(1 - x/this.L)
-            this.beeds[beed].velocity = this.beeds[0].velocity*(1 - x/this.L)
+            this.beeds[beed].y = this.beeds[0].y//*(1 - x/this.L)
+            this.beeds[beed].velocity = this.beeds[0].velocity//*(1 - x/this.L)
 
-            for (n = 1; n <= modos; n++) {
+            for (n = 0; n <= modos; n++) {
             kn = n*pi/L 
+            kn = (2*n + 1)*pi/L
             switch ((kn*v)**2 - gamma**2 > 0) {
             case true:
                 wn = ((kn*v)**2 - gamma**2)**(1/2)
