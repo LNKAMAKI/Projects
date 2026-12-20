@@ -70,8 +70,8 @@ function start() {
                 an = -(2*beeds[0].velocity)/(n*pi)
                 bn = -(2*beeds[0].y)/(n*pi)
         }else if (this.casedamping == 3) {
-                bn = (L/(n*pi))*(-(this.beeds[0].y)/L + (this.beeds[0].velocity)/(w*L) + (this.beeds[0].y*gamma)/(w*L))
-                an = (L/(n*pi))*(-(this.beeds[0].y)/L - (this.beeds[0].velocity)/(w*L) - (this.beeds[0].y*gamma)/(w*L))
+                bn = (1/kn)*(-(this.beeds[0].y)/L + (this.beeds[0].velocity)/(w*L) + (this.beeds[0].y*gamma)/(w*L))
+                an = (1/kn)*(-(this.beeds[0].y)/L - (this.beeds[0].velocity)/(w*L) - (this.beeds[0].y*gamma)/(w*L))
         }
 
         for (beed in beeds) {
@@ -80,11 +80,11 @@ function start() {
             xf = beeds[beed].xsup // limite superior
             xi = beeds[beed].xinf // limite inferior
             if (casedamping == 1) {
-                an += (2/(L))*velocity*(-(L/(n*pi))*(cos(kn*xf) - cos(kn*xi)))
-                bn += (2/L)*y*(-(L/(n*pi))*(cos(kn*xf) - cos(kn*xi)))
+                an += (2/(L))*velocity*((-1/kn)*(cos(kn*xf) - cos(kn*xi)))
+                bn += (2/L)*y*((-1/kn)*(cos(kn*xf) - cos(kn*xi)))
             }else if (casedamping == 3) {
-                an += (((1 / L)*y - 1/(w * L)*velocity + (gamma/(w * L)) * y))*(-(L/(n*pi))*(cos(kn*xf) - cos(kn*xi)))
-                bn += (((1 / L)*y + 1/(w * L)*velocity - (gamma/(L * w)) * y))*(-(L/(n*pi))*(cos(kn*xf) - cos(kn*xi)))
+                an += (((1 / L)*y - 1/(w * L)*velocity + (gamma/(w * L)) * y))*(-(1/kn)*(cos(kn*xf) - cos(kn*xi)))
+                bn += (((1 / L)*y + 1/(w * L)*velocity - (gamma/(L * w)) * y))*(-(1/kn)*(cos(kn*xf) - cos(kn*xi)))
             }
         }
         if (casedamping == 1 || casedamping == 2) {
