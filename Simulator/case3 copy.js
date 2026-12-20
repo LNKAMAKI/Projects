@@ -54,13 +54,14 @@ function start() {
          bns = []
      for (n = 1; n <= modos; n++) {
         casedamping = 1
-        switch (((n*pi*v)/L)**2 - gamma**2 > 0) {
+        kn = n*pi/L 
+        switch ((kn*v)**2 - gamma**2 > 0) {
             case true:
-                w = (((n*pi*v)/L)**2 - gamma**2)**(1/2)
+                w = ((kn*v)**2 - gamma**2)**(1/2)
                 casedamping = 1
                 break
             case false:
-                w = (gamma**2 - ((n*pi*v)/L)**2)**(1/2) 
+                w = (gamma**2 - (kn*v)**2)**(1/2) 
                 casedamping = 3
                 break
         }
@@ -72,8 +73,6 @@ function start() {
                 bn = -(this.beeds[0].y)/(n*pi) + (this.beeds[0].velocity)/(n*pi*w) + (this.beeds[0].y*gamma)/(n*pi*w)
                 an = -(this.beeds[0].y)/(n*pi) - (this.beeds[0].velocity)/(n*pi*w) - (this.beeds[0].y*gamma)/(n*pi*w)
         }
-
-        kn = n*pi/L
 
         for (beed in beeds) {
             y = beeds[beed].y
@@ -164,22 +163,23 @@ function start() {
       document.getElementById('par3').innerText = 't: ' + t + ' tension: ' + tension
       
             if (beed != 0) {
+
             this.beeds[beed].y = this.beeds[0].y*(1 - x/this.L)
             this.beeds[beed].velocity = this.beeds[0].velocity*(1 - x/this.L)
+
             for (n = 1; n <= modos; n++) {
-        
-            switch (((n*pi*v)/L)**2 - gamma**2 > 0) {
+            kn = n*pi/L 
+            switch ((kn*v)**2 - gamma**2 > 0) {
             case true:
-                wn = (((n*pi*v)/L)**2 - gamma**2)**(1/2)
+                wn = ((kn*v)**2 - gamma**2)**(1/2)
                 casedamping = 1
                 break
             case false:
-                wn = (gamma**2 - ((n*pi*v)/L)**2)**(1/2) 
+                wn = (gamma**2 - (kn*v)**2)**(1/2) 
                 casedamping = 3
                 break
             }
-            
-            kn = n*pi/L 
+
 
             if (casedamping == 1) {
                 beeds[beed].y += f()*sen(kn*x)*(ans[n - 1]*sen(wn*t) + bns[n - 1]*cos(wn*t))
