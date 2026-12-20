@@ -14,7 +14,7 @@ function start() {
     L = 270
     beedsnumber = 60//(L/500)*250
     radius = (L/beedsnumber)/2
-    modos = beedsnumber/4.3 
+    modos = 19 //beedsnumber/4.3 
     ans = []
     bns = []
     beeds = []
@@ -51,8 +51,7 @@ function start() {
          bns = []
      for (n = 0; n <= modos; n++) {
         casedamping = 1
-        kn = n*pi/L 
-        kn = (2*n + 1)*pi/L
+        kn = ((2*n + 1)*pi)/(2*L)
         switch ((kn*v)**2 - gamma**2 > 0) {
             case true:
                 w = ((kn*v)**2 - gamma**2)**(1/2)
@@ -68,8 +67,8 @@ function start() {
                 an = -((2*beeds[0].velocity)/L)*(1/kn)
                 bn = -((2*beeds[0].y)/L)*(1/kn)
         }else if (this.casedamping == 3) {
-                bn = (1/kn)*(-(this.beeds[0].y)/L + (this.beeds[0].velocity)/(w*L) + (this.beeds[0].y*gamma)/(w*L))
-                an = (1/kn)*(-(this.beeds[0].y)/L - (this.beeds[0].velocity)/(w*L) - (this.beeds[0].y*gamma)/(w*L))
+                bn = (1/kn)*(-(this.beeds[0].y)/L - (this.beeds[0].velocity)/(w*L) + (this.beeds[0].y*gamma)/(w*L))
+                an = (1/kn)*(-(this.beeds[0].y)/L + (this.beeds[0].velocity)/(w*L) - (this.beeds[0].y*gamma)/(w*L))
         }
 
         for (beed in beeds) {
@@ -167,7 +166,7 @@ function start() {
 
             for (n = 0; n <= modos; n++) {
             kn = n*pi/L 
-            kn = (2*n + 1)*pi/L
+            kn = ((2*n + 1)*pi)/(2*L)
             switch ((kn*v)**2 - gamma**2 > 0) {
             case true:
                 wn = ((kn*v)**2 - gamma**2)**(1/2)
@@ -181,12 +180,12 @@ function start() {
 
 
             if (casedamping == 1) {
-                beeds[beed].y += f()*sen(kn*x)*(ans[n - 1]*sen(wn*t) + bns[n - 1]*cos(wn*t))
-                beeds[beed].velocity += f()*wn*sen(kn*x)*(ans[n - 1]*cos(wn*t) - bns[n - 1]*sen(wn*t)) +  gamma*f()*sen(kn*x)*(ans[n - 1]*sen(wn*t) + bns[n - 1]*cos(wn*t))
+                beeds[beed].y += f()*sen(kn*x)*(ans[n]*sen(wn*t) + bns[n]*cos(wn*t))
+                beeds[beed].velocity += f()*wn*sen(kn*x)*(ans[n]*cos(wn*t) - bns[n]*sen(wn*t)) +  gamma*f()*sen(kn*x)*(ans[n]*sen(wn*t) + bns[n]*cos(wn*t))
 
             }else if (casedamping == 3) {
-                 beeds[beed].y += (bns[n - 1] * Math.exp((gamma + wn) * t) + ans[n - 1] * Math.exp((gamma - wn) * t)) * sen(kn*x)
-                 beeds[beed].velocity += ((gamma + wn) * bns[n - 1] * Math.exp((gamma + wn) * t) + (gamma - wn) * ans[n - 1] * Math.exp((gamma - wn) * t)) * sen(kn*x)
+                 beeds[beed].y += (bns[n] * Math.exp((gamma + wn) * t) + ans[n] * Math.exp((gamma - wn) * t)) * sen(kn*x)
+                 beeds[beed].velocity += ((gamma + wn) * bns[n] * Math.exp((gamma + wn) * t) + (gamma - wn) * ans[n] * Math.exp((gamma - wn) * t)) * sen(kn*x)
             }
        
         }
