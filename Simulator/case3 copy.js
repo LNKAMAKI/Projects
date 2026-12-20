@@ -178,12 +178,12 @@ function start() {
         }
        
             if (casedamping == 1) {
-                beeds[beed].y += f()*sen((n*pi*x)/L)*(ans[n - 1]*sen(wn*t) + bns[n - 1]*cos(wn*t))
-                beeds[beed].velocity += f()*wn*sen((n*pi*x)/L)*(ans[n - 1]*cos(wn*t) - bns[n - 1]*sen(wn*t)) +  gamma*f()*sen((n*pi*x)/L)*(ans[n - 1]*sen(wn*t) + bns[n - 1]*cos(wn*t))
+                beeds[beed].y += f()*sen(kn*x)*(ans[n - 1]*sen(wn*t) + bns[n - 1]*cos(wn*t))
+                beeds[beed].velocity += f()*wn*sen(kn*x)*(ans[n - 1]*cos(wn*t) - bns[n - 1]*sen(wn*t)) +  gamma*f()*sen(kn*x)*(ans[n - 1]*sen(wn*t) + bns[n - 1]*cos(wn*t))
 
             }else if (casedamping == 3) {
-                 beeds[beed].y += (bns[n - 1] * Math.exp((gamma + wn) * t) + ans[n - 1] * Math.exp((gamma - wn) * t)) * sen(n*pi*x/L)
-                 beeds[beed].velocity += ((gamma + wn) * bns[n - 1] * Math.exp((gamma + wn) * t) + (gamma - wn) * ans[n - 1] * Math.exp((gamma - wn) * t)) * sen(n*pi*x / L)
+                 beeds[beed].y += (bns[n - 1] * Math.exp((gamma + wn) * t) + ans[n - 1] * Math.exp((gamma - wn) * t)) * sen(kn*x)
+                 beeds[beed].velocity += ((gamma + wn) * bns[n - 1] * Math.exp((gamma + wn) * t) + (gamma - wn) * ans[n - 1] * Math.exp((gamma - wn) * t)) * sen(kn*x)
             }
        
         }
@@ -312,36 +312,6 @@ function start() {
         c.closePath()
     }
 }
-
-    window.addEventListener('keypress', function(event) {
-    if (event.key == 'd') {
-        //func2 = new makeWave(80,0.02,270,60,19,110,15)
-        //tension = 20
-        v = (Math.sqrt(tension/density))
-        t = 0
-        //timer = 0
-        
-        ans = []
-        bns = []
-        for (n = 1; n <= modos; n++) {
-            w = (n*pi*v)/L
-            an = 0
-            bn = 0
-            for (beed in beeds) {
-                y = 10 //beeds[beed].y
-                velocity = 0 //beeds[beed].velocity
-                xf = beeds[beed].xsup // limite superior
-                xi = beeds[beed].xinf // limite inferior
-                an += (2/(w*L))*velocity*(-(L/(n*pi))*(cos((n*pi*xf)/L) - cos((n*pi*xi)/L)))
-                bn += (2/L)*y*(-(L/(n*pi))*(cos((n*pi*xf)/L) - cos((n*pi*xi)/L)))
-            }
-            ans.push(an)
-            bns.push(bn)
-        }
-        console.log('hey')
-    }
-})
-
 
 }
 
