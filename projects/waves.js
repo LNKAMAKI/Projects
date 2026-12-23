@@ -8,7 +8,7 @@ function load() {
 canv = document.getElementById('canvas')
 c = canv.getContext('2d')
 console.log(x)
-contnumber = 60
+contnumber = 129
 conts = []
 mouse = 'up'
 mouseprev = starty
@@ -22,7 +22,6 @@ timers2 = [[{a: 'b'}]]
 timers2 = []
 timers3 = []
 amplitude = 40
-at = 0.5
 advances = [[{ads:[0],sty:[],amp:[]}]]
 for (ia = 0; ia <= contnumber; ia++) {
     advances[0][0].sty.push(starty) // sty da primmeira onda (partindo do y = 100)
@@ -36,10 +35,8 @@ for (ia = 0; ia <= contnumber; ia++) {
 amps = [amplitude]
 amps2 = [amplitude]
 amps3 = []
-vel = 0.6
-tension = 0.3
-density = 0.05
-vel = Math.sqrt(tension/density)
+vel = 3
+tension = 0.4
 vels = [vel]
 direct = []
 direct2 = []
@@ -50,7 +47,7 @@ for (i = 0; i < contnumber; i++) {
     yf.push(starty)
 }
 for (i = 0; i < contnumber;i++) {
-    if (i == 1 || i == 2){ // || i == contnumber/3 + 2 || i == contnumber/3 + 3) {
+    if (i == contnumber/3 + 1 || i == contnumber/3 + 2){ // || i == contnumber/3 + 2 || i == contnumber/3 + 3) {
         conts.push({y:0,move:[],fixpos:[0],ys:[],ysfinal:[],go:[],start:[],time:[],yo:starty,running:[true]})
     }else if (i > contnumber/3 && i < (contnumber/3)*2){
         conts.push({y:0,move:[],fixpos:[0],ys:[-100],ysfinal:[],go:[],start:[],time:[],yo:starty,running:[false]})
@@ -133,22 +130,22 @@ function animate() {
         
         if (timers3[current].time - x*0.1 >= 0) {
             if (type == 'pulse') {
-            if (advances2[timers3[current].ind].amp -i*Math.exp(0)*advances2[timers3[current].ind].amp*0.03 >= 0 && Math.sin(0 - vels[current]*(timers3[current].time - x*0.1)) <= 0) {
+            if (advances2[timers3[current].ind].amp -i*at*advances2[timers3[current].ind].amp*0.03 >= 0 && Math.sin(0 - vels[current]*(timers3[current].time - x*0.1)) <= 0) {
                 if (direct3[current] == 'u') {
-            y = (advances2[timers3[current].ind].amp -i*Math.exp(0)*advances2[timers3[current].ind].amp*0.03)*Math.sin(0 - vels[current]*(timers3[current].time - x*0.1))
+            y = (advances2[timers3[current].ind].amp -i*at*advances2[timers3[current].ind].amp*0.03)*Math.sin(0 - vels[current]*(timers3[current].time - x*0.1))
                 }else{
-                    y = -(advances2[timers3[current].ind].amp -i*Math.exp(0)*advances2[timers3[current].ind].amp*0.03)*Math.sin(0 - vels[current]*(timers3[current].time - x*0.1))
+                    y = -(advances2[timers3[current].ind].amp -i*at*advances2[timers3[current].ind].amp*0.03)*Math.sin(0 - vels[current]*(timers3[current].time - x*0.1))
                 }
             }else if(Math.sin(0 - vels[current]*(timers3[current].time - x*0.1)) >= 0 && conts3[i].move[current] == true){
                 y = 0
                 conts3[i].move[current] = false
             }
         }else{
-            if (advances2[timers3[current].ind].amp -i*Math.exp(0)*advances2[timers3[current].ind].amp*0.03 >= 0) {
+            if (advances2[timers3[current].ind].amp -i*at*advances2[timers3[current].ind].amp*0.03 >= 0) {
                 if (direct3[current] == 'u') {
-                    y = (advances2[timers3[current].ind].amp -i*Math.exp(0)*advances2[timers3[current].ind].amp*0.03)*Math.sin(0 - vels[current]*(timers3[current].time - x*0.1))
+                    y = (advances2[timers3[current].ind].amp -i*at*advances2[timers3[current].ind].amp*0.03)*Math.sin(0 - vels[current]*(timers3[current].time - x*0.1))
                         }else{
-                            y = -(advances2[timers3[current].ind].amp -i*Math.exp(0)*advances2[timers3[current].ind].amp*0.03)*Math.sin(0 - vels[current]*(timers3[current].time - x*0.1))
+                            y = -(advances2[timers3[current].ind].amp -i*at*advances2[timers3[current].ind].amp*0.03)*Math.sin(0 - vels[current]*(timers3[current].time - x*0.1))
                         }
                 }else{
                     y = 0
@@ -195,11 +192,11 @@ function animate() {
             
             if (timers[current].time - (x - (space + 2*radius*(contnumber/3)))*0.1 >= 0) {
                 if (type == 'pulse') {
-                if (advances[timers[current].ind].amp -i*Math.exp(0)*advances[timers[current].ind].amp*0.03 >= 0 && Math.sin(0 - vels[current]*(timers[current].time - (x - (space + 2*radius*(contnumber/3)))*0.1)) <= 0) {
+                if (advances[timers[current].ind].amp -i*at*advances[timers[current].ind].amp*0.03 >= 0 && Math.sin(0 - vels[current]*(timers[current].time - (x - (space + 2*radius*(contnumber/3)))*0.1)) <= 0) {
                     if (direct[current] == 'u') {
-                y = (advances[timers[current].ind].amp -i*Math.exp(0)*advances[timers[current].ind].amp*0.03)*Math.sin(0 - vels[current]*(timers[current].time - (x - (space + 2*radius*(contnumber/3)))*0.1))
+                y = (advances[timers[current].ind].amp -i*at*advances[timers[current].ind].amp*0.03)*Math.sin(0 - vels[current]*(timers[current].time - (x - (space + 2*radius*(contnumber/3)))*0.1))
                     }else{
-                        y = -(advances[timers[current].ind].amp -i*Math.exp(0)*advances[timers[current].ind].amp*0.03)*Math.sin(0 - vels[current]*(timers[current].time - (x - (space + 2*radius*(contnumber/3)))*0.1))
+                        y = -(advances[timers[current].ind].amp -i*at*advances[timers[current].ind].amp*0.03)*Math.sin(0 - vels[current]*(timers[current].time - (x - (space + 2*radius*(contnumber/3)))*0.1))
                     }
                 }else if(Math.sin(0 - vels[current]*(timers[current].time - (x - (space + 2*radius*(contnumber/3)))*0.1)) >= 0 && conts[i + contnumber/3].move[current] == true){
                     y = 0
@@ -208,11 +205,11 @@ function animate() {
                     }
                 }
             }else{
-                if (advances[timers[current].ind].amp -i*Math.exp(0)*advances[timers[current].ind].amp*0.03 >= 0) {
+                if (advances[timers[current].ind].amp -i*at*advances[timers[current].ind].amp*0.03 >= 0) {
                     if (direct[current] == 'u') {
-                        y = (advances[timers[current].ind].amp -i*Math.exp(0)*advances[timers[current].ind].amp*0.03)*Math.sin(0 - vels[current]*(timers[current].time - (x - (space + 2*radius*(contnumber/3)))*0.1))
+                        y = (advances[timers[current].ind].amp -i*at*advances[timers[current].ind].amp*0.03)*Math.sin(0 - vels[current]*(timers[current].time - (x - (space + 2*radius*(contnumber/3)))*0.1))
                             }else{
-                                y = -(advances[timers[current].ind].amp -i*Math.exp(0)*advances[timers[current].ind].amp*0.03)*Math.sin(0 - vels[current]*(timers[current].time - (x - (space + 2*radius*(contnumber/3)))*0.1))
+                                y = -(advances[timers[current].ind].amp -i*at*advances[timers[current].ind].amp*0.03)*Math.sin(0 - vels[current]*(timers[current].time - (x - (space + 2*radius*(contnumber/3)))*0.1))
                             }
                     }else{
                         y = 0
@@ -292,11 +289,11 @@ function animate() {
              canmove = true
              if (timers2[current].time - x*0.1 >= 0) {
                  if (type == 'pulse') {
-                 if (advances[timers2[current].ind].amp[contnumber/3 + i] -(advance + i)*Math.exp(0)*advances[timers2[current].ind].amp[contnumber/3 + i]*0.03 >= 0 && Math.sin(0 - vels[current]*(timers2[current].time - x*0.1)) <= 0) {
+                 if (advances[timers2[current].ind].amp[contnumber/3 + i] -(advance + i)*at*advances[timers2[current].ind].amp[contnumber/3 + i]*0.03 >= 0 && Math.sin(0 - vels[current]*(timers2[current].time - x*0.1)) <= 0) {
                      if (direct2[current] == 'u') {
-                 y = (advances[timers2[current].ind].amp[contnumber/3 + i] -(advance + i)*Math.exp(0)*advances[timers2[current].ind].amp[contnumber/3 + i]*0.03)*Math.sin(0 - vels[current]*(timers2[current].time - x*0.1))
+                 y = (advances[timers2[current].ind].amp[contnumber/3 + i] -(advance + i)*at*advances[timers2[current].ind].amp[contnumber/3 + i]*0.03)*Math.sin(0 - vels[current]*(timers2[current].time - x*0.1))
                      }else{
-                         y = -(advances[timers2[current].ind].amp[contnumber/3 + i] -(advance + i)*Math.exp(0)*advances[timers2[current].ind].amp[contnumber/3 + i]*0.03)*Math.sin(0 - vels[current]*(timers2[current].time - x*0.1))
+                         y = -(advances[timers2[current].ind].amp[contnumber/3 + i] -(advance + i)*at*advances[timers2[current].ind].amp[contnumber/3 + i]*0.03)*Math.sin(0 - vels[current]*(timers2[current].time - x*0.1))
                      }
         
         
@@ -343,11 +340,11 @@ function animate() {
         
                   
              }else{
-                 if (advances[timers2[current].ind].amp[contnumber/3 + i] -(advance + i)*Math.exp(0)*advances[timers2[current].ind].amp[contnumber/3 + i]*0.03 >= 0) {
+                 if (advances[timers2[current].ind].amp[contnumber/3 + i] -(advance + i)*at*advances[timers2[current].ind].amp[contnumber/3 + i]*0.03 >= 0) {
                      if (direct2[current] == 'u') {
-                         y = (advances[timers2[current].ind].amp[contnumber/3 + i] -(advance + i)*Math.exp(0)*advances[timers2[current].ind].amp[contnumber/3 + i]*0.03)*Math.sin(0 - vels[current]*(timers2[current].time - x*0.1))
+                         y = (advances[timers2[current].ind].amp[contnumber/3 + i] -(advance + i)*at*advances[timers2[current].ind].amp[contnumber/3 + i]*0.03)*Math.sin(0 - vels[current]*(timers2[current].time - x*0.1))
                              }else{
-                                 y = -(advances[timers2[current].ind].amp[contnumber/3 + i] -(advance + i)*Math.exp(0)*advances[timers2[current].ind].amp[contnumber/3 + i]*0.03)*Math.sin(0 - vels[current]*(timers2[current].time - x*0.1))
+                                 y = -(advances[timers2[current].ind].amp[contnumber/3 + i] -(advance + i)*at*advances[timers2[current].ind].amp[contnumber/3 + i]*0.03)*Math.sin(0 - vels[current]*(timers2[current].time - x*0.1))
                              }
                      }else{
                          y = 0
@@ -369,9 +366,9 @@ function animate() {
             }
         
             c.font = '20px Arial'
-            if (Math.sin(0 - vels[current]*(timers2[current].time - x*0.1)) < Math.sin(0 - vels[current]*(timers2[current].time + 0.01 - x*0.1)) && timers2[current].time - x*0.1 >= 0 && advances[timers2[current].ind].amp[contnumber/3 + i] -(advance + i)*Math.exp(0)*advances[timers2[current].ind].amp[contnumber/3 + i]*0.03 >= 0) {
+            if (Math.sin(0 - vels[current]*(timers2[current].time - x*0.1)) < Math.sin(0 - vels[current]*(timers2[current].time + 0.01 - x*0.1)) && timers2[current].time - x*0.1 >= 0 && advances[timers2[current].ind].amp[contnumber/3 + i] -(advance + i)*at*advances[timers2[current].ind].amp[contnumber/3 + i]*0.03 >= 0) {
                c.fillStyle = 'yellow'
-               y = (advances[timers2[current].ind].amp[contnumber/3 + i] -(advance + i)*Math.exp(0)*advances[timers2[current].ind].amp[contnumber/3 + i]*0.03)*-1
+               y = (advances[timers2[current].ind].amp[contnumber/3 + i] -(advance + i)*at*advances[timers2[current].ind].amp[contnumber/3 + i]*0.03)*-1
                conts2[contnumber/3 + i].move[current] = false
                conts2[contnumber/3 + i].fixpos[current] = y //+ advances[timers2[current].ind].sty[contnumber/3 + i]
             }
@@ -427,7 +424,7 @@ function animate() {
                 hiro = 0
                 //x = 0
                 // - (advance)*2*radius
-             for (i = 0; i < (contnumber/3)*2;i++) {
+             for (i = 1; i < contnumber/3;i++) {
                  // y = hiro 
                  canmove = true
                  if (i == 3 && current == 0) {
@@ -527,7 +524,7 @@ function animate() {
                 }
             
                 c.font = '20px Arial'
-                if (Math.sin(0 - vels[current]*(conts[contnumber/3 + i].time[current] - hiro)) < Math.sin(0 - vels[current]*(conts[contnumber/3 + i].time[current] + 0.01 - hiro)) && conts[contnumber/3 + i].time[current] - hiro >= 0 && advances[0][current].amp[contnumber/3 + i] -(advance + i)*at*advances[0][current].amp[contnumber/3 + i]*0.03 >= 0) {
+                if (Math.sin(0 - vels[current]*(conts[contnumber/3 + i].time[current] - hiro)) < Math.sin(0 - vels[current]*(conts[contnumber/3 + i].time[current] + 0.0001 - hiro)) && conts[contnumber/3 + i].time[current] - hiro >= 0 && advances[0][current].amp[contnumber/3 + i] -(advance + i)*at*advances[0][current].amp[contnumber/3 + i]*0.03 >= 0) {
                    c.fillStyle = 'yellow'
                    y = (advances[0][current].amp[contnumber/3 + i] -(advance + i)*at*advances[0][current].amp[contnumber/3 + i]*0.03)*-1
                    if (i > 0 && i < (contnumber/3)*2) {//(i == 4 || i == 3 || i == 2) {
@@ -619,12 +616,12 @@ function animate() {
                             //console.log('add timers2')
                             
                             if (fixo == false) {
-                              addTimers(timers2,0,advances[0][current].amp[(contnumber/3)],direct[current],(contnumber/3))
+                              addTimers(timers2,0,advances[0][current].amp[(contnumber/3) + 1],direct[current],(contnumber/3))
                             }else{
                                 if (direct[current] == 'u') {
-                                    addTimers(timers2,0,advances[0][current].amp[(contnumber/3)],'d',(contnumber/3))
+                                    addTimers(timers2,0,advances[0][current].amp[(contnumber/3) + 1],'d',(contnumber/3))
                                 }else{
-                                    addTimers(timers2,0,advances[0][current].amp[(contnumber/3)],'u',(contnumber/3))
+                                    addTimers(timers2,0,advances[0][current].amp[(contnumber/3) + 1],'u',(contnumber/3))
                                 }
                             }
                                 //addTimers(timers2,0,advances[0][current].amp[20],'u',0)
@@ -670,7 +667,7 @@ function animate() {
                  //c.arc(x + radius + space - (advance)*2*radius,y + starty,radius,0,2*Math.PI)
                  //if (timers[current].delete == undefined) {
                 
-               if (i > 0 && i < (contnumber/3)*2) {    
+               if (i > 0 && i < (contnumber/3)) {    
                     if (i == 1 || i == 2){ //(i > 0 && i < contnumber/3) {//(i == 4 || i == 3 || i == 2) {
                         if (current > 0) {
                     //if (contnumber/3 + i > (contnumber/3 + 1) && contnumber/3 + i < 40) {
@@ -755,15 +752,15 @@ function animate() {
                         finalperc = 0
                     }
 
-                    if (i == 19 && conts[38].running[current] == true && current == 1 && conts[38].ys[current] != -100) {
+                   // if (i == 19 && conts[38].running[current] == true && current == 1 && conts[38].ys[current] != -100) {
                     //console.log(current, conts[contnumber/3 + i - 1].running[current])
                     //console.log(contnumber/3 + i - 1,':', advances[0][current].sty[contnumber/3 + i - 1], '=>',conts[contnumber/3 + i - 1].ysfinal[current])
                     //console.log(conts[contnumber/3 + i - 1].ys[current])
                     //console.log('has moved: ',fstperc)
                     //console.log('still remains: ',secperc)
                     //console.log('final percento:',current,finalperc)
-                    }
-                    if (i == 4 && (conts[contnumber/3 + i - 1].ys[current]).toFixed(3) == (conts[contnumber/3 + i - 1].ysfinal[current]).toFixed(3)) { // conts[contnumber/3 + i - 1].running[current] == true && finalperc == 1 && current == 2) { 
+                    //}
+                    //if (i == 4 && (conts[contnumber/3 + i - 1].ys[current]).toFixed(3) == (conts[contnumber/3 + i - 1].ysfinal[current]).toFixed(3)) { // conts[contnumber/3 + i - 1].running[current] == true && finalperc == 1 && current == 2) { 
                         //conts[22].running[current] != undefined
                         /*
                         console.log(current, conts[22].running[current])
@@ -776,7 +773,7 @@ function animate() {
                         //if (Math.round(finalperc) == 1) {
                            //console.log(current,'euhduehdedhed')
                         //}
-                    }
+                    //}
                     if (i == 2) {
                         //console.log('running',current,conts[contnumber/3 + i - 1].running[current])
                     }
@@ -802,12 +799,12 @@ function animate() {
                             //console.log('add timers2')
                             
                             if (fixo == false) {
-                                addTimers(timers2,0,advances[0][current].amp[(contnumber/3)],direct[current],(contnumber/3))
+                                addTimers(timers2,0,advances[0][current].amp[(contnumber/3) + 1],direct[current],(contnumber/3))
                               }else{
                                   if (direct[current] == 'u') {
-                                      addTimers(timers2,0,advances[0][current].amp[(contnumber/3)],'d',(contnumber/3))
+                                      addTimers(timers2,0,advances[0][current].amp[(contnumber/3) + 1],'d',(contnumber/3))
                                   }else{
-                                      addTimers(timers2,0,advances[0][current].amp[(contnumber/3)],'u',(contnumber/3))
+                                      addTimers(timers2,0,advances[0][current].amp[(contnumber/3) + 1],'u',(contnumber/3))
                                   }
                               }
 
@@ -868,8 +865,8 @@ function animate() {
                             }
                        // }
                     }else{
-                        c.fillStyle = 'transparent'
-                        c.strokeStyle = 'transparent'
+                        //c.fillStyle = 'transparent'
+                        //c.strokeStyle = 'transparent'
                     }
                     if (timers2.length == 0 && i != 1 && i != contnumber/3 - 1) {
                     //c.arc(x + radius -2*(advance)*radius + space + 2*radius*(contnumber/3),y + advances[0][current].sty[contnumber/3 + i],radius,0,2*Math.PI)
@@ -973,11 +970,11 @@ function animate() {
             canmove = true
             if (i == 3 && current == 0) {
                //console.log('biranga',conts2[n][23].time[0])
-               //console.log(-(advances2[n][current].amp[indirec] -(advance + i)*Math.exp(0)*advances2[n][current].amp[indirec]*0.03)*Math.sin(0 - vels[current]*(conts2[n][indirec].time[current] - hiro)))
+               //console.log(-(advances2[n][current].amp[indirec] -(advance + i)*at*advances2[n][current].amp[indirec]*0.03)*Math.sin(0 - vels[current]*(conts2[n][indirec].time[current] - hiro)))
             }
             if (conts2[n][indirec].time[current] - hiro >= 0) { // Math.sin(-vel*(conts2[n][indirec].time[current]  - hiro)) = 0 
                 if (type == 'pulse') {
-                if (advances2[n][current].amp[indirec] - (advance + i)*Math.exp(0)*advances2[n][current].amp[indirec]*0.03 >= 0 && Math.sin(0 - vels[current]*(conts2[n][indirec].time[current] - hiro)) <= 0) {
+                if (advances2[n][current].amp[indirec] - (advance + i)*at*advances2[n][current].amp[indirec]*0.03 >= 0 && Math.sin(0 - vels[current]*(conts2[n][indirec].time[current] - hiro)) <= 0) {
                    if (conts2[n][indirec].start[current] == undefined) {
                        if (i > 0 && i < contnumber/3) { //(i == 4 || i == 3 || i == 2) {
                        conts2[n][indirec].start[current] = {time:conts2[n][indirec].time[current]}
@@ -986,10 +983,10 @@ function animate() {
                    }
                     if (direct2[n][current] == 'u') {
                        //console.log('UP')
-                y = (advances2[n][current].amp[indirec] -(advance + i)*Math.exp(0)*advances2[n][current].amp[indirec]*0.03)*Math.sin(0 - vels[current]*(conts2[n][indirec].time[current] - hiro))
+                y = (advances2[n][current].amp[indirec] -(advance + i)*at*advances2[n][current].amp[indirec]*0.03)*Math.sin(0 - vels[current]*(conts2[n][indirec].time[current] - hiro))
                     }else{
                        //console.log('DOWN')
-                        y = -(advances2[n][current].amp[indirec] -(advance + i)*Math.exp(0)*advances2[n][current].amp[indirec]*0.03)*Math.sin(0 - vels[current]*(conts2[n][indirec].time[current] - hiro))
+                        y = -(advances2[n][current].amp[indirec] -(advance + i)*at*advances2[n][current].amp[indirec]*0.03)*Math.sin(0 - vels[current]*(conts2[n][indirec].time[current] - hiro))
                     }
        
                     /*
@@ -1050,11 +1047,11 @@ function animate() {
                  
             }else{
                 /*
-                if (advances2[n][current].amp[indirec] - (advance + i)*Math.exp(0)*advances2[n][current].amp[indirec]*0.03 >= 0) {
+                if (advances2[n][current].amp[indirec] - (advance + i)*at*advances2[n][current].amp[indirec]*0.03 >= 0) {
                     if (direct2[n][current] == 'u') {
-                        y = (advances2[n][current].amp[indirec] -(advance + i)*Math.exp(0)*advances2[n][current].amp[indirec]*0.03)*Math.sin(0 - vels[current]*(conts2[n][indirec].time[current] - hiro))
+                        y = (advances2[n][current].amp[indirec] -(advance + i)*at*advances2[n][current].amp[indirec]*0.03)*Math.sin(0 - vels[current]*(conts2[n][indirec].time[current] - hiro))
                             }else{
-                                y = -(advances2[n][current].amp[indirec] -(advance + i)*Math.exp(0)*advances2[n][current].amp[indirec]*0.03)*Math.sin(0 - vels[current]*(conts2[n][indirec].time[current] - hiro))
+                                y = -(advances2[n][current].amp[indirec] -(advance + i)*at*advances2[n][current].amp[indirec]*0.03)*Math.sin(0 - vels[current]*(conts2[n][indirec].time[current] - hiro))
                             }
                     }else{
                         y = 0
@@ -1077,9 +1074,9 @@ function animate() {
            }
        
            c.font = '20px Arial'
-           if (Math.sin(0 - vels[current]*(conts2[n][indirec].time[current] - hiro)) < Math.sin(0 - vels[current]*(conts2[n][indirec].time[current] + 0.001 - hiro)) && conts2[n][indirec].time[current] - hiro >= 0 && advances2[n][current].amp[indirec] -(advance + i)*Math.exp(0)*advances2[n][current].amp[indirec]*0.03 >= 0) {
+           if (Math.sin(0 - vels[current]*(conts2[n][indirec].time[current] - hiro)) < Math.sin(0 - vels[current]*(conts2[n][indirec].time[current] + 0.001 - hiro)) && conts2[n][indirec].time[current] - hiro >= 0 && advances2[n][current].amp[indirec] -(advance + i)*at*advances2[n][current].amp[indirec]*0.03 >= 0) {
               c.fillStyle = 'yellow'
-              y = (advances2[n][current].amp[indirec] -(advance + i)*Math.exp(0)*advances2[n][current].amp[indirec]*0.03)*-1
+              y = (advances2[n][current].amp[indirec] -(advance + i)*at*advances2[n][current].amp[indirec]*0.03)*-1
               if (i > 0 && i < contnumber/3) {//(i == 4 || i == 3 || i == 2) {
                if (conts2[n][indirec].go[current - 1] != false && conts2[n][indirec].move[current] == true) {
                    conts2[n][indirec].move[current] = false // move false
@@ -1118,7 +1115,7 @@ function animate() {
                //console.log('EIK',y)
             }
             conts2[n][indirec].y = y + advances2[n][current].sty[indirec]
-            conts2[n][indirec].a = i //(advance + i)*Math.exp(0)*advances2[n][current].amp[indirec]*0.03
+            conts2[n][indirec].a = i //(advance + i)*at*advances2[n][current].amp[indirec]*0.03
 
             add = true
             for (dom = current - 2; dom >= 0; dom--){
@@ -1178,7 +1175,7 @@ function animate() {
                        conts2[n][indirec].ys[0] = advances2[n][0].sty[indirec]
                        conts2[n][indirec].time[0] = hiro
                        conts2[n][indirec].running[0] == true
-                       if (i == contnumber/3 - 1 && n < 20) {
+                       if (i == contnumber/3 - 1 && n < 4) {
                        //console.log('ADD TO TIMERS 2')
                        if (fixo == false) {
                            addTimers(timers2,n + 1,advances2[n][current].amp[(contnumber/3) + 1],direct2[n][current],(contnumber/3)*(n + 2))
@@ -1674,33 +1671,49 @@ function animate() {
             }
 
             for (r in conts) {
-                
-                if (r == (contnumber/3)*2 - 2 && conts[r].ys[0] != undefined && conts[r].ysfinal[0] != undefined  && conts[r].ys[1]!= undefined && conts[r].ysfinal[1] != undefined && timers.length > 1) {
-                    if ((conts[r].ys[0]).toFixed(3) == (conts[r].ysfinal[0]).toFixed(3) && (conts[r].ys[1]).toFixed(3) == (conts[r].ysfinal[1]).toFixed(3)) {
-                       timers.splice(0,1)
-                       tot = tot - 1
-                       advances[0].splice(0,1)
-                       direct.splice(0,1)
-                       for (l3 = contnumber/3 + 1; l3 < conts.length - 1; l3++) {
-                       conts[l3].change = false
-                       
-                       conts[l3].fixpos.splice(0,1)
-                       conts[l3].go.splice(0,1)
-                       conts[l3].move.splice(0,1)
-                       conts[l3].running.splice(0,1)
-                       conts[l3].start.splice(0,1)
-                       conts[l3].time.splice(0,1)
-                       conts[l3].ys.splice(0,1)
-                       conts[l3].ysfinal.splice(0,1)
-                       
-                    }
-                    }
-                    }
+                if (r < contnumber/3 + 1 || r > (contnumber/3)*2) {
+                    conts[r].fixpos = []
+                    conts[r].time = []
+                    conts[r].ys = []
+                    conts[r].ysfinal = []
+                    conts[r].start = []
+                }
             }
+            r = (contnumber/3)*2 - 2
+            
+            if (conts[r].ys[0] != undefined && conts[r].ysfinal[0] != undefined  && conts[r].ys[1]!= undefined && conts[r].ysfinal[1] != undefined && timers.length > 2) {
+                if ((conts[r].ys[0]).toFixed(3) == (conts[r].ysfinal[0]).toFixed(3) && (conts[r].ys[1]).toFixed(3) == (conts[r].ysfinal[1]).toFixed(3)) {
+                   timers.shift()
+                   tot = tot - 1
+                   advances[0].shift()
+                   direct.shift()
+                   for (l3 = contnumber/3 + 1; l3 < (contnumber/3)*2; l3++) {
+                   conts[l3].change = false
+                   conts[l3].fixpos.shift()
+                   conts[l3].go.shift()
+                   conts[l3].move.shift()
+                   conts[l3].running.shift()
+                   conts[l3].start.shift()
+                   conts[l3].time.shift()
+                   conts[l3].ys.shift()
+                   conts[l3].ysfinal.shift()
+                }
+                }
+                }
+
             for (t2 = 0; t2 < timers2.length; t2++) {
                 //timers2[t]
                 
-                for (l2 = contnumber/3 + 1; l2 < conts2[t2].length - 1; l2++) {
+                for (l2 = 0; l2 < conts2[t2].length; l2++) {
+                    /*
+                    if (l2 < contnumber/3 + 1 || l2 > (contnumber/3)*2) {
+                        conts2[t2][l2].fixpos = []
+                        conts2[t2][l2].time = []
+                        conts2[t2][l2].move = []
+                        conts2[t2][l2].yo = []
+                        conts2[t2][l2].ys = []
+                        conts2[t2][l2].ysfinal = []
+                    }*/
                     if (t2 % 2 == 0) {
                         index = contnumber - l2
                       }else{
@@ -1708,44 +1721,80 @@ function animate() {
                        }
 
                    conts2[t2][l2].done = []
-
-                   ko = 0
-                   if (l2 == (contnumber/3)*2 - 2 && conts2[t2][l2].ys[ko] != undefined && conts2[t2][l2].ysfinal[ko] != undefined  && conts2[t2][l2].ys[1] != undefined && conts2[t2][l2].ysfinal[1] != undefined && timers2[t2].length > 1) {
-                    if ((conts2[t2][l2].ys[ko]).toFixed(3) == (conts2[t2][l2].ysfinal[ko]).toFixed(3) && (conts2[t2][l2].ys[1]).toFixed(3) == (conts2[t2][l2].ysfinal[1]).toFixed(3)) {
-                       conts2[t2][l2].done[ko] = true
-                       //console.log('T2',t2)
-                       //console.log('length',conts2[t2][l2].running.length,conts2[t2][l2].go.length,conts2[t2][l2].fixpos.length,conts2[t2][l2].move.length,conts2[t2][l2].start.length,conts2[t2][l2].time.length)
-                       //console.log(conts2[t2][22].ys[1],conts2[t2][22].ysfinal[1])
-                       timers2[t2].splice(0,1)
-                       advances2[t2].splice(0,1)
-                       direct2[t2].splice(0,1)
-                       for (l3 = contnumber/3 + 1; l3 < conts2[t2].length - 1; l3++) {
-                        if (t2 % 2 == 0) {
-                        index2 = contnumber - l3
-                      }else{
-                        index2 = l3
-                      }
-                      
-                        ysep[t2][index2] += conts2[t2][l3].yo[0]
-                       conts2[t2][l3].change = false
-                       conts2[t2][l3].fixpos.splice(0,1)
-                       conts2[t2][l3].go.splice(0,1)
-                       conts2[t2][l3].move.splice(0,1)
-                       conts2[t2][l3].running.splice(0,1)
-                       conts2[t2][l3].start.splice(0,1)
-                       conts2[t2][l3].time.splice(0,1)
-                       conts2[t2][l3].yo.splice(0,1)
-                       conts2[t2][l3].ys.splice(0,1)
-                       conts2[t2][l3].ysfinal.splice(0,1)
-                    }
-                    }
-                    }
                     
                         yf[index] += ysep[t2][index]
+                        if (l2 > contnumber/3 && l2 < (contnumber/3)*2) {
                         for (ko = 0; ko < conts2[t2][l2].yo.length; ko++) {
                             yf[index] += conts2[t2][l2].yo[ko]
                         }
+                    }
                 }
+
+                ko = 0
+                l2 = (contnumber/3)*2 - 2
+                if (conts2[t2][l2].ys[ko] != undefined && conts2[t2][l2].ysfinal[ko] != undefined  && conts2[t2][l2].ys[1] != undefined && conts2[t2][l2].ysfinal[1] != undefined && timers2[t2].length > 3) {
+                    seccon = conts2[t2][l2].ys[0] == -100 && conts2[t2][l2].go[0] == false && timers2[t2].length > 15 && t2 == timers2.length - 1 && t2 > 0
+                    //seccon = false
+                    if (seccon == true) {
+                        //console.log('ISSUE',t2,l2)
+                    }
+                    firstcon = (conts2[t2][l2].ys[ko]).toFixed(3) == (conts2[t2][l2].ysfinal[ko]).toFixed(3) && (conts2[t2][l2].ys[1]).toFixed(3) == (conts2[t2][l2].ysfinal[1]).toFixed(3)
+                    firstcon = conts2[t2][l2].move[ko] == false && conts2[t2][l2].move[1] == false
+                 if (firstcon == true) {
+                    conts2[t2][l2].done[ko] = true
+                    //console.log('T2',t2)
+                    //console.log('length',conts2[t2][l2].running.length,conts2[t2][l2].go.length,conts2[t2][l2].fixpos.length,conts2[t2][l2].move.length,conts2[t2][l2].start.length,conts2[t2][l2].time.length)
+                    //console.log(conts2[t2][22].ys[1],conts2[t2][22].ysfinal[1])
+                    timers2[t2].shift()
+                    advances2[t2].shift()
+                    direct2[t2].shift()
+                    for (l3 = contnumber/3 + 1; l3 < (contnumber/3)*2; l3++) {
+                     if (t2 % 2 == 0) {
+                     index2 = contnumber - l3
+                   }else{
+                     index2 = l3
+                   }
+                   
+                     ysep[t2][index2] += conts2[t2][l3].yo[0]
+                    conts2[t2][l3].change = false
+                    conts2[t2][l3].fixpos.shift()
+                    conts2[t2][l3].go.shift()
+                    conts2[t2][l3].move.shift()
+                    //if (firstcon == true) {
+                    conts2[t2][l3].running.shift()
+                    conts2[t2][l3].start.shift()
+                    //}
+                    conts2[t2][l3].time.shift()
+                    conts2[t2][l3].yo.shift()
+                    conts2[t2][l3].ys.shift()
+                    conts2[t2][l3].ysfinal.shift()
+                 }
+                 }
+                 if (seccon == true) {
+                    //timers2[t2].splice(timers2[t2].length - 1,1)
+                    //advances2[t2].splice(advances2[t2].length - 1,1)
+                    //direct2[t2].splice(direct2[t2].length - 1,1)
+                    for (l3 = contnumber/3 + 1; l3 < (contnumber/3)*2; l3++) {
+                     if (t2 % 2 == 0) {
+                     index2 = contnumber - l3
+                   }else{
+                     index2 = l3
+                   }
+                
+                    //conts2[t2][l3].fixpos.shift()
+                    //conts2[t2][l3].go.shift()
+                    //conts2[t2][l3].move.shift()
+                    //if (firstcon == true) {
+                    //conts2[t2][l3].running.shift()
+                    //conts2[t2][l3].start.shift()
+                    //}
+                    //conts2[t2][l3].time.shift()
+                    //conts2[t2][l3].yo.shift()
+                    //conts2[t2][l3].ys.splice(conts2[t2][l3].ys.length - 1,1)
+                    //conts2[t2][l3].ysfinal.splice(conts2[t2][l3].ysfinal.length - 1,1)
+                }
+                 }
+                 }
             }
            
                 c.beginPath()
@@ -2068,8 +2117,8 @@ function addwave() {
         //console.log('hey')
     if (tot > 0) {
         //console.log('first beed y position',conts[(contnumber/3 + i)].ys[tot - 1])
-        ampcont1 = conts[1].ysfinal[tot - 1] - mousey//Number(this.document.getElementById('ev2').innerText) - mousey
-        ampman = Math.abs(conts[1].ysfinal[tot - 1] - mousey)
+        ampcont1 = conts[(contnumber/3 + 1)].ysfinal[tot - 1] - mousey//Number(this.document.getElementById('ev2').innerText) - mousey
+        ampman = Math.abs(conts[(contnumber/3 + 1)].ysfinal[tot - 1] - mousey)
         //console.log(tot - 1,':')
         //console.log(tot - 1 ,'final: ',conts[24].ysfinal[tot - 1], mousey)
         //ampman = starty - mousey
@@ -2080,9 +2129,9 @@ function addwave() {
             dir = 'd'
         }
         join = false
-        if (conts[1].go[tot - 2] == false && direct[tot - 1] == dir) {
+        if (conts[(contnumber/3 + 1)].go[tot - 2] == false && direct[tot - 1] == dir) {
             //console.log('juntar')
-            ampmanof = ampman + Number(advances[0][tot - 1].amp[1])
+            ampmanof = ampman + Number(advances[0][tot - 1].amp[(contnumber/3 + 1)])
             totof = tot - 1
             join = true
         }else{
@@ -2098,23 +2147,23 @@ function addwave() {
         }
         //console.log('amplitude',ampman)
         // determinar o at a partir da posição da última conta (contnumber - 1)
-        //  y = (advances[timers2[current].ind].amp[contnumber/3 + i] -(advance + i)*Math.exp(0)*advances[timers2[current].ind].amp[contnumber/3 + i]*0.03)*Math.sin(0 - vels[current]*(timers2[current].time - x*0.1))
-        // y = ampman - i*Math.exp(0)*ampman*0.03
-        // ampman - 40*Math.exp(0)*ampman*0.03 = 0
-        // ampman = 40*Math.exp(0)*ampman*0.03
+        //  y = (advances[timers2[current].ind].amp[contnumber/3 + i] -(advance + i)*at*advances[timers2[current].ind].amp[contnumber/3 + i]*0.03)*Math.sin(0 - vels[current]*(timers2[current].time - x*0.1))
+        // y = ampman - i*at*ampman*0.03
+        // ampman - 40*at*ampman*0.03 = 0
+        // ampman = 40*at*ampman*0.03
         // at = ampman/(40*ampman*0.03)
         //at = (starty - mousey)/(20*(starty - mousey)*0.03)
         //console.log('mousey',mousey,'starty',starty)
         //at = 0.1
-        //at = 0.13
+        at = 0.13
         // prever o y máximo de todas as contas ()
         //x = 2*(advance)*radius
         x = space + (contnumber/3)*radius
         if (ampmanof != 0) {
         for (i = contnumber/3; i < contnumber; i++) {
-            //console.log(i,':', ampman - (contnumber - i)*Math.exp(0)*ampman*0.03 + starty)
-            yat = starty - ampman - (contnumber - i)*Math.exp(0)*ampman*0.03
-            //conts[i].ysfinal.push(starty - ampman - (contnumber - i)*Math.exp(0)*ampman*0.03)
+            //console.log(i,':', ampman - (contnumber - i)*at*ampman*0.03 + starty)
+            yat = starty - ampman - (contnumber - i)*at*ampman*0.03
+            //conts[i].ysfinal.push(starty - ampman - (contnumber - i)*at*ampman*0.03)
             x+= 2*radius
         }
 
@@ -2134,14 +2183,14 @@ function addwave() {
         //if (conts[ia].fixpos.length > 0) {
 
             if (tot > 0 ) {
-                if (ia != 0) { // ia >= 20
+                if (ia > contnumber/3 && ia <= contnumber) { // ia >= 20
                     if (join  == false) {
                     styman = conts[ia].ysfinal[tot - 1]
                     }else{
                         styman = advances[0][tot - 1].sty[ia]
                     }
                 //styman = 100 
-                }else if (ia  == 0){
+                }else if (ia  == contnumber/3){
                     styman = conts[ia].ysfinal[tot - 1]
                 }else{
                     //styman = starty
@@ -2159,15 +2208,15 @@ function addwave() {
                     conts[ia].time.push(0) 
                     //conts2[0][ia].time.push(0) // not to include
                 }
-                //if (ia >= contnumber/3 && ia <= contnumber) {
+                if (ia >= contnumber/3 && ia <= contnumber) {
                 //console.log(conts[ia].ys[tot])
                 //console.log(conts[ia].ysfinal[tot])
                 // para diferentes stys as amps são diferentes
-                // conts[ia].ysfinal[tot] = amp - ia*Math.exp(0)*amp*0.03 + styman
-                // y - styman = amp(1 - ia*Math.exp(0)*0.03)
-                // amp = (y - styman)/(1 - ia*Math.exp(0)*0.03))
-                //console.log('STAND',1 - ia*Math.exp(0)*0.03)
-                //ampadd = (conts[ia].ysfinal[tot] - 100)/(1 - ia*Math.exp(0)*0.03)
+                // conts[ia].ysfinal[tot] = amp - ia*at*amp*0.03 + styman
+                // y - styman = amp(1 - ia*at*0.03)
+                // amp = (y - styman)/(1 - ia*at*0.03))
+                //console.log('STAND',1 - ia*at*0.03)
+                //ampadd = (conts[ia].ysfinal[tot] - 100)/(1 - ia*at*0.03)
                 //console.log(ampadd)
                 //advances[tot].amp.push(Math.abs(conts[ia].ysfinal[tot] - starty))
                 //advances[tot].amp.push(ampadd)
@@ -2176,22 +2225,22 @@ function addwave() {
                 //console.log(ia, 'sty',styman,'ysfinal',conts[ia].ysfinal[tot],'amp',Math.abs(styman - conts[ia].ysfinal[tot]))
                 //advances[tot].amp.push(Math.abs(styman - conts[ia].ysfinal[tot]))
                 if (ampcont1 > 0) { // direction
-                  conts[ia].ysfinal[totof] = Number(styman) - ampmanof + Number(((ad) + ia - contnumber/3)*Math.exp(0)*ampmanof*0.03)
-                  //conts2[0][ia].ysfinal[totof] = Number(styman) - ampmanof + Number((ia - contnumber/3)*Math.exp(0)*ampmanof*0.03) // ampmanof => previous amp
+                  conts[ia].ysfinal[totof] = Number(styman) - ampmanof + Number(((ad) + ia - contnumber/3)*at*ampmanof*0.03)
+                  //conts2[0][ia].ysfinal[totof] = Number(styman) - ampmanof + Number((ia - contnumber/3)*at*ampmanof*0.03) // ampmanof => previous amp
                 }else if (ampcont1 !== 0){
-                    conts[ia].ysfinal[totof] = Number(styman) + ampmanof - Number(((ad) + ia - contnumber/3)*Math.exp(0)*ampmanof*0.03)
-                    //conts2[0][ia].ysfinal[totof] = Number(styman) + ampmanof - Number((ia - contnumber/3)*Math.exp(0)*ampmanof*0.03)
+                    conts[ia].ysfinal[totof] = Number(styman) + ampmanof - Number(((ad) + ia - contnumber/3)*at*ampmanof*0.03)
+                    //conts2[0][ia].ysfinal[totof] = Number(styman) + ampmanof - Number((ia - contnumber/3)*at*ampmanof*0.03)
                 }
                 if (ia == 24) {
                     //console.log('totof', totof, 'final',conts[ia].ysfinal[totof])
                     //console.log('styman',styman,'ampmanof',ampmanof,'at',at,'join',join)
                     }
                 advances[0][totof].amp[ia] = ampmanof // essential
-                //}else if (ia < 20){
+                }else if (ia < 20){
                         //advances[tot].amp.push(Math.abs(ampcont1))
                         //advances[tot].amp.push(Math.abs(styman - conts[ia].ysfinal[tot]))
                         //advances[tot].amp.push(0)
-                //}
+                }
        //}
     }
     /*
@@ -2339,9 +2388,9 @@ if (conts2[contindex] != undefined){
 
                     //if (ia2 >= (contnumber/3) && ia2 <= contnumber) {
                     if (mov == 'u') { // direction
-                      conts2[contindex][ia2].ysfinal.push(Number(styman) - ampli + Number((ad + ia2 - contnumber/3)*Math.exp(0)*ampli*0.03)) // ampmanof => previous amp
+                      conts2[contindex][ia2].ysfinal.push(Number(styman) - ampli + Number((ad + ia2 - contnumber/3)*at*ampli*0.03)) // ampmanof => previous amp
                     }else{
-                        conts2[contindex][ia2].ysfinal.push(Number(styman) + ampli - Number((ad + ia2 - contnumber/3)*Math.exp(0)*ampli*0.03))
+                        conts2[contindex][ia2].ysfinal.push(Number(styman) + ampli - Number((ad + ia2 - contnumber/3)*at*ampli*0.03))
                     }
                     
                     advances2[contindex][advances2[contindex].length - 1].amp[ia2] = ampli // essential
@@ -2400,9 +2449,9 @@ if (conts2[contindex] != undefined){
 
                     //if (ia >= (contnumber/3) && ia <= contnumber) {
                     if (mov == 'u') { // direction
-                      conts2[contindex][ia2].ysfinal[0] = Number(styman) - ampli + Number((ad + ia2 - contnumber/3)*Math.exp(0)*ampli*0.03) // ampmanof => previous amp
+                      conts2[contindex][ia2].ysfinal[0] = Number(styman) - ampli + Number((ad + ia2 - contnumber/3)*at*ampli*0.03) // ampmanof => previous amp
                     }else{
-                        conts2[contindex][ia2].ysfinal[0] = Number(styman) + ampli - Number((ad + ia2 - contnumber/3)*Math.exp(0)*ampli*0.03)
+                        conts2[contindex][ia2].ysfinal[0] = Number(styman) + ampli - Number((ad + ia2 - contnumber/3)*at*ampli*0.03)
                     }
                     
                     advances2[contindex][0].amp[ia2] = ampli // essential

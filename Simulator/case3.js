@@ -6,6 +6,7 @@ let changedamping = false
 let doty = []
 let nowdot = -1
 let still = false
+let space = 5
 function start() {
     func2 = 0
     tension = 80
@@ -107,6 +108,7 @@ function start() {
     
     // determinar y + pinning condition + drawWave
     setInterval( () => {
+
 
         if (doty.length == 0) {
                 doty.push(mousey)
@@ -315,7 +317,96 @@ function start() {
         c.lineWidth = '0.6'
         c.stroke()
         c.closePath()
+
+        c.beginPath()
+            c.lineWidth = '4.4'
+            c.moveTo(0,5)
+            c.lineTo(100,45)
+            c.stroke() 
     }
+
+            c.beginPath()
+            c.lineWidth = '4.4'
+            c.strokeStyle = 'black'
+            c.moveTo(2*radius*(beedsnumber/3 - 1) + radius + 2*radius*(beedsnumber/3) + space,yinitial)
+            c.lineTo(2*radius*(beedsnumber/3 - 1) + radius + 2*radius*(beedsnumber/3) + space,yinitial + 45)
+            c.stroke() 
+
+            c.beginPath()
+            c.lineWidth = '3'
+            c.strokeStyle = '#B5B6B9'
+            c.moveTo(2*radius*(beedsnumber/3 - 1) + radius + 2*radius*(beedsnumber/3) + space,yinitial)
+            c.lineTo(2*radius*(beedsnumber/3 - 1) + radius + 2*radius*(beedsnumber/3) + space,yinitial + 45)
+            c.stroke()
+
+            c.beginPath()
+            c.lineWidth = '11'
+            c.strokeStyle = 'black'
+            c.moveTo(2*radius*(beedsnumber/3 - 1) + radius + 2*radius*(beedsnumber/3) + space + 1.5,yinitial - 14)
+            c.lineTo(2*radius*(beedsnumber/3 - 1) + radius + 2*radius*(beedsnumber/3) + space + 1.5,yinitial - 4)
+            c.stroke()
+
+            c.beginPath()
+            c.lineWidth = '2.6'
+            c.strokeStyle = 'black'
+            c.moveTo(2*radius*(beedsnumber/3 - 1) + radius + 2*radius*(beedsnumber/3) + space + 9,yinitial - 3.6)
+            c.lineTo(2*radius*(beedsnumber/3 - 1) + radius + 2*radius*(beedsnumber/3) + space - 5.6,yinitial - 3.6)
+            c.stroke()
+
+            c.beginPath()
+            c.strokeStyle = 'black'
+            c.lineWidth = '8'
+            c.arc(2*radius*(beedsnumber/3 - 1) + radius + 2*radius*(beedsnumber/3) + space + 6.6,yinitial + 1,15,3*Math.PI/2 - 0.6,2*Math.PI)
+            c.stroke()
+
+
+            c.beginPath()
+            c.lineWidth = '8.2'
+            c.strokeStyle = 'black'
+            c.moveTo(2*radius*(beedsnumber/3 - 1) + radius + 2*radius*(beedsnumber/3) + space + 21.6,yinitial + 20)
+            c.lineTo(2*radius*(beedsnumber/3 - 1) + radius + 2*radius*(beedsnumber/3) + space + 21.6,yinitial - 2)
+            c.stroke()
+
+            c.beginPath()
+            c.strokeStyle = 'black'
+            c.lineWidth = '8'
+            c.arc(2*radius*(beedsnumber/3 - 1) + radius + 2*radius*(beedsnumber/3) + space + 6.6,yinitial + 18,15,0,Math.PI/2 + 0.5)
+            c.stroke()
+
+            c.beginPath()
+            c.lineWidth = '11'
+            c.strokeStyle = 'black'
+            c.moveTo(2*radius*(beedsnumber/3 - 1) + radius + 2*radius*(beedsnumber/3) + space + 0.5,yinitial + 26)
+            c.lineTo(2*radius*(beedsnumber/3 - 1) + radius + 2*radius*(beedsnumber/3) + space + 0.5,yinitial + 35)
+            c.stroke()
+
+            c.beginPath()
+            c.lineWidth = '4'
+            c.strokeStyle = 'black'
+            c.moveTo(2*radius*(beedsnumber/3 - 1) + radius + 2*radius*(beedsnumber/3) + space - 12.5,yinitial + 45)
+            c.lineTo(2*radius*(beedsnumber/3 - 1) + radius + 2*radius*(beedsnumber/3) + space + 12.5,yinitial + 45)
+            c.stroke()
+
+            c.beginPath()
+            c.lineWidth = '3'
+            c.strokeStyle = '#B5B6B9'
+            c.moveTo(2*radius*(beedsnumber/3 - 1) + radius + 2*radius*(beedsnumber/3) + space - 12,yinitial + 45)
+            c.lineTo(2*radius*(beedsnumber/3 - 1) + radius + 2*radius*(beedsnumber/3) + space + 12,yinitial + 45)
+            c.stroke()
+
+            // draw last ball 
+            c.beginPath()
+            c.lineWidth = '0.8'
+            c.strokeStyle = 'black'
+            c.arc(2*radius*(beedsnumber/3 - 1) + radius + 2*radius*(beedsnumber/3) + space,yinitial,radius,0,2*Math.PI)
+            c.fillStyle = 'red'
+            c.fill()
+            c.stroke()
+
+            c.beginPath()
+            c.arc(2*radius*(beedsnumber/3 - 1) + radius + 2*radius*(beedsnumber/3) + space - 1,yinitial - 1.2,radius/3,0,2*Math.PI)
+            c.fillStyle = 'white'
+            c.fill()
 }
 
 }
