@@ -115,7 +115,7 @@ function start() {
             if (doty.length == 1) {
             //console.log('doty',doty.length)
             if (dot != -1) {
-            beeds[dot].y = mousey - yinitial
+            //beeds[dot].y = mousey - yinitial
             }
             //tension += 0.1
             gamma = Number(document.getElementById('damping').value)*-1
@@ -146,7 +146,7 @@ function start() {
 
         this.document.getElementById('par1').innerText = 'wn: ' + (pi * v)/L 
         this.document.getElementById('par2').innerText = ' gamma: ' + gamma
-        this.document.getElementById('par3').innerText = ' caso: ' + casedamping
+        this.document.getElementById('par3').innerText = 'dot: ' + dot
 
         t += 0.018
         //c.clearRect(0, 0, 300, 150)
@@ -158,7 +158,6 @@ function start() {
       // if (beed != dot) { 
       //document.getElementById('par1').innerText = 
       //document.getElementById('par2').innerText = 'timer: ' + timer
-      document.getElementById('par3').innerText = 't: ' + t + ' tension: ' + tension
       
             if (beed != 0) {
 
@@ -316,111 +315,112 @@ function start() {
         c.closePath()
     }
 
+    beedpos = beeds[0].y + yinitial
         c.beginPath()
         c.lineWidth = '0.9'
         c.fillStyle = '#B5B6B9'
         comp = 15
         alt = 7
-        c.fillRect(xinitial - comp,yinitial + radius,comp + 2,alt)
-        c.strokeRect(xinitial - comp,yinitial + radius, comp + 2,alt)
+        c.fillRect(xinitial - comp,beedpos + radius,comp + 2,alt)
+        c.strokeRect(xinitial - comp,beedpos + radius, comp + 2,alt)
         c.fill()
 
         c.beginPath()
         c.fillStyle = '#B5B6B9'
         comp = 15
         alt = 7
-        c.fillRect(xinitial - comp,yinitial - radius - alt,comp + 2,alt)
-        c.strokeRect(xinitial - comp,yinitial - radius - alt, comp + 2,alt)
+        c.fillRect(xinitial - comp,beedpos - radius - alt,comp + 2,alt)
+        c.strokeRect(xinitial - comp,beedpos - radius - alt, comp + 2,alt)
         c.fill()
 
         comp2 = 12
         alt2 = 74
         c.beginPath()
         c.fillStyle = 'rgb(211, 21, 21)'      
-        c.fillRect(xinitial - comp - comp2,yinitial - radius - alt,comp2,alt2)
-        c.strokeRect(xinitial - comp - comp2,yinitial - radius - alt,comp2,alt2)
+        c.fillRect(xinitial - comp - comp2,beedpos - radius - alt,comp2,alt2)
+        c.strokeRect(xinitial - comp - comp2,beedpos - radius - alt,comp2,alt2)
         c.fill()
 
         alt3 = 16
         c.beginPath()
         c.fillStyle = 'gray' 
-        c.fillRect(xinitial - comp - comp2, yinitial - radius - alt - alt3,comp + comp2 + 2,alt3)
+        c.fillRect(xinitial - comp - comp2, beedpos - radius - alt - alt3,comp + comp2 + 2,alt3)
         c.strokeStyle = 'black'
-        c.strokeRect(xinitial - comp - comp2, yinitial - radius -alt - alt3,comp + comp2 + 2,alt3)
+        c.strokeRect(xinitial - comp - comp2, beedpos - radius -alt - alt3,comp + comp2 + 2,alt3)
         c.fill()
 
         c.fillStyle = 'black' 
-        c.fillRect(xinitial - comp - comp2,yinitial - alt,comp2/2,alt2/2)
+        c.fillRect(xinitial - comp - comp2,beedpos - alt,comp2/2,alt2/2)
         c.fill()
 
 
             c.beginPath()
             c.lineWidth = '4.4'
             c.strokeStyle = 'black'
-            c.moveTo(  2*radius*( beedsnumber - 1) + radius + xinitial,yinitial + radius)
-            c.lineTo(  2*radius*( beedsnumber - 1) + radius + xinitial,yinitial + 45)
+            c.moveTo(  2*radius*( beedsnumber - 1) + radius + xinitial,beedpos + radius)
+            c.lineTo(  2*radius*( beedsnumber - 1) + radius + xinitial,beedpos + 45)
             c.stroke() 
 
             c.beginPath()
             c.lineWidth = '3'
             c.strokeStyle = '#B5B6B9'
-            c.moveTo(  2*radius*( beedsnumber - 1) + radius + xinitial,yinitial + radius)
-            c.lineTo(  2*radius*( beedsnumber - 1) + radius + xinitial,yinitial + 45)
+            c.moveTo(  2*radius*( beedsnumber - 1) + radius + xinitial,beedpos + radius)
+            c.lineTo(  2*radius*( beedsnumber - 1) + radius + xinitial,beedpos + 45)
             c.stroke()
 
             c.beginPath()
             c.lineWidth = '11'
             c.strokeStyle = 'black'
-            c.moveTo( 2*radius*( beedsnumber - 1) + radius + xinitial + 1.5,yinitial - 14)
-            c.lineTo( 2*radius*( beedsnumber - 1) + radius + xinitial + 1.5,yinitial - 4)
+            c.moveTo( 2*radius*( beedsnumber - 1) + radius + xinitial + 1.5,beedpos - 14)
+            c.lineTo( 2*radius*( beedsnumber - 1) + radius + xinitial + 1.5,beedpos - 4)
             c.stroke()
 
             c.beginPath()
             c.lineWidth = '2.6'
             c.strokeStyle = 'black'
-            c.moveTo(  2*radius*( beedsnumber - 1) + radius + xinitial + 9,yinitial - 3.6)
-            c.lineTo(  2*radius*( beedsnumber - 1) + radius + xinitial - 5.6,yinitial - 3.6)
+            c.moveTo(  2*radius*( beedsnumber - 1) + radius + xinitial + 9,beedpos - 3.6)
+            c.lineTo(  2*radius*( beedsnumber - 1) + radius + xinitial - 5.6,beedpos - 3.6)
             c.stroke()
 
             c.beginPath()
             c.strokeStyle = 'black'
             c.lineWidth = '8'
-            c.arc(  2*radius*( beedsnumber - 1) + radius + xinitial + 6.6,yinitial + 1,15,3*Math.PI/2 - 0.6,2*Math.PI)
+            c.arc(  2*radius*( beedsnumber - 1) + radius + xinitial + 6.6,beedpos + 1,15,3*Math.PI/2 - 0.6,2*Math.PI)
             c.stroke()
 
 
             c.beginPath()
             c.lineWidth = '8'
             c.strokeStyle = 'black'
-            c.moveTo( 2*radius*( beedsnumber - 1) + radius + radius + xinitial + 19.6,yinitial + 25)
-            c.lineTo( 2*radius*( beedsnumber - 1) + radius + radius + xinitial + 19.6,yinitial - 5)
+            c.moveTo( 2*radius*( beedsnumber - 1) + radius + radius + xinitial + 19.6,beedpos + 25)
+            c.lineTo( 2*radius*( beedsnumber - 1) + radius + radius + xinitial + 19.6,beedpos - 5)
             c.stroke()
 
             c.beginPath()
             c.strokeStyle = 'black'
             c.lineWidth = '8'
-            c.arc(  2*radius*( beedsnumber - 1) + radius + xinitial + 6.6,yinitial + 18,15,0,Math.PI/2 + 0.5)
+            c.arc(  2*radius*( beedsnumber - 1) + radius + xinitial + 6.6,beedpos + 18,15,0,Math.PI/2 + 0.5)
             c.stroke()
 
             c.beginPath()
             c.lineWidth = '11'
             c.strokeStyle = 'black'
-            c.moveTo(  2*radius*( beedsnumber - 1) + radius + xinitial + 0.5,yinitial + 26)
-            c.lineTo(  2*radius*( beedsnumber - 1) + radius + xinitial + 0.5,yinitial + 35)
+            c.moveTo(  2*radius*( beedsnumber - 1) + radius + xinitial + 0.5,beedpos + 26)
+            c.lineTo(  2*radius*( beedsnumber - 1) + radius + xinitial + 0.5,beedpos + 35)
             c.stroke()
 
             c.beginPath()
             c.lineWidth = '4'
             c.strokeStyle = 'black'
-            c.moveTo(  2*radius*( beedsnumber - 1) + radius + xinitial - 12.5,yinitial + 45)
-            c.lineTo(  2*radius*( beedsnumber - 1) + radius + xinitial + 12.5,yinitial + 45)
+            c.moveTo(  2*radius*( beedsnumber - 1) + radius + xinitial - 12.5,beedpos + 45)
+            c.lineTo(  2*radius*( beedsnumber - 1) + radius + xinitial + 12.5,beedpos + 45)
             c.stroke()
 
             c.beginPath()
             c.lineWidth = '3'
             c.strokeStyle = '#B5B6B9'
-            c.moveTo(  2*radius*( beedsnumber - 1) + radius + xinitial - 12,yinitial + 45)
-            c.lineTo(  2*radius*( beedsnumber - 1) + radius + xinitial + 12,yinitial + 45)
+            c.moveTo(  2*radius*( beedsnumber - 1) + radius + xinitial - 12,beedpos + 45)
+            c.lineTo(  2*radius*( beedsnumber - 1) + radius + xinitial + 12,beedpos + 45)
             c.stroke()
 
             // draw last ball 
@@ -439,6 +439,10 @@ function start() {
             c.fill()
             */
 }
+  
+   setInterval(() => {
+      //beeds[0].y = mousey - yinitial
+   })
 
 }
 
@@ -470,14 +474,24 @@ window.addEventListener('mousemove', function (event) {
     dot = -1
  }
     
-  
- for (beed in beeds) {
+    /*
    if (mousedown == true && mousex < beeds[beed].xsup + xinitial && mousex > beeds[beed].xinf + xinitial && mousey2 < beeds[beed].ysup && mousey2 > beeds[beed].yinf && beed == 0 && beed < beedsnumber - 5) {
          dot = beed
          //beeds[dot].y = mousey - yinitial
          //beeds[beed].y = mousey - yinitial
+         
    }
- }
+  */
+   let dentro = mousex >= xinitial - comp - comp2 && 
+             mousex <= xinitial - comp &&
+             mousey >= beeds[0].y + yinitial && 
+             mousey <= beeds[0].y + yinitial + alt2;
+
+    if (mousedown == true && dentro) {
+        dot = 0
+        //beeds[0].y = mousey - yinitial
+    }
+         
  
 })
 
