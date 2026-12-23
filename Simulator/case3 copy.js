@@ -329,8 +329,8 @@ function start() {
         c.fillStyle = '#B5B6B9'
         comp = 15
         alt = 7
-        c.fillRect(xinitial - comp,yinitial - 4*radius,comp + 2,alt)
-        c.strokeRect(xinitial - comp,yinitial - 4*radius, comp + 2,alt)
+        c.fillRect(xinitial - comp,yinitial - radius - alt,comp + 2,alt)
+        c.strokeRect(xinitial - comp,yinitial - radius - alt, comp + 2,alt)
         c.fill()
 
         comp2 = 12
@@ -344,9 +344,9 @@ function start() {
         alt3 = 16
         c.beginPath()
         c.fillStyle = 'gray' 
-        c.fillRect(xinitial - comp - comp2, yinitial - 4*radius - alt3,comp + comp2 + 2,alt3)
+        c.fillRect(xinitial - comp - comp2, yinitial - radius - alt - alt3,comp + comp2 + 2,alt3)
         c.strokeStyle = 'black'
-        c.strokeRect(xinitial - comp - comp2, yinitial - 4*radius - alt3,comp + comp2 + 2,alt3)
+        c.strokeRect(xinitial - comp - comp2, yinitial - radius -alt - alt3,comp + comp2 + 2,alt3)
         c.fill()
 
         c.fillStyle = 'black' 
