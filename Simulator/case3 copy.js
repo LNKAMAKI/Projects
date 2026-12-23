@@ -1,6 +1,7 @@
 let nan = 1
 //let timer = 0
 mousey = 0
+mousey2 = 0
 let changetension = false
 let changedamping = false
 let doty = []
@@ -11,7 +12,7 @@ function start() {
     tension = 80
     density = 0.02
     v = (Math.sqrt(tension/density))
-    L = 270
+    L = 230
     beedsnumber = 60//(L/500)*250
     radius = (L/beedsnumber)/2
     modos = 19 //beedsnumber/4.3 
@@ -21,7 +22,7 @@ function start() {
     t = 0
     timer = 0
     yinitial = 80 // espaçamento vertical
-    xinitial = 15 // espaçamento horizontal
+    xinitial = 40 // espaçamento horizontal
     pi = Math.PI
     dot = -1
     gamma = -0
@@ -315,6 +316,44 @@ function start() {
         c.closePath()
     }
 
+        c.beginPath()
+        c.lineWidth = '0.9'
+        c.fillStyle = '#B5B6B9'
+        comp = 15
+        alt = 7
+        c.fillRect(xinitial - comp,yinitial + radius,comp + 2,alt)
+        c.strokeRect(xinitial - comp,yinitial + radius, comp + 2,alt)
+        c.fill()
+
+        c.beginPath()
+        c.fillStyle = '#B5B6B9'
+        comp = 15
+        alt = 7
+        c.fillRect(xinitial - comp,yinitial - 4*radius,comp + 2,alt)
+        c.strokeRect(xinitial - comp,yinitial - 4*radius, comp + 2,alt)
+        c.fill()
+
+        comp2 = 12
+        alt2 = 74
+        c.beginPath()
+        c.fillStyle = 'rgb(211, 21, 21)'      
+        c.fillRect(xinitial - comp - comp2,yinitial - radius - alt,comp2,alt2)
+        c.strokeRect(xinitial - comp - comp2,yinitial - radius - alt,comp2,alt2)
+        c.fill()
+
+        alt3 = 16
+        c.beginPath()
+        c.fillStyle = 'gray' 
+        c.fillRect(xinitial - comp - comp2, yinitial - 4*radius - alt3,comp + comp2 + 2,alt3)
+        c.strokeStyle = 'black'
+        c.strokeRect(xinitial - comp - comp2, yinitial - 4*radius - alt3,comp + comp2 + 2,alt3)
+        c.fill()
+
+        c.fillStyle = 'black' 
+        c.fillRect(xinitial - comp - comp2,yinitial - alt,comp2/2,alt2/2)
+        c.fill()
+
+
             c.beginPath()
             c.lineWidth = '4.4'
             c.strokeStyle = 'black'
@@ -332,8 +371,8 @@ function start() {
             c.beginPath()
             c.lineWidth = '11'
             c.strokeStyle = 'black'
-            c.moveTo(  2*radius*( beedsnumber - 1) + radius + xinitial + 1.5,yinitial - 14)
-            c.lineTo(  2*radius*( beedsnumber - 1) + radius + xinitial + 1.5,yinitial - 4)
+            c.moveTo( 2*radius*( beedsnumber - 1) + radius + xinitial + 1.5,yinitial - 14)
+            c.lineTo( 2*radius*( beedsnumber - 1) + radius + xinitial + 1.5,yinitial - 4)
             c.stroke()
 
             c.beginPath()
@@ -346,15 +385,15 @@ function start() {
             c.beginPath()
             c.strokeStyle = 'black'
             c.lineWidth = '8'
-            c.arc(  2*radius*( beedsnumber - 1) + radius + radius + xinitial + 6.6,yinitial + 1,15,3*Math.PI/2 - 0.6,2*Math.PI)
+            c.arc(  2*radius*( beedsnumber - 1) + radius + xinitial + 6.6,yinitial + 1,15,3*Math.PI/2 - 0.6,2*Math.PI)
             c.stroke()
 
 
             c.beginPath()
-            c.lineWidth = '8.2'
+            c.lineWidth = '8'
             c.strokeStyle = 'black'
-            c.moveTo(  2*radius*( beedsnumber - 1) + radius + radius + xinitial + 21.6,yinitial + 20)
-            c.lineTo(  2*radius*( beedsnumber - 1) + radius + radius + xinitial + 21.6,yinitial - 2)
+            c.moveTo( 2*radius*( beedsnumber - 1) + radius + radius + xinitial + 19.6,yinitial + 25)
+            c.lineTo( 2*radius*( beedsnumber - 1) + radius + radius + xinitial + 19.6,yinitial - 5)
             c.stroke()
 
             c.beginPath()

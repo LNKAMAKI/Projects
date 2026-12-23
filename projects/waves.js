@@ -1974,7 +1974,6 @@ function animate() {
         comp2 = 12
         alt2 = 74
         c.beginPath()
-        c.fillStyle = 'black' 
         c.fillStyle = 'rgb(211, 21, 21)'      
         c.fillRect(2*radius*(1) + radius + 2*radius*(contnumber/3) + space - comp - comp2,mouseprev - radius - alt,comp2,alt2)
         c.strokeRect(2*radius*(1) + radius + 2*radius*(contnumber/3) + space - comp - comp2,mouseprev - radius - alt,comp2,alt2)
@@ -1986,7 +1985,6 @@ function animate() {
 
         alt3 = 16
         c.beginPath()
-        c.fillStyle = 'rgb(211, 21, 21)'
         c.fillStyle = 'gray' 
         c.fillRect(2*radius*(1) + radius + 2*radius*(contnumber/3) + space - comp - comp2,mouseprev - radius - alt - alt3,comp2 + comp + 2,alt3)
         c.strokeRect(2*radius*(1) + radius + 2*radius*(contnumber/3) + space - comp - comp2,mouseprev - radius - alt - alt3,comp2 + comp + 2,alt3)
