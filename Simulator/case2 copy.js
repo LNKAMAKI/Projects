@@ -336,36 +336,6 @@ function start() {
 
 }
 
-    window.addEventListener('keypress', function(event) {
-    if (event.key == 'd') {
-        //func2 = new makeWave(80,0.02,270,60,19,110,15)
-        //tension = 20
-        v = (Math.sqrt(tension/density))
-        t = 0
-        //timer = 0
-        
-        ans = []
-        bns = []
-        for (n = 1; n <= modos; n++) {
-            w = (n*pi*v)/L
-            an = 0
-            bn = 0
-            for (beed in beeds) {
-                y = 10 //beeds[beed].y
-                velocity = 0 //beeds[beed].velocity
-                xf = beeds[beed].xsup // limite superior
-                xi = beeds[beed].xinf // limite inferior
-                an += (2/(w*L))*velocity*(-(L/(n*pi))*(cos((n*pi*xf)/L) - cos((n*pi*xi)/L)))
-                bn += (2/L)*y*(-(L/(n*pi))*(cos((n*pi*xf)/L) - cos((n*pi*xi)/L)))
-            }
-            ans.push(an)
-            bns.push(bn)
-        }
-        //console.log('hey')
-    }
-})
-
-
 }
 
 
