@@ -445,7 +445,7 @@ function start() {
    setInterval(() => {
     this.document.getElementById('par4').innerText = 'mousey: ' + mousey2
     this.document.getElementById('par1').innerText = 'dy: ' + dy
-    this.document.getElementById('par2').innerText = 'timers: ' + timers
+    this.document.getElementById('par2').innerText = 'timers: ' + timers.length
 
     if (timers.length == 0) {
         timers.push(mousey2)
@@ -456,11 +456,11 @@ function start() {
         dy = timers[timers.length - 1] - timers[timers.length - 2]
         timers = []
         if (dot != -1) {
-        beeds[0].y = beeds[0].y + dy*1.5
+        beeds[0].y = beeds[0].y + dy*2
         }
     }
       //beeds[0].y = mousey - yinitial
-   },10)
+   },0)
 
 }
 
@@ -503,8 +503,8 @@ window.addEventListener('mousemove', function (event) {
   */
    let dentro = mousex >= xinitial - comp - comp2 && 
              mousex <= xinitial - comp &&
-             mousey2 >= beeds[0].y + yinitial && 
-             mousey2 <= beeds[0].y + yinitial + alt2;
+             mousey2 >= beeds[0].y + yinitial - 10 && 
+             mousey2 <= beeds[0].y + yinitial + 20;
 
     if (mousedown == true && dentro) {
         document.body.style.cursor = 'grabbing'
