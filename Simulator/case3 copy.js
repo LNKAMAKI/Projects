@@ -7,6 +7,8 @@ let changedamping = false
 let doty = []
 let nowdot = -1
 let still = false
+dy = 0
+timers = []
 function start() {
     func2 = 0
     tension = 80
@@ -144,8 +146,8 @@ function start() {
         }
 
 
-        this.document.getElementById('par1').innerText = 'wn: ' + (pi * v)/L 
-        this.document.getElementById('par2').innerText = ' gamma: ' + gamma
+        //this.document.getElementById('par1').innerText = 'wn: ' + (pi * v)/L 
+        //this.document.getElementById('par2').innerText = ' gamma: ' + gamma
         this.document.getElementById('par3').innerText = 'dot: ' + dot
 
         t += 0.018
@@ -441,8 +443,24 @@ function start() {
 }
   
    setInterval(() => {
+    this.document.getElementById('par4').innerText = 'mousey: ' + mousey2
+    this.document.getElementById('par1').innerText = 'dy: ' + dy
+    this.document.getElementById('par2').innerText = 'timers: ' + timers
+
+    if (timers.length == 0) {
+        timers.push(mousey2)
+    }else if (timers[timers.length - 1] != mousey2) {
+        timers.push(mousey2)
+    }
+    if (timers.length > 1) {
+        dy = timers[timers.length - 1] - timers[timers.length - 2]
+        timers = []
+        if (dot != -1) {
+        beeds[0].y = beeds[0].y + dy*1.5
+        }
+    }
       //beeds[0].y = mousey - yinitial
-   })
+   },10)
 
 }
 
@@ -461,8 +479,8 @@ window.addEventListener('mousemove', function (event) {
  }else if (alt > 120){
   alt = 120
  }
- mousey = alt + 65.5 - yinitial // 65.5 - referente ao padding superior
- mousey2 = alt2 + 65.5 - yinitial
+ mousey = alt + 59 - yinitial // 65.5 - referente ao padding superior
+ mousey2 = alt2 + 59 - yinitial
 
 //this.document.getElementById('par3').innerText = 'mousey: ' + mousey
 
@@ -472,6 +490,7 @@ window.addEventListener('mousemove', function (event) {
    
  }else{
     dot = -1
+    document.body.style.cursor = 'default'
  }
     
     /*
@@ -484,10 +503,11 @@ window.addEventListener('mousemove', function (event) {
   */
    let dentro = mousex >= xinitial - comp - comp2 && 
              mousex <= xinitial - comp &&
-             mousey >= beeds[0].y + yinitial && 
-             mousey <= beeds[0].y + yinitial + alt2;
+             mousey2 >= beeds[0].y + yinitial && 
+             mousey2 <= beeds[0].y + yinitial + alt2;
 
     if (mousedown == true && dentro) {
+        document.body.style.cursor = 'grabbing'
         dot = 0
         //beeds[0].y = mousey - yinitial
     }
