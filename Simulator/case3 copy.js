@@ -26,7 +26,7 @@ function start() {
     xinitial = 40 // espaçamento horizontal
     pi = Math.PI
     dot = -1
-    gamma = -0
+    gamma = -0.8
     mousedown = false
     //Math.exp(gamma*t) //f()
     c = document.getElementById('canvas').getContext('2d')
@@ -408,19 +408,22 @@ function start() {
                 }
             }
 
-            par = 1.2
+            par = 1
+
             if (cango == true) {
             if (beeds[0].y + yinitial + dy*par > 120) {
-                beeds[0].y += 120 - yinitial - beeds[0].y
+                //beeds[0].y += 120 - yinitial - beeds[0].y
             }else if (beeds[0].y + yinitial + dy*par < 50) {
-                beeds[0].y += 50 - yinitial - beeds[0].y
+                //beeds[0].y += 50 - yinitial - beeds[0].y
             }else{
-                beeds[0].y += dy*par
+                //beeds[0].y += dy*par
             }
             }
+
+            //beeds[0].y = mousey2 - yinitial
         }
     }
-      //beeds[0].y = mousey - yinitial
+      //beeds[0].y = mousey2 - yinitial
    },0)
 
 }
@@ -447,7 +450,7 @@ window.addEventListener('mousemove', function (event) {
 
 
  if (mousedown == true && dot != -1) {
- //beeds[dot].y = mousey - yinitial
+ //beeds[dot].y = mousey2 - yinitial
    
  }else{
     dot = -1
@@ -471,6 +474,55 @@ window.addEventListener('mousemove', function (event) {
         document.body.style.cursor = 'grab'
         dot = 0
         //beeds[0].y = mousey - yinitial
+    }else{
+        //dot = -1
+    }
+
+    beed = 0
+    if (mousedown == true && mousex < beeds[beed].xsup + xinitial + 20 && mousex > beeds[beed].xinf + xinitial - 20 && mousey2 < beeds[beed].ysup + 20 && mousey2 > beeds[beed].yinf - 20 && beed == 0) {
+         dot = 0
+        //beeds[0].y = mousey2 - yinitial
+         //beeds[beed].y = mousey - yinitial
+   }
+
+   if (ys.length == 0) {
+        ys.push(mousey2)
+    }else if (ys[ys.length - 1] != mousey2) {
+        ys.push(mousey2)
+    }
+    if (ys.length > 1) {
+        dy = ys[ys.length - 1] - ys[ys.length - 2]
+        ys = []
+        if (dot != -1) {
+            cango = true
+            if (beeds[0].y + yinitial >= 120) {
+                if (dy < 0) {
+                }else{
+                    cango = false
+                }
+            }
+
+            if (beeds[0].y + yinitial <= 50) {
+                if (dy > 0) {
+                }else{
+                    cango = false
+                }
+            }
+
+            par = 1
+
+            if (cango == true) {
+            if (beeds[0].y + yinitial + dy*par > 120) {
+                beeds[0].y += 120 - yinitial - beeds[0].y
+            }else if (beeds[0].y + yinitial + dy*par < 50) {
+                beeds[0].y += 50 - yinitial - beeds[0].y
+            }else{
+                beeds[0].y += dy*par
+            }
+            }
+
+            //beeds[0].y = mousey2 - yinitial
+        }
     }
          
  

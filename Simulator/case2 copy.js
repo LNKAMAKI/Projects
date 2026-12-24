@@ -16,7 +16,7 @@ function start() {
     L = 230
     beedsnumber = 60//(L/500)*250
     radius = (L/beedsnumber)/2
-    modos = beedsnumber/4.3 
+    modos = 19 //beedsnumber/4.3 
     ans = []
     bns = []
     beeds = []
@@ -104,7 +104,7 @@ function start() {
     //animate()
     
     // determinar y + pinning condition + drawWave
-    setInterval( () => {
+    setInterval(() => {
 
         if (doty.length == 0) {
                 doty.push(mousey2)
@@ -145,9 +145,9 @@ function start() {
         }
 
 
-        this.document.getElementById('par1').innerText = 'wn: ' + (pi * v)/L 
-        this.document.getElementById('par2').innerText = ' gamma: ' + gamma
-        this.document.getElementById('par3').innerText = ' caso: ' + casedamping
+        //this.document.getElementById('par1').innerText = 'wn: ' + (pi * v)/L 
+        //this.document.getElementById('par2').innerText = ' gamma: ' + gamma
+        //this.document.getElementById('par3').innerText = ' caso: ' + casedamping
 
         t += 0.018
         //c.clearRect(0, 0, 300, 150)
@@ -202,8 +202,8 @@ function start() {
     timer += 0.01
 
     drawWave()
-    
 },5)
+
 
     // desenhar onda
    function drawWave() {
@@ -336,49 +336,6 @@ function start() {
 
 }
 
-setInterval(() => {
-    this.document.getElementById('par4').innerText = 'y: ' + Number(Number(beeds[0].y) + Number(yinitial))
-    this.document.getElementById('par1').innerText = 'dy: ' + dy
-    this.document.getElementById('par2').innerText = 'ys: ' + ys.length
-
-    if (ys.length == 0) {
-        ys.push(mousey2)
-    }else if (ys[ys.length - 1] != mousey2) {
-        ys.push(mousey2)
-    }
-    if (ys.length > 1) {
-        dy = ys[ys.length - 1] - ys[ys.length - 2]
-        ys = []
-        if (dot != -1) {
-            cango = true
-            if (beeds[0].y + yinitial >= 120) {
-                if (dy < 0) {
-                }else{
-                    cango = false
-                }
-            }
-
-            if (beeds[0].y + yinitial <= 50) {
-                if (dy > 0) {
-                }else{
-                    cango = false
-                }
-            }
-
-            par = 1.2
-            if (cango == true) {
-            if (beeds[0].y + yinitial + dy*par > 120) {
-                beeds[0].y += 120 - yinitial - beeds[0].y
-            }else if (beeds[0].y + yinitial + dy*par < 50) {
-                beeds[0].y += 50 - yinitial - beeds[0].y
-            }else{
-                beeds[0].y += dy*par
-            }
-            }
-        }
-    }
-   },0)
-
     window.addEventListener('keypress', function(event) {
     if (event.key == 'd') {
         //func2 = new makeWave(80,0.02,270,60,19,110,15)
@@ -434,6 +391,7 @@ window.addEventListener('mousemove', function (event) {
    
  }else{
     dot = -1
+    document.body.style.cursor = 'default'
  }
     
 let dentro = mousex >= xinitial - comp - comp2 && 
@@ -445,6 +403,43 @@ let dentro = mousex >= xinitial - comp - comp2 &&
         document.body.style.cursor = 'grab'
         dot = 0
     }
+
+    if (ys.length == 0) {
+        ys.push(mousey2)
+    }else if (ys[ys.length - 1] != mousey2) {
+        ys.push(mousey2)
+    }
+    if (ys.length > 1) {
+        dy = ys[ys.length - 1] - ys[ys.length - 2]
+        ys = []
+        if (dot != -1) {
+            cango = true
+            if (beeds[0].y + yinitial >= 120) {
+                if (dy < 0) {
+                }else{
+                    cango = false
+                }
+            }
+
+            if (beeds[0].y + yinitial <= 50) {
+                if (dy > 0) {
+                }else{
+                    cango = false
+                }
+            }
+
+            par = 1
+            if (cango == true) {
+            if (beeds[0].y + yinitial + dy*par > 120) {
+                beeds[0].y += 120 - yinitial - beeds[0].y
+            }else if (beeds[0].y + yinitial + dy*par < 50) {
+                beeds[0].y += 50 - yinitial - beeds[0].y
+            }else{
+                beeds[0].y += dy*par
+            }
+            }
+        }
+    } 
  
 })
 
