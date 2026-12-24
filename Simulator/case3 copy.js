@@ -6,8 +6,8 @@ let changedamping = false
 let doty = []
 let nowdot = -1
 let still = false
-dy = 0
-timers = []
+let dy = 0
+let ys = []
 function start() {
     func2 = 0
     tension = 80
@@ -132,7 +132,7 @@ function start() {
          if (changetension == true || changedamping == true) {
             //console.log('doty',doty.length)
             if (dot != -1) {
-            beeds[dot].y = mousey - yinitial
+            //beeds[dot].y = mousey - yinitial
             }
             //tension += 0.1
             gamma = Number(document.getElementById('damping').value)*-1
@@ -207,86 +207,7 @@ function start() {
     drawWave()
     // pinning condition
     
-    /*
-     if (mousedown == true && dot != -1) {
-        if (still == false || nowdot != dot) {
-            doty = []
-            if (func2 != 0) {
-            //console.log('quebrou')
-            }
-            func2 = 0
-            still = true
-            nowdot = dot
-            //console.log('true',nowdot)
-            for (ys in doty) {
-                //console.log(ys,doty[ys])
-            }
-        }
-        doty.push(mousey)
-        //for (ys in doty) {
-                //console.log(doty)
-            //}
-        if (doty.length > 1) {
-            //console.log('revolted',doty[doty.length - 1], doty[doty.length - 2])
-            if (doty[doty.length - 1]!= doty[doty.length - 2]) {
-                //console.log('clear')
-                doty = []
-                if (func2 != 0) {
-                //console.log('quebrou')
-                }
-                func2 = 0
-            }
-        }
-
-        if (doty.length == 30) {
-            //console.log('muito tempo parado ',dot)
-            b = Number(dot) + 1//beedsnumber - dot
-            func = new makeWave2(tension,0.02,b*radius*2,b,b/4.3,80,15) // + Number(dot)*radius*2)
-
-            b2 = beedsnumber - dot
-            func2 = new makeWave(tension,0.02,b2*radius*2,b2,b2/4.3,80,15 + Number(dot)*radius*2)
-        }
-
-        drawWave()
-        if (func2 != 0) {
-           // func2.draw()
-           // func.draw()
-        }
-    }else{
-        doty = []
-        if (still == true) {
-            if (func2 != 0) {
-        console.log('quebrou')
-            }
-        func2 = 0
-        still = false
-        }
-        drawWave()
-    }
-    */
-    
-    
 },5)
-
-// chamar update da onda
-/*
-    setInterval(() => {
-        if ((mousedown == true && dot != -1) || changetension == true || changedamping == true) {
-            if (dot != -1) {
-            beeds[dot].y = mousey - yinitial
-            }
-            //tension += 0.1
-            gamma = Number(document.getElementById('damping').value)*-1
-            v = (Math.sqrt(tension/density))
-            timer = 0
-            t = 0
-            update()
-            changetension = false
-            changedamping = false
-        }
-        //this.document.getElementById('par2').innerText = mousedown
-    }, 0)
-    */
 
     // desenhar onda
    function drawWave() {
@@ -461,16 +382,16 @@ function start() {
    setInterval(() => {
     this.document.getElementById('par4').innerText = 'y: ' + Number(Number(beeds[0].y) + Number(yinitial))
     this.document.getElementById('par1').innerText = 'dy: ' + dy
-    this.document.getElementById('par2').innerText = 'timers: ' + timers.length
+    this.document.getElementById('par2').innerText = 'ys: ' + ys.length
 
-    if (timers.length == 0) {
-        timers.push(mousey2)
-    }else if (timers[timers.length - 1] != mousey2) {
-        timers.push(mousey2)
+    if (ys.length == 0) {
+        ys.push(mousey2)
+    }else if (ys[ys.length - 1] != mousey2) {
+        ys.push(mousey2)
     }
-    if (timers.length > 1) {
-        dy = timers[timers.length - 1] - timers[timers.length - 2]
-        timers = []
+    if (ys.length > 1) {
+        dy = ys[ys.length - 1] - ys[ys.length - 2]
+        ys = []
         if (dot != -1) {
             cango = true
             if (beeds[0].y + yinitial >= 120) {

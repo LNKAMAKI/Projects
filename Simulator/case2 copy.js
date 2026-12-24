@@ -1,11 +1,12 @@
 let nan = 1
 //let timer = 0
-mousey = 0
 let changetension = false
 let changedamping = false
 let doty = []
 let nowdot = -1
 let still = false
+let ys = []
+let dy = 0
 function start() {
     func2 = 0
     tension = 80
@@ -105,18 +106,18 @@ function start() {
     setInterval( () => {
 
         if (doty.length == 0) {
-                doty.push(mousey)
-            }else if (doty[doty.length - 1] != mousey) {
-                doty = [mousey]
+                doty.push(mousey2)
+            }else if (doty[doty.length - 1] != mousey2) {
+                doty = [mousey2]
             }else {
-                doty.push(mousey)
+                doty.push(mousey2)
             }
 
          if ((mousedown == true && dot != -1)) {
             if (doty.length == 1) {
-            console.log('doty',doty.length)
+            //console.log('doty',doty.length)
             if (dot != -1) {
-            beeds[dot].y = mousey - yinitial
+            //beeds[dot].y = mousey - yinitial
             }
             //tension += 0.1
             gamma = Number(document.getElementById('damping').value)*-1
@@ -130,9 +131,9 @@ function start() {
         }
 
          if (changetension == true || changedamping == true) {
-            console.log('doty',doty.length)
+            //console.log('doty',doty.length)
             if (dot != -1) {
-            beeds[dot].y = mousey - yinitial
+            //beeds[dot].y = mousey - yinitial
             }
             //tension += 0.1
             gamma = Number(document.getElementById('damping').value)*-1
@@ -202,88 +203,52 @@ function start() {
     timer += 0.01
 
     drawWave()
-    // pinning condition
-    
-    /*
-     if (mousedown == true && dot != -1) {
-        if (still == false || nowdot != dot) {
-            doty = []
-            if (func2 != 0) {
-            //console.log('quebrou')
-            }
-            func2 = 0
-            still = true
-            nowdot = dot
-            //console.log('true',nowdot)
-            for (ys in doty) {
-                //console.log(ys,doty[ys])
-            }
-        }
-        doty.push(mousey)
-        //for (ys in doty) {
-                //console.log(doty)
-            //}
-        if (doty.length > 1) {
-            //console.log('revolted',doty[doty.length - 1], doty[doty.length - 2])
-            if (doty[doty.length - 1]!= doty[doty.length - 2]) {
-                //console.log('clear')
-                doty = []
-                if (func2 != 0) {
-                //console.log('quebrou')
-                }
-                func2 = 0
-            }
-        }
 
-        if (doty.length == 30) {
-            //console.log('muito tempo parado ',dot)
-            b = Number(dot) + 1//beedsnumber - dot
-            func = new makeWave2(tension,0.02,b*radius*2,b,b/4.3,80,15) // + Number(dot)*radius*2)
+    setInterval(() => {
+    this.document.getElementById('par4').innerText = 'y: ' + Number(Number(beeds[0].y) + Number(yinitial))
+    this.document.getElementById('par1').innerText = 'dy: ' + dy
+    this.document.getElementById('par2').innerText = 'ys: ' + ys.length
 
-            b2 = beedsnumber - dot
-            func2 = new makeWave(tension,0.02,b2*radius*2,b2,b2/4.3,80,15 + Number(dot)*radius*2)
-        }
-
-        drawWave()
-        if (func2 != 0) {
-           // func2.draw()
-           // func.draw()
-        }
-    }else{
-        doty = []
-        if (still == true) {
-            if (func2 != 0) {
-        console.log('quebrou')
-            }
-        func2 = 0
-        still = false
-        }
-        drawWave()
+    if (ys.length == 0) {
+        ys.push(mousey2)
+    }else if (ys[ys.length - 1] != mousey2) {
+        ys.push(mousey2)
     }
-    */
-    
+    if (ys.length > 1) {
+        dy = ys[ys.length - 1] - ys[ys.length - 2]
+        ys = []
+        if (dot != -1) {
+            cango = true
+            if (beeds[0].y + yinitial >= 120) {
+                if (dy < 0) {
+                }else{
+                    cango = false
+                }
+            }
+
+            if (beeds[0].y + yinitial <= 50) {
+                if (dy > 0) {
+                }else{
+                    cango = false
+                }
+            }
+
+            par = 1.2
+            if (cango == true) {
+            if (beeds[0].y + yinitial + dy*par > 120) {
+                beeds[0].y += 120 - yinitial - beeds[0].y
+            }else if (beeds[0].y + yinitial + dy*par < 50) {
+                beeds[0].y += 50 - yinitial - beeds[0].y
+            }else{
+                beeds[0].y += dy*par
+            }
+            }
+        }
+    }
+      //beeds[0].y = mousey - yinitial
+   },5)
     
 },5)
-
-// chamar update da onda
-/*
-    setInterval(() => {
-        if ((mousedown == true && dot != -1) || changetension == true || changedamping == true) {
-            if (dot != -1) {
-            beeds[dot].y = mousey - yinitial
-            }
-            //tension += 0.1
-            gamma = Number(document.getElementById('damping').value)*-1
-            v = (Math.sqrt(tension/density))
-            timer = 0
-            t = 0
-            update()
-            changetension = false
-            changedamping = false
-        }
-        //this.document.getElementById('par2').innerText = mousedown
-    }, 0)
-    */
 
     // desenhar onda
    function drawWave() {
@@ -291,16 +256,7 @@ function start() {
     for (beed in beeds){
         c.beginPath()
         x = beeds[beed].xcenter
-        if (func2 == 0){ // beed < Number(dot)) {
         c.arc(x + xinitial,beeds[beed].y + yinitial,radius,0,2*pi) 
-        }else if (beed > Number(dot)){
-            //console.log('func2',func2) //.beeds[beed - dot].y)
-            c.arc(x + xinitial,func2.beeds[beed - dot].y + yinitial,radius,0,2*pi) 
-            beeds[beed].y = func2.beeds[beed - dot].y
-        }else{
-            c.arc(x + xinitial,func.beeds[dot - beed].y + yinitial,radius,0,2*pi) 
-            beeds[beed].y = func.beeds[dot - beed].y
-        }
         if (beed != dot) {
             c.fillStyle = 'red'
         }else{
@@ -450,7 +406,7 @@ function start() {
             ans.push(an)
             bns.push(bn)
         }
-        console.log('hey')
+        //console.log('hey')
     }
 })
 
@@ -472,7 +428,7 @@ window.addEventListener('mousemove', function (event) {
  }else if (alt > 120){
   alt = 120
  }
- mousey = alt + 65.5 - yinitial // 65.5 - referente ao padding superior
+ 
  mousey2 = alt2 + 65.5 - yinitial
 
 //this.document.getElementById('par3').innerText = 'mousey: ' + mousey
@@ -485,14 +441,16 @@ window.addEventListener('mousemove', function (event) {
     dot = -1
  }
     
-  
- for (beed in beeds) {
-   if (mousedown == true && mousex < beeds[beed].xsup + xinitial && mousex > beeds[beed].xinf + xinitial && mousey2 < beeds[beed].ysup && mousey2 > beeds[beed].yinf && beed == 0 && beed < beedsnumber - 5) {
-         dot = beed
-         //beeds[dot].y = mousey - yinitial
-         //beeds[beed].y = mousey - yinitial
-   }
- }
+let dentro = mousex >= xinitial - comp - comp2 && 
+             mousex <= xinitial - comp &&
+             mousey2 >= beeds[0].y + yinitial - 10 && 
+             mousey2 <= beeds[0].y + yinitial + alt2;
+
+    if (mousedown == true && dentro) {
+        document.body.style.cursor = 'grab'
+        dot = 0
+        //beeds[0].y = mousey - yinitial
+    }
  
 })
 
