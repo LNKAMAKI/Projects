@@ -5,8 +5,9 @@ let changedamping = false
 let doty = []
 let nowdot = -1
 let still = false
-let ys = []
-let dy = 0
+ys = []
+dy = 0
+mousey2 = 0
 function start() {
     func2 = 0
     tension = 80
@@ -117,7 +118,6 @@ function start() {
             if (doty.length == 1) {
             //console.log('doty',doty.length)
             if (dot != -1) {
-            //beeds[dot].y = mousey - yinitial
             }
             //tension += 0.1
             gamma = Number(document.getElementById('damping').value)*-1
@@ -133,7 +133,6 @@ function start() {
          if (changetension == true || changedamping == true) {
             //console.log('doty',doty.length)
             if (dot != -1) {
-            //beeds[dot].y = mousey - yinitial
             }
             //tension += 0.1
             gamma = Number(document.getElementById('damping').value)*-1
@@ -203,50 +202,6 @@ function start() {
     timer += 0.01
 
     drawWave()
-
-    setInterval(() => {
-    this.document.getElementById('par4').innerText = 'y: ' + Number(Number(beeds[0].y) + Number(yinitial))
-    this.document.getElementById('par1').innerText = 'dy: ' + dy
-    this.document.getElementById('par2').innerText = 'ys: ' + ys.length
-
-    if (ys.length == 0) {
-        ys.push(mousey2)
-    }else if (ys[ys.length - 1] != mousey2) {
-        ys.push(mousey2)
-    }
-    if (ys.length > 1) {
-        dy = ys[ys.length - 1] - ys[ys.length - 2]
-        ys = []
-        if (dot != -1) {
-            cango = true
-            if (beeds[0].y + yinitial >= 120) {
-                if (dy < 0) {
-                }else{
-                    cango = false
-                }
-            }
-
-            if (beeds[0].y + yinitial <= 50) {
-                if (dy > 0) {
-                }else{
-                    cango = false
-                }
-            }
-
-            par = 1.2
-            if (cango == true) {
-            if (beeds[0].y + yinitial + dy*par > 120) {
-                beeds[0].y += 120 - yinitial - beeds[0].y
-            }else if (beeds[0].y + yinitial + dy*par < 50) {
-                beeds[0].y += 50 - yinitial - beeds[0].y
-            }else{
-                beeds[0].y += dy*par
-            }
-            }
-        }
-    }
-      //beeds[0].y = mousey - yinitial
-   },5)
     
 },5)
 
@@ -381,6 +336,49 @@ function start() {
 
 }
 
+setInterval(() => {
+    this.document.getElementById('par4').innerText = 'y: ' + Number(Number(beeds[0].y) + Number(yinitial))
+    this.document.getElementById('par1').innerText = 'dy: ' + dy
+    this.document.getElementById('par2').innerText = 'ys: ' + ys.length
+
+    if (ys.length == 0) {
+        ys.push(mousey2)
+    }else if (ys[ys.length - 1] != mousey2) {
+        ys.push(mousey2)
+    }
+    if (ys.length > 1) {
+        dy = ys[ys.length - 1] - ys[ys.length - 2]
+        ys = []
+        if (dot != -1) {
+            cango = true
+            if (beeds[0].y + yinitial >= 120) {
+                if (dy < 0) {
+                }else{
+                    cango = false
+                }
+            }
+
+            if (beeds[0].y + yinitial <= 50) {
+                if (dy > 0) {
+                }else{
+                    cango = false
+                }
+            }
+
+            par = 1.2
+            if (cango == true) {
+            if (beeds[0].y + yinitial + dy*par > 120) {
+                beeds[0].y += 120 - yinitial - beeds[0].y
+            }else if (beeds[0].y + yinitial + dy*par < 50) {
+                beeds[0].y += 50 - yinitial - beeds[0].y
+            }else{
+                beeds[0].y += dy*par
+            }
+            }
+        }
+    }
+   },0)
+
     window.addEventListener('keypress', function(event) {
     if (event.key == 'd') {
         //func2 = new makeWave(80,0.02,270,60,19,110,15)
@@ -431,11 +429,8 @@ window.addEventListener('mousemove', function (event) {
  
  mousey2 = alt2 + 65.5 - yinitial
 
-//this.document.getElementById('par3').innerText = 'mousey: ' + mousey
-
 
  if (mousedown == true && dot != -1) {
- //beeds[dot].y = mousey - yinitial
    
  }else{
     dot = -1
@@ -449,7 +444,6 @@ let dentro = mousex >= xinitial - comp - comp2 &&
     if (mousedown == true && dentro) {
         document.body.style.cursor = 'grab'
         dot = 0
-        //beeds[0].y = mousey - yinitial
     }
  
 })
@@ -493,161 +487,5 @@ function sen(number) {
 
 function cos(number) {
     return Math.cos(number)
-}
-
-
-function makeWave(tensao, densidade, comp, contas, mods, yin, xin) {
-            this.tension = tensao
-            this.density = densidade
-            this.v = (Math.sqrt(this.tension/this.density))
-            this.L = comp
-            this.beedsnumber = contas
-            this.radius = (this.L/this.beedsnumber)/2
-            this.modos = mods
-            this.ans = []
-            this.bns = []
-            this.beeds = []
-            this.t = 0
-            this.timer = 0
-            this.yinitial = yin // espaçamento vertical
-            this.xinitial = xin// espaçamento horizontal
-            pi = Math.PI
-            c = document.getElementById('canvas').getContext('2d') 
-
-            //console.log('beed',beeds)
-            for (n = 0; n < this.beedsnumber; n++) {
-                if (n == 0) {
-                    object = {xinf: n*this.radius*2, xcenter: n*this.radius*2 + this.radius, xsup: n*this.radius*2 + 2*this.radius, y: beeds[dot].y, velocity: 0}
-                }else{
-            object = {xinf: n*this.radius*2, xcenter: n*this.radius*2 + this.radius, xsup: n*this.radius*2 + 2*this.radius, y: beeds[Number(dot) + n].y, velocity: beeds[Number(dot) + n].velocity}
-                }
-            this.beeds.push(object)
-            //console.log('beedeew',this.beeds[n].y)
-            }
-            
-            
-            //this.update = function () {
-                this.ans = []
-                this.bns = []
-            for (n = 1; n <= this.modos; n++) {
-                
-                    switch (((n*pi*this.v)/this.L)**2 - gamma**2 > 0) {
-                        case true:
-                            w = (((n*pi*this.v)/this.L)**2 - gamma**2)**(1/2)
-                            this.casedamping = 1
-                            break
-                        case false:
-                            w = (gamma**2 - ((n*pi*this.v)/this.L)**2)**(1/2) 
-                            this.casedamping = 3
-                            break
-                    }
-
-                //w = (((n*pi*this.v)/this.L)**2 - gamma**2)**(1/2) // tem q remover isso aqui
-                //-(2*this.beeds[0].velocity)/(n*pi)
-                if (this.casedamping == 1) {
-                an =  0
-                bn = -(2*this.beeds[0].y)/(n*pi)
-                }else if (this.casedamping == 3) {
-                  bn = -(this.beeds[0].y)/(n*pi) + (this.beeds[0].y*gamma)/(n*pi*w)
-                  an = -(this.beeds[0].y)/(n*pi) - (this.beeds[0].y*gamma)/(n*pi*w)
-                }
-                for (i = 0; i < this.beedsnumber; i++) {
-                    y = this.beeds[i].y //beeds[Number(dot) + i].y
-                    velocity = this.beeds[i].velocity //beeds[Number(dot) + i].velocity
-                    xf = this.beeds[i].xsup // limite superior
-                    xi = this.beeds[i].xinf // limite inferior
-
-                    if (this.casedamping == 1) {
-                    an += (2/(this.L))*velocity*(-(this.L/(n*pi))*(cos((n*pi*xf)/this.L) - cos((n*pi*xi)/this.L)))
-                    bn += (2/this.L)*y*(-(this.L/(n*pi))*(cos((n*pi*xf)/this.L) - cos((n*pi*xi)/this.L)))
-                    }else if (this.casedamping == 3) {
-                        an += (((1 / this.L)*y - 1/(w * this.L)*velocity + (gamma/(w * this.L)) * y))*(-(this.L/(n*pi))*(cos((n*pi*xf)/this.L) - cos((n*pi*xi)/this.L)))
-                        bn += (((1 / this.L)*y + 1/(w * this.L)*velocity - (gamma/(this.L * w)) * y))*(-(this.L/(n*pi))*(cos((n*pi*xf)/this.L) - cos((n*pi*xi)/this.L)))
-                    }
-                }
-                if (this.casedamping == 1 || this.casedamping == 2) {
-                    this.ans.push((an - gamma*bn)/w)
-                }else{
-                    this.ans.push(an)
-                }
-             
-                this.bns.push(bn)
-            }
-            //}
-
-            this.ani= setInterval (() => {
-
-                this.t += 0.018
-                for (beed in this.beeds) {
-                x = this.beeds[beed].xcenter
-
-                if (beed != 0) {
-                this.beeds[beed].y = this.beeds[0].y*(1 - x/this.L)
-                this.beeds[beed].velocity = 0//this.beeds[0].velocity*(1 - x/this.L)
-                }
-                
-                for (n = 1; n <= this.modos; n++) {
-            
-                 if (beed != 0) {
-                /*    
-                wn = (((n*pi*this.v)/this.L)**2 - gamma**2)**(1/2)//(n*pi*this.v)/this.L
-                this.beeds[beed].y += this.f()*sen((n*pi*x)/this.L)*(this.ans[n - 1]*sen(wn*this.t) + this.bns[n - 1]*cos(wn*this.t))
-                this.beeds[beed].velocity += this.f()*wn*sen((n*pi*x)/this.L)*(this.ans[n - 1]*cos(wn*this.t) - this.bns[n - 1]*sen(wn*this.t)) + gamma*f()*sen((n*pi*x)/this.L)*(this.ans[n - 1]*sen(wn*this.t) + this.bns[n - 1]*cos(wn*this.t))
-                */
-                    
-                     switch (((n*pi*this.v)/this.L)**2 - gamma**2 > 0) {
-                        case true:
-                            wn = (((n*pi*this.v)/this.L)**2 - gamma**2)**(1/2)
-                            this.casedamping = 1
-                            break
-                        case false:
-                            wn = (gamma**2 - ((n*pi*this.v)/this.L)**2)**(1/2) 
-                            this.casedamping = 3
-                            break
-                    }
-        
-                if (this.casedamping == 1) {
-                  this.beeds[beed].y += this.f()*sen((n*pi*x)/this.L)*(this.ans[n - 1]*sen(wn*this.t) + this.bns[n - 1]*cos(wn*this.t))
-                this.beeds[beed].velocity += this.f()*wn*sen((n*pi*x)/this.L)*(this.ans[n - 1]*cos(wn*this.t) - this.bns[n - 1]*sen(wn*this.t)) + gamma*f()*sen((n*pi*x)/this.L)*(this.ans[n - 1]*sen(wn*this.t) + this.bns[n - 1]*cos(wn*this.t))
-
-                }else if (this.casedamping == 3) {
-                    this.beeds[beed].y += (this.bns[n - 1] * Math.exp((gamma + wn) * this.t) + this.ans[n - 1] * Math.exp((gamma - wn) * this.t)) * sen(n * pi * x / this.L)
-
-                    this.beeds[beed].velocity += ((gamma + wn) * this.bns[n - 1] * Math.exp((gamma + wn) * this.t) + (gamma - wn) * this.ans[n - 1] * Math.exp((gamma - wn) * this.t)) * sen(n * pi * x / this.L)
-                }
-                    
-
-                }
-            }
-                this.timer += 0.0001
-            }
-
-            }, 0)
-
-            this.draw = function () {
-                for (beed in this.beeds) {
-                    x = this.beeds[beed].xcenter
-                 c.beginPath()
-                c.arc(x + this.xinitial,this.beeds[beed].y + this.yinitial,this.radius,0,2*pi) 
-                c.fillStyle = 'yellow'
-                c.fill()
-                c.stroke()
-                c.closePath()
-                }
-            }
-
-            this.f = function() {
-            return Math.exp(gamma*this.timer)
-            }
-
-    
-    
-    /*
-    setInterval(() => {
-        this.t = 0
-        update()
-    }, 20)
-    */
-    
 }
 
