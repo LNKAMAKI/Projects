@@ -1,6 +1,5 @@
 let nan = 1
 //let timer = 0
-mousey = 0
 mousey2 = 0
 let changetension = false
 let changedamping = false
@@ -106,11 +105,11 @@ function start() {
     setInterval( () => {
 
         if (doty.length == 0) {
-                doty.push(mousey)
-            }else if (doty[doty.length - 1] != mousey) {
-                doty = [mousey]
+                doty.push(mousey2)
+            }else if (doty[doty.length - 1] != mousey2) {
+                doty = [mousey2]
             }else {
-                doty.push(mousey)
+                doty.push(mousey2)
             }
 
          if ((mousedown == true && dot != -1)) {
@@ -352,10 +351,10 @@ function start() {
         c.fill()
 
         c.fillStyle = 'black' 
-        c.fillRect(xinitial - comp - comp2,beedpos - alt,comp2/2,alt2/2)
+        c.fillRect(xinitial - comp - comp2,beedpos - alt,comp2/2,alt2/3)
         c.fill()
 
-
+    /*
             c.beginPath()
             c.lineWidth = '4.4'
             c.strokeStyle = 'black'
@@ -424,7 +423,24 @@ function start() {
             c.moveTo(  2*radius*( beedsnumber - 1) + radius + xinitial - 12,beedpos + 45)
             c.lineTo(  2*radius*( beedsnumber - 1) + radius + xinitial + 12,beedpos + 45)
             c.stroke()
+*/
+            elradius = 5
+            c.beginPath()
+            c.ellipse(xinitial + 2*radius*beedsnumber + elradius, yinitial + beeds[beeds.length - 1].y, elradius, elradius/3, 0, Math.PI, 2*Math.PI)
+            c.strokeStyle = 'black'
+            c.stroke()
 
+            c.beginPath()
+            c.fillStyle = '#acacac'
+            c.fillRect(xinitial + 2*radius*beedsnumber + elradius - 2.5,0,5,150)
+            c.lineWidth = '0.4'
+            c.strokeRect(xinitial + 2*radius*beedsnumber + elradius - 2.5,0,5,150)
+
+            elradius = 5
+            c.beginPath()
+            c.ellipse(xinitial + 2*radius*beedsnumber + elradius,yinitial + beeds[beeds.length - 1].y, elradius, elradius/3, 0, 0, Math.PI)
+            c.lineWidth = '0.6'
+            c.stroke()
             // draw last ball 
             /*
             c.beginPath()
@@ -443,7 +459,7 @@ function start() {
 }
   
    setInterval(() => {
-    this.document.getElementById('par4').innerText = 'mousey: ' + mousey2
+    this.document.getElementById('par4').innerText = 'y: ' + Number(Number(beeds[0].y) + Number(yinitial))
     this.document.getElementById('par1').innerText = 'dy: ' + dy
     this.document.getElementById('par2').innerText = 'timers: ' + timers.length
 
@@ -456,7 +472,31 @@ function start() {
         dy = timers[timers.length - 1] - timers[timers.length - 2]
         timers = []
         if (dot != -1) {
-        beeds[0].y = beeds[0].y + dy*2
+            cango = true
+            if (beeds[0].y + yinitial >= 120) {
+                if (dy < 0) {
+                }else{
+                    cango = false
+                }
+            }
+
+            if (beeds[0].y + yinitial <= 50) {
+                if (dy > 0) {
+                }else{
+                    cango = false
+                }
+            }
+
+            par = 1.2
+            if (cango == true) {
+            if (beeds[0].y + yinitial + dy*par > 120) {
+                beeds[0].y += 120 - yinitial - beeds[0].y
+            }else if (beeds[0].y + yinitial + dy*par < 50) {
+                beeds[0].y += 50 - yinitial - beeds[0].y
+            }else{
+                beeds[0].y += dy*par
+            }
+            }
         }
     }
       //beeds[0].y = mousey - yinitial
@@ -474,12 +514,12 @@ window.addEventListener('mousemove', function (event) {
  alt2 = ((event.y)/cHeight)*150 // alt2 = sem limites de y inclusos
  mousex = ((event.x - (bodyWidth - cWidth)/2)/cWidth)*300 // mousex dentro das coordenadas do canva
  if (alt >= 50 && alt <= 120) {
- } else if (alt < 50) {
-  alt = 50
+ } else if (alt < 0) {
+  alt = 0
  }else if (alt > 120){
   alt = 120
  }
- mousey = alt + 59 - yinitial // 65.5 - referente ao padding superior
+ //mousey = alt + 59 - yinitial // 65.5 - referente ao padding superior
  mousey2 = alt2 + 59 - yinitial
 
 //this.document.getElementById('par3').innerText = 'mousey: ' + mousey
@@ -504,10 +544,10 @@ window.addEventListener('mousemove', function (event) {
    let dentro = mousex >= xinitial - comp - comp2 && 
              mousex <= xinitial - comp &&
              mousey2 >= beeds[0].y + yinitial - 10 && 
-             mousey2 <= beeds[0].y + yinitial + 20;
+             mousey2 <= beeds[0].y + yinitial + alt2;
 
     if (mousedown == true && dentro) {
-        document.body.style.cursor = 'grabbing'
+        document.body.style.cursor = 'grab'
         dot = 0
         //beeds[0].y = mousey - yinitial
     }
