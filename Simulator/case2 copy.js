@@ -11,7 +11,7 @@ function start() {
     tension = 80
     density = 0.02
     v = (Math.sqrt(tension/density))
-    L = 270
+    L = 230
     beedsnumber = 60//(L/500)*250
     radius = (L/beedsnumber)/2
     modos = beedsnumber/4.3 
@@ -21,7 +21,7 @@ function start() {
     t = 0
     timer = 0
     yinitial = 80 // espaçamento vertical
-    xinitial = 15 // espaçamento horizontal
+    xinitial = 40 // espaçamento horizontal
     pi = Math.PI
     dot = -1
     gamma = -0
@@ -308,9 +308,121 @@ function start() {
         }
         c.fill()
         c.lineWidth = '0.6'
+        c.strokeStyle = 'black'
         c.stroke()
         c.closePath()
     }
+
+    beedpos = beeds[0].y + yinitial
+    
+     c.beginPath()
+        c.lineWidth = '0.9'
+        c.fillStyle = '#B5B6B9'
+        comp = 15
+        alt = 7
+        c.fillRect(xinitial - comp,beedpos + radius,comp + 2,alt)
+        c.strokeRect(xinitial - comp,beedpos + radius, comp + 2,alt)
+        c.fill()
+
+        c.beginPath()
+        c.fillStyle = '#B5B6B9'
+        comp = 15
+        alt = 7
+        c.fillRect(xinitial - comp,beedpos - radius - alt,comp + 2,alt)
+        c.strokeRect(xinitial - comp,beedpos - radius - alt, comp + 2,alt)
+        c.fill()
+
+        comp2 = 12
+        alt2 = 74
+        c.beginPath()
+        c.fillStyle = 'rgb(211, 21, 21)'      
+        c.fillRect(xinitial - comp - comp2,beedpos - radius - alt,comp2,alt2)
+        c.strokeRect(xinitial - comp - comp2,beedpos - radius - alt,comp2,alt2)
+        c.fill()
+
+        alt3 = 16
+        c.beginPath()
+        c.fillStyle = 'gray' 
+        c.fillRect(xinitial - comp - comp2, beedpos - radius - alt - alt3,comp + comp2 + 2,alt3)
+        c.strokeStyle = 'black'
+        c.strokeRect(xinitial - comp - comp2, beedpos - radius -alt - alt3,comp + comp2 + 2,alt3)
+        c.fill()
+
+        c.fillStyle = 'black' 
+        c.fillRect(xinitial - comp - comp2,beedpos - alt,comp2/2,alt2/3)
+        c.fill()
+
+        beedpos = yinitial
+
+            c.beginPath()
+            c.lineWidth = '4.4'
+            c.strokeStyle = 'black'
+            c.moveTo(  2*radius*( beedsnumber - 1) + radius + xinitial,beedpos + radius)
+            c.lineTo(  2*radius*( beedsnumber - 1) + radius + xinitial,beedpos + 45)
+            c.stroke() 
+
+            c.beginPath()
+            c.lineWidth = '3'
+            c.strokeStyle = '#B5B6B9'
+            c.moveTo(  2*radius*( beedsnumber - 1) + radius + xinitial,beedpos + radius)
+            c.lineTo(  2*radius*( beedsnumber - 1) + radius + xinitial,beedpos + 45)
+            c.stroke()
+
+            c.beginPath()
+            c.lineWidth = '11'
+            c.strokeStyle = 'black'
+            c.moveTo( 2*radius*( beedsnumber - 1) + radius + xinitial + 1.5,beedpos - 14)
+            c.lineTo( 2*radius*( beedsnumber - 1) + radius + xinitial + 1.5,beedpos - 4)
+            c.stroke()
+
+            c.beginPath()
+            c.lineWidth = '2.6'
+            c.strokeStyle = 'black'
+            c.moveTo(  2*radius*( beedsnumber - 1) + radius + xinitial + 9,beedpos - 3.6)
+            c.lineTo(  2*radius*( beedsnumber - 1) + radius + xinitial - 5.6,beedpos - 3.6)
+            c.stroke()
+
+            c.beginPath()
+            c.strokeStyle = 'black'
+            c.lineWidth = '8'
+            c.arc(  2*radius*( beedsnumber - 1) + radius + xinitial + 6.6,beedpos + 1,15,3*Math.PI/2 - 0.6,2*Math.PI)
+            c.stroke()
+
+
+            c.beginPath()
+            c.lineWidth = '8'
+            c.strokeStyle = 'black'
+            c.moveTo( 2*radius*( beedsnumber - 1) + radius + radius + xinitial + 19.6,beedpos + 25)
+            c.lineTo( 2*radius*( beedsnumber - 1) + radius + radius + xinitial + 19.6,beedpos - 5)
+            c.stroke()
+
+            c.beginPath()
+            c.strokeStyle = 'black'
+            c.lineWidth = '8'
+            c.arc(  2*radius*( beedsnumber - 1) + radius + xinitial + 6.6,beedpos + 18,15,0,Math.PI/2 + 0.5)
+            c.stroke()
+
+            c.beginPath()
+            c.lineWidth = '11'
+            c.strokeStyle = 'black'
+            c.moveTo(  2*radius*( beedsnumber - 1) + radius + xinitial + 0.5,beedpos + 26)
+            c.lineTo(  2*radius*( beedsnumber - 1) + radius + xinitial + 0.5,beedpos + 35)
+            c.stroke()
+
+            c.beginPath()
+            c.lineWidth = '4'
+            c.strokeStyle = 'black'
+            c.moveTo(  2*radius*( beedsnumber - 1) + radius + xinitial - 12.5,beedpos + 45)
+            c.lineTo(  2*radius*( beedsnumber - 1) + radius + xinitial + 12.5,beedpos + 45)
+            c.stroke()
+
+            c.beginPath()
+            c.lineWidth = '3'
+            c.strokeStyle = '#B5B6B9'
+            c.moveTo(  2*radius*( beedsnumber - 1) + radius + xinitial - 12,beedpos + 45)
+            c.lineTo(  2*radius*( beedsnumber - 1) + radius + xinitial + 12,beedpos + 45)
+            c.stroke()
+
 }
 
     window.addEventListener('keypress', function(event) {
