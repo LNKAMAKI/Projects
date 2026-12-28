@@ -163,9 +163,9 @@ function start() {
       //document.getElementById('par2').innerText = 'timer: ' + timer
       document.getElementById('par3').innerText = 't: ' + t + ' tension: ' + tension
       
-            if (beed != 0) {
-            this.beeds[beed].y = this.beeds[0].y*(1 - x/this.L)
-            this.beeds[beed].velocity = this.beeds[0].velocity*(1 - x/this.L)
+            //if (beed != 0) {
+            this.beeds[beed].y = amp*sen(q*t)
+            this.beeds[beed].velocity = amp*q*cos(q*t)
             for (n = 1; n <= modos; n++) {
         
             switch (((n*pi*v)/L)**2 - gamma**2 > 0) {
@@ -184,7 +184,7 @@ function start() {
         let cn = (2 * amp * q**2 * ((n*pi*v/L)**2 - q**2 - 4 * gamma**2)) / denom
         let dn = (4 * amp * gamma * q * (n*pi*v/L)**2) / denom
 
-        
+
             if (casedamping == 1) {
                 beeds[beed].y += sen((n*pi*x)/L)*(f()*(ans[n - 1]*sen(wn*t) + bns[n - 1]*cos(wn*t)) + cn*sen(q*t) + dn*cos(q*t))
                 beeds[beed].velocity += f()*wn*sen((n*pi*x)/L)*(ans[n - 1]*cos(wn*t) - bns[n - 1]*sen(wn*t)) +  gamma*f()*sen((n*pi*x)/L)*(ans[n - 1]*sen(wn*t) + bns[n - 1]*cos(wn*t)) 
@@ -196,7 +196,7 @@ function start() {
             }
        
         }
-    }
+    //}
 
         beeds[beed].ycenter = yinitial + beeds[beed].y
         beeds[beed].yinf = yinitial + beeds[beed].y - radius
@@ -350,7 +350,7 @@ function start() {
 }
 
 
-
+/*
 window.addEventListener('mousemove', function (event) {
 
  cWidth = Number(this.document.getElementById('canvas').offsetWidth) // pega comprimento do canvas
@@ -382,7 +382,7 @@ let dentro = mousex >= xinitial - comp - comp2 &&
 
     if (mousedown == true && dentro) {
         document.body.style.cursor = 'grab'
-        dot = 0
+        //dot = 0
     }
 
     if (ys.length == 0) {
@@ -412,17 +412,18 @@ let dentro = mousex >= xinitial - comp - comp2 &&
             par = 1
             if (cango == true) {
             if (beeds[0].y + yinitial + dy*par > 120) {
-                beeds[0].y += 120 - yinitial - beeds[0].y
+                //beeds[0].y += 120 - yinitial - beeds[0].y
             }else if (beeds[0].y + yinitial + dy*par < 50) {
-                beeds[0].y += 50 - yinitial - beeds[0].y
+                //beeds[0].y += 50 - yinitial - beeds[0].y
             }else{
-                beeds[0].y += dy*par
+                //beeds[0].y += dy*par
             }
             }
         }
     } 
  
 })
+*/
 
 window.addEventListener('mousedown', function (event) {
     mousedown = true
