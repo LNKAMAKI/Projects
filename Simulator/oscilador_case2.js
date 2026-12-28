@@ -13,8 +13,8 @@ function start() {
     tension = 80
     density = 0.02
     v = (Math.sqrt(tension/density))
-    L = 250
-    beedsnumber = 80//(L/500)*250
+    L = 230
+    beedsnumber = 60//(L/500)*250
     radius = (L/beedsnumber)/2
     modos = 19 //beedsnumber/4.3 
     ans = []
@@ -28,8 +28,8 @@ function start() {
     dot = -1
     gamma = -0
     mousedown = false
-    amp = 15
-    q = 3.4
+    amp = 10
+    q = 4
     //Math.exp(gamma*t) //f()
     c = document.getElementById('canvas').getContext('2d')
     canv = document.getElementById('canvas')
@@ -74,6 +74,18 @@ function start() {
         let cn = (2 * amp * q**2 * ((n*pi*v/L)**2 - q**2 - 4 * gamma**2)) / denom
         let dn = (4 * amp * gamma * q * (n*pi*v/L)**2) / denom
 
+        let phi = q * timer
+        let cn2 = cn*cos(phi) - dn*sen(phi)
+        let dn2 = cn*sen(phi) + dn*cos(phi)
+
+        if (casedamping == 1) {
+            an = -q*cn2 - (2*beeds[0].velocity)/(n*pi)
+            bn = -dn2   - (2*beeds[0].y)/(n*pi)
+        } else if (casedamping == 3) {
+            bn = -dn2/2 - (q*cn2 - gamma*dn2)/(2*w) - (beeds[0].y)/(n*pi) - (beeds[0].velocity)/(n*pi*w) + (beeds[0].y*gamma)/(n*pi*w)
+            an = -dn2/2 + (q*cn2 - gamma*dn2)/(2*w) - (beeds[0].y)/(n*pi) + (beeds[0].velocity)/(n*pi*w) - (beeds[0].y*gamma)/(n*pi*w)
+        }
+        /*
          if (casedamping == 1) {
                 an = -q*cn  - (2*beeds[0].velocity)/(n*pi) // - (2*amp*q)/(n*pi)
                 bn = -dn -(2*beeds[0].y)/(n*pi)
@@ -83,6 +95,7 @@ function start() {
                 an = - dn/2 + (q*cn - gamma*dn)/(2*w) - (beeds[0].y)/(n*pi) + (beeds[0].velocity)/(n*pi*w) - (beeds[0].y*gamma)/(n*pi*w)
                 //amp*q/(n*pi*w)
         }
+                */
 
         for (beed in beeds) {
             y = beeds[beed].y
@@ -142,6 +155,7 @@ function start() {
         //this.document.getElementById('par3').innerText = ' caso: ' + casedamping
 
         t += 0.018
+        timer += 0.018
         //c.clearRect(0, 0, 300, 150)
         for (beed in beeds) {
         x = beeds[beed].xcenter
@@ -153,9 +167,13 @@ function start() {
       document.getElementById('par2').innerText = 'timer: ' + timer
       document.getElementById('par3').innerText = 't: ' + t + ' tension: ' + tension
       
-            //if (beed != 0) {
-            this.beeds[beed].y = amp*sen(q*timer)*(1 - x/L)
-            this.beeds[beed].velocity = amp*q*cos(q*timer)*(1 - x/L)
+         if (beed == 0) {
+            beeds[beed].y = amp*sen(q*timer)
+            beeds[beed].velocity = amp*q*cos(q*timer)
+         }
+            if (beed != 0) {
+            beeds[beed].y = amp*sen(q*timer)*(1 - x/L)
+            beeds[beed].velocity = amp*q*cos(q*timer)*(1 - x/L)
             for (n = 1; n <= modos; n++) {
         
             switch (((n*pi*v)/L)**2 - gamma**2 > 0) {
@@ -176,17 +194,17 @@ function start() {
 
 
             if (casedamping == 1) {
-                beeds[beed].y += sen((n*pi*x)/L)*(f()*(ans[n - 1]*sen(wn*t) + bns[n - 1]*cos(wn*t)) + cn*sen(q*t) + dn*cos(q*t))
+                beeds[beed].y += sen((n*pi*x)/L)*(f()*(ans[n - 1]*sen(wn*t) + bns[n - 1]*cos(wn*t)) + cn*sen(q*timer) + dn*cos(q*timer))
                 beeds[beed].velocity += f()*wn*sen((n*pi*x)/L)*(ans[n - 1]*cos(wn*t) - bns[n - 1]*sen(wn*t)) +  gamma*f()*sen((n*pi*x)/L)*(ans[n - 1]*sen(wn*t) + bns[n - 1]*cos(wn*t)) 
-                + sen((n*pi*x)/L)*(cn*q*cos(q*t) - dn*q*sen(q*t))
+                + sen((n*pi*x)/L)*(cn*q*cos(q*timer) - dn*q*sen(q*timer))
 
             }else if (casedamping == 3) {
-                 beeds[beed].y += (bns[n - 1] * Math.exp((gamma + wn) * t) + ans[n - 1] * Math.exp((gamma - wn) * t) + cn*sen(q*t) + dn*cos(q*t)) * sen(n * pi * x / L)
-                 beeds[beed].velocity += ((gamma + wn) * bns[n - 1] * Math.exp((gamma + wn) * t) + (gamma - wn) * ans[n - 1] * Math.exp((gamma - wn) * t) + cn*q*cos(q*t) - dn*q*sen(q*t)) * sen(n * pi * x / L)
+                 beeds[beed].y += (bns[n - 1] * Math.exp((gamma + wn) * t) + ans[n - 1] * Math.exp((gamma - wn) * t) + cn*sen(q*timer) + dn*cos(q*timer)) * sen(n * pi * x / L)
+                 beeds[beed].velocity += ((gamma + wn) * bns[n - 1] * Math.exp((gamma + wn) * t) + (gamma - wn) * ans[n - 1] * Math.exp((gamma - wn) * t) + cn*q*cos(q*timer) - dn*q*sen(q*timer)) * sen(n * pi * x / L)
             }
        
         }
-    //}
+    }
 
         beeds[beed].ycenter = yinitial + beeds[beed].y
         beeds[beed].yinf = yinitial + beeds[beed].y - radius
@@ -198,10 +216,8 @@ function start() {
     //document.getElementById('par2').innerText =  'mousedown: ' + mousedown
 
 
-    timer += 0.01
-
     drawWave()
-},1)
+},0)
 
 
     // desenhar onda
