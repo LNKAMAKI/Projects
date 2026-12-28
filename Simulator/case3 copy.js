@@ -228,7 +228,7 @@ function start() {
         if (beed != dot) {
             c.fillStyle = 'red'
         }else{
-            c.fillStyle = 'blue'
+            c.fillStyle = 'red'
         }
         c.fill()
         c.lineWidth = '0.6'
@@ -480,7 +480,7 @@ window.addEventListener('mousemove', function (event) {
 
     beed = 0
     if (mousedown == true && mousex < beeds[beed].xsup + xinitial + 20 && mousex > beeds[beed].xinf + xinitial - 20 && mousey2 < beeds[beed].ysup + 20 && mousey2 > beeds[beed].yinf - 20 && beed == 0) {
-         dot = 0
+         //dot = 0
         //beeds[0].y = mousey2 - yinitial
          //beeds[beed].y = mousey - yinitial
    }

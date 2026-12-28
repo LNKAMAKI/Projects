@@ -202,7 +202,7 @@ function start() {
     timer += 0.01
 
     drawWave()
-},5)
+},1)
 
 
     // desenhar onda
@@ -265,6 +265,7 @@ function start() {
 
         beedpos = yinitial
 
+        
             c.beginPath()
             c.lineWidth = '4.4'
             c.strokeStyle = 'black'
@@ -333,6 +334,7 @@ function start() {
             c.moveTo(  2*radius*( beedsnumber - 1) + radius + xinitial - 12,beedpos + 45)
             c.lineTo(  2*radius*( beedsnumber - 1) + radius + xinitial + 12,beedpos + 45)
             c.stroke()
+
 
 }
 

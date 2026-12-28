@@ -1,0 +1,460 @@
+let nan = 1
+//let timer = 0
+let changetension = false
+let changedamping = false
+let doty = []
+let nowdot = -1
+let still = false
+ys = []
+dy = 0
+mousey2 = 0
+function start() {
+    func2 = 0
+    tension = 80
+    density = 0.02
+    v = (Math.sqrt(tension/density))
+    L = 230
+    beedsnumber = 60//(L/500)*250
+    radius = (L/beedsnumber)/2
+    modos = 19 //beedsnumber/4.3 
+    ans = []
+    bns = []
+    beeds = []
+    t = 0
+    timer = 0
+    yinitial = 80 // espaçamento vertical
+    xinitial = 40 // espaçamento horizontal
+    pi = Math.PI
+    dot = -1
+    gamma = -0
+    mousedown = false
+    amp = 3
+    q = 2
+    //Math.exp(gamma*t) //f()
+    c = document.getElementById('canvas').getContext('2d')
+    canv = document.getElementById('canvas')
+    cHeight = canv.offsetHeight
+
+    for (n = 0; n < beedsnumber; n++) {
+        if (n == 0) {
+      object = {xinf: n*radius*2, xcenter: n*radius*2 + radius, xsup: n*radius*2 + 2*radius, y: 0,ycenter: yinitial, yinf: yinitial - radius,ysup: yinitial + radius,  velocity: amp*q}
+      beeds.push(object)
+        }else{
+            object = {xinf: n*radius*2, xcenter: n*radius*2 + radius, xsup: n*radius*2 + 2*radius, y: 0,ycenter: yinitial, yinf: yinitial - radius,ysup: yinitial + radius,  velocity: 0}
+      beeds.push(object)
+        }
+    }
+
+
+    //an = 2/(w*L)*Integral(velocity.sen(n*pi*x/L).dx)
+    //bn = (2/L)*Integral(y.sen(n*pi*x/L).dx)
+    
+    update()
+    
+
+    function update() {
+        //document.getElementById('par4').innerText = ''
+         ans = []
+         bns = []
+     for (n = 1; n <= modos; n++) {
+        casedamping = 1
+        switch (((n*pi*v)/L)**2 - gamma**2 > 0) {
+            case true:
+                w = (((n*pi*v)/L)**2 - gamma**2)**(1/2)
+                casedamping = 1
+                break
+            case false:
+                w = (gamma**2 - ((n*pi*v)/L)**2)**(1/2) 
+                casedamping = 3
+                break
+        }
+       
+         if (this.casedamping == 1) {
+                an = -(2*beeds[0].velocity)/(n*pi)
+                bn = -(2*beeds[0].y)/(n*pi)
+        }else if (this.casedamping == 3) {
+                bn = -(this.beeds[0].y)/(n*pi) - (this.beeds[0].velocity)/(n*pi*w) + (this.beeds[0].y*gamma)/(n*pi*w)
+                an = -(this.beeds[0].y)/(n*pi) + (this.beeds[0].velocity)/(n*pi*w) - (this.beeds[0].y*gamma)/(n*pi*w)
+        }
+
+        for (beed in beeds) {
+            y = beeds[beed].y
+            velocity = beeds[beed].velocity
+            xf = beeds[beed].xsup // limite superior
+            xi = beeds[beed].xinf // limite inferior
+            if (casedamping == 1) {
+                an += (2/(L))*velocity*(-(L/(n*pi))*(cos((n*pi*xf)/L) - cos((n*pi*xi)/L)))
+                bn += (2/L)*y*(-(L/(n*pi))*(cos((n*pi*xf)/L) - cos((n*pi*xi)/L)))
+            }else if (casedamping == 3) {
+                an += (((1 / L)*y - 1/(w * L)*velocity + (gamma/(w * L)) * y))*(-(L/(n*pi))*(cos((n*pi*xf)/L) - cos((n*pi*xi)/L)))
+                bn += (((1 / L)*y + 1/(w * L)*velocity - (gamma/(L * w)) * y))*(-(L/(n*pi))*(cos((n*pi*xf)/L) - cos((n*pi*xi)/L)))
+            }
+        }
+        if (casedamping == 1 || casedamping == 2) {
+         ans.push((an - gamma*bn)/w)
+        }else{
+         ans.push(an)
+        }
+        //document.getElementById('par4').innerText += Math.round(an) + ', '
+        bns.push(bn)
+        if (n == 1) {
+            //this.document.getElementById('par1').innerText = an + ' ' + bn
+        }
+     }
+    }
+    
+    //animate()
+    
+    // determinar y + pinning condition + drawWave
+    setInterval(() => {
+
+        if (doty.length == 0) {
+                doty.push(mousey2)
+            }else if (doty[doty.length - 1] != mousey2) {
+                doty = [mousey2]
+            }else {
+                doty.push(mousey2)
+            }
+
+         if ((mousedown == true && dot != -1)) {
+            if (doty.length == 1) {
+            //console.log('doty',doty.length)
+            if (dot != -1) {
+            }
+            //tension += 0.1
+            gamma = Number(document.getElementById('damping').value)*-1
+            v = (Math.sqrt(tension/density))
+            timer = 0
+            t = 0
+            update()
+            changetension = false
+            changedamping = false
+        }
+        }
+
+         if (changetension == true || changedamping == true) {
+            //console.log('doty',doty.length)
+            if (dot != -1) {
+            }
+            //tension += 0.1
+            gamma = Number(document.getElementById('damping').value)*-1
+            v = (Math.sqrt(tension/density))
+            timer = 0
+            t = 0
+            update()
+            changetension = false
+            changedamping = false
+        }
+
+
+        //this.document.getElementById('par1').innerText = 'wn: ' + (pi * v)/L 
+        //this.document.getElementById('par2').innerText = ' gamma: ' + gamma
+        //this.document.getElementById('par3').innerText = ' caso: ' + casedamping
+
+        t += 0.018
+        //c.clearRect(0, 0, 300, 150)
+        for (beed in beeds) {
+        x = beeds[beed].xcenter
+
+        // calculando posições das contas
+        
+      // if (beed != dot) { 
+      //document.getElementById('par1').innerText = 
+      //document.getElementById('par2').innerText = 'timer: ' + timer
+      document.getElementById('par3').innerText = 't: ' + t + ' tension: ' + tension
+      
+            if (beed != 0) {
+            this.beeds[beed].y = this.beeds[0].y*(1 - x/this.L)
+            this.beeds[beed].velocity = this.beeds[0].velocity*(1 - x/this.L)
+            for (n = 1; n <= modos; n++) {
+        
+            switch (((n*pi*v)/L)**2 - gamma**2 > 0) {
+            case true:
+                wn = (((n*pi*v)/L)**2 - gamma**2)**(1/2)
+                casedamping = 1
+                break
+            case false:
+                wn = (gamma**2 - ((n*pi*v)/L)**2)**(1/2) 
+                casedamping = 3
+                break
+        }
+       
+            if (casedamping == 1) {
+                beeds[beed].y += f()*sen((n*pi*x)/L)*(ans[n - 1]*sen(wn*t) + bns[n - 1]*cos(wn*t))
+                beeds[beed].velocity += f()*wn*sen((n*pi*x)/L)*(ans[n - 1]*cos(wn*t) - bns[n - 1]*sen(wn*t)) +  gamma*f()*sen((n*pi*x)/L)*(ans[n - 1]*sen(wn*t) + bns[n - 1]*cos(wn*t))
+
+            }else if (casedamping == 3) {
+                 beeds[beed].y += (bns[n - 1] * Math.exp((gamma + wn) * t) + ans[n - 1] * Math.exp((gamma - wn) * t)) * sen(n * pi * x / L)
+                 beeds[beed].velocity += ((gamma + wn) * bns[n - 1] * Math.exp((gamma + wn) * t) + (gamma - wn) * ans[n - 1] * Math.exp((gamma - wn) * t)) * sen(n * pi * x / L)
+            }
+       
+        }
+    }
+
+        beeds[beed].ycenter = yinitial + beeds[beed].y
+        beeds[beed].yinf = yinitial + beeds[beed].y - radius
+        beeds[beed].ysup = yinitial + beeds[beed].y + radius
+
+    }
+
+    //document.getElementById('par1').innerText =  'dot: ' + dot
+    //document.getElementById('par2').innerText =  'mousedown: ' + mousedown
+
+
+    timer += 0.01
+
+    drawWave()
+},1)
+
+
+    // desenhar onda
+   function drawWave() {
+    c.clearRect(0, 0, 300, 150)
+    for (beed in beeds){
+        c.beginPath()
+        x = beeds[beed].xcenter
+        c.arc(x + xinitial,beeds[beed].y + yinitial,radius,0,2*pi) 
+        if (beed != dot) {
+            c.fillStyle = 'red'
+        }else{
+            c.fillStyle = 'blue'
+        }
+        c.fill()
+        c.lineWidth = '0.6'
+        c.strokeStyle = 'black'
+        c.stroke()
+        c.closePath()
+    }
+
+    beedpos = beeds[0].y + yinitial
+    
+     c.beginPath()
+        c.lineWidth = '0.9'
+        c.fillStyle = '#B5B6B9'
+        comp = 15
+        alt = 7
+        c.fillRect(xinitial - comp,beedpos + radius,comp + 2,alt)
+        c.strokeRect(xinitial - comp,beedpos + radius, comp + 2,alt)
+        c.fill()
+
+        c.beginPath()
+        c.fillStyle = '#B5B6B9'
+        comp = 15
+        alt = 7
+        c.fillRect(xinitial - comp,beedpos - radius - alt,comp + 2,alt)
+        c.strokeRect(xinitial - comp,beedpos - radius - alt, comp + 2,alt)
+        c.fill()
+
+        comp2 = 12
+        alt2 = 74
+        c.beginPath()
+        c.fillStyle = 'rgb(211, 21, 21)'      
+        c.fillRect(xinitial - comp - comp2,beedpos - radius - alt,comp2,alt2)
+        c.strokeRect(xinitial - comp - comp2,beedpos - radius - alt,comp2,alt2)
+        c.fill()
+
+        alt3 = 16
+        c.beginPath()
+        c.fillStyle = 'gray' 
+        c.fillRect(xinitial - comp - comp2, beedpos - radius - alt - alt3,comp + comp2 + 2,alt3)
+        c.strokeStyle = 'black'
+        c.strokeRect(xinitial - comp - comp2, beedpos - radius -alt - alt3,comp + comp2 + 2,alt3)
+        c.fill()
+
+        c.fillStyle = 'black' 
+        c.fillRect(xinitial - comp - comp2,beedpos - alt,comp2/2,alt2/3)
+        c.fill()
+
+        beedpos = yinitial
+
+        
+            c.beginPath()
+            c.lineWidth = '4.4'
+            c.strokeStyle = 'black'
+            c.moveTo(  2*radius*( beedsnumber - 1) + radius + xinitial,beedpos + radius)
+            c.lineTo(  2*radius*( beedsnumber - 1) + radius + xinitial,beedpos + 45)
+            c.stroke() 
+
+            c.beginPath()
+            c.lineWidth = '3'
+            c.strokeStyle = '#B5B6B9'
+            c.moveTo(  2*radius*( beedsnumber - 1) + radius + xinitial,beedpos + radius)
+            c.lineTo(  2*radius*( beedsnumber - 1) + radius + xinitial,beedpos + 45)
+            c.stroke()
+
+            c.beginPath()
+            c.lineWidth = '11'
+            c.strokeStyle = 'black'
+            c.moveTo( 2*radius*( beedsnumber - 1) + radius + xinitial + 1.5,beedpos - 14)
+            c.lineTo( 2*radius*( beedsnumber - 1) + radius + xinitial + 1.5,beedpos - 4)
+            c.stroke()
+
+            c.beginPath()
+            c.lineWidth = '2.6'
+            c.strokeStyle = 'black'
+            c.moveTo(  2*radius*( beedsnumber - 1) + radius + xinitial + 9,beedpos - 3.6)
+            c.lineTo(  2*radius*( beedsnumber - 1) + radius + xinitial - 5.6,beedpos - 3.6)
+            c.stroke()
+
+            c.beginPath()
+            c.strokeStyle = 'black'
+            c.lineWidth = '8'
+            c.arc(  2*radius*( beedsnumber - 1) + radius + xinitial + 6.6,beedpos + 1,15,3*Math.PI/2 - 0.6,2*Math.PI)
+            c.stroke()
+
+
+            c.beginPath()
+            c.lineWidth = '8'
+            c.strokeStyle = 'black'
+            c.moveTo( 2*radius*( beedsnumber - 1) + radius + radius + xinitial + 19.6,beedpos + 25)
+            c.lineTo( 2*radius*( beedsnumber - 1) + radius + radius + xinitial + 19.6,beedpos - 5)
+            c.stroke()
+
+            c.beginPath()
+            c.strokeStyle = 'black'
+            c.lineWidth = '8'
+            c.arc(  2*radius*( beedsnumber - 1) + radius + xinitial + 6.6,beedpos + 18,15,0,Math.PI/2 + 0.5)
+            c.stroke()
+
+            c.beginPath()
+            c.lineWidth = '11'
+            c.strokeStyle = 'black'
+            c.moveTo(  2*radius*( beedsnumber - 1) + radius + xinitial + 0.5,beedpos + 26)
+            c.lineTo(  2*radius*( beedsnumber - 1) + radius + xinitial + 0.5,beedpos + 35)
+            c.stroke()
+
+            c.beginPath()
+            c.lineWidth = '4'
+            c.strokeStyle = 'black'
+            c.moveTo(  2*radius*( beedsnumber - 1) + radius + xinitial - 12.5,beedpos + 45)
+            c.lineTo(  2*radius*( beedsnumber - 1) + radius + xinitial + 12.5,beedpos + 45)
+            c.stroke()
+
+            c.beginPath()
+            c.lineWidth = '3'
+            c.strokeStyle = '#B5B6B9'
+            c.moveTo(  2*radius*( beedsnumber - 1) + radius + xinitial - 12,beedpos + 45)
+            c.lineTo(  2*radius*( beedsnumber - 1) + radius + xinitial + 12,beedpos + 45)
+            c.stroke()
+
+
+}
+
+}
+
+
+
+window.addEventListener('mousemove', function (event) {
+
+ cWidth = Number(this.document.getElementById('canvas').offsetWidth) // pega comprimento do canvas
+ bodyWidth = Number(this.document.body.offsetWidth) // pega comprimento do body do documento
+ alt = ((event.y)/cHeight)*150 // alt = com limites de y inclusos
+ alt2 = ((event.y)/cHeight)*150 // alt2 = sem limites de y inclusos
+ mousex = ((event.x - (bodyWidth - cWidth)/2)/cWidth)*300 // mousex dentro das coordenadas do canva
+ if (alt >= 50 && alt <= 120) {
+ } else if (alt < 50) {
+  alt = 50
+ }else if (alt > 120){
+  alt = 120
+ }
+ 
+ mousey2 = alt2 + 65.5 - yinitial
+
+
+ if (mousedown == true && dot != -1) {
+   
+ }else{
+    dot = -1
+    document.body.style.cursor = 'default'
+ }
+    
+let dentro = mousex >= xinitial - comp - comp2 && 
+             mousex <= xinitial - comp &&
+             mousey2 >= beeds[0].y + yinitial - 10 && 
+             mousey2 <= beeds[0].y + yinitial + alt2;
+
+    if (mousedown == true && dentro) {
+        document.body.style.cursor = 'grab'
+        dot = 0
+    }
+
+    if (ys.length == 0) {
+        ys.push(mousey2)
+    }else if (ys[ys.length - 1] != mousey2) {
+        ys.push(mousey2)
+    }
+    if (ys.length > 1) {
+        dy = ys[ys.length - 1] - ys[ys.length - 2]
+        ys = []
+        if (dot != -1) {
+            cango = true
+            if (beeds[0].y + yinitial >= 120) {
+                if (dy < 0) {
+                }else{
+                    cango = false
+                }
+            }
+
+            if (beeds[0].y + yinitial <= 50) {
+                if (dy > 0) {
+                }else{
+                    cango = false
+                }
+            }
+
+            par = 1
+            if (cango == true) {
+            if (beeds[0].y + yinitial + dy*par > 120) {
+                beeds[0].y += 120 - yinitial - beeds[0].y
+            }else if (beeds[0].y + yinitial + dy*par < 50) {
+                beeds[0].y += 50 - yinitial - beeds[0].y
+            }else{
+                beeds[0].y += dy*par
+            }
+            }
+        }
+    } 
+ 
+})
+
+window.addEventListener('mousedown', function (event) {
+    mousedown = true
+})
+
+window.addEventListener('mouseup', function (event) {
+    mousedown = false
+    dot = -1
+})
+
+// quando o atrito muda
+function changeDamping() {
+    changedamping = true
+    gamma = Number(document.getElementById('damping').value)*-1
+}
+
+// quando a tensão muda
+function changeTension() {
+    changetension = true
+    tension = Number(document.getElementById('tension').value)
+}
+
+function f() {
+    return Math.exp(gamma*timer)
+}
+
+
+
+
+
+
+
+
+
+function sen(number) {
+    return Math.sin(number)
+}
+
+function cos(number) {
+    return Math.cos(number)
+}
+
