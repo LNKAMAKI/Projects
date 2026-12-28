@@ -179,13 +179,20 @@ function start() {
                 break
         }
        
+        let denom = n * pi * (((n*pi*v/L)**2 - q**2)**2 + 4 * gamma**2 * q**2)
+
+        let cn = (2 * amp * q**2 * ((n*pi*v/L)**2 - q**2 - 4 * gamma**2)) / denom
+        let dn = (4 * amp * gamma * q * (n*pi*v/L)**2) / denom
+
+        
             if (casedamping == 1) {
-                beeds[beed].y += f()*sen((n*pi*x)/L)*(ans[n - 1]*sen(wn*t) + bns[n - 1]*cos(wn*t))
-                beeds[beed].velocity += f()*wn*sen((n*pi*x)/L)*(ans[n - 1]*cos(wn*t) - bns[n - 1]*sen(wn*t)) +  gamma*f()*sen((n*pi*x)/L)*(ans[n - 1]*sen(wn*t) + bns[n - 1]*cos(wn*t))
+                beeds[beed].y += sen((n*pi*x)/L)*(f()*(ans[n - 1]*sen(wn*t) + bns[n - 1]*cos(wn*t)) + cn*sen(q*t) + dn*cos(q*t))
+                beeds[beed].velocity += f()*wn*sen((n*pi*x)/L)*(ans[n - 1]*cos(wn*t) - bns[n - 1]*sen(wn*t)) +  gamma*f()*sen((n*pi*x)/L)*(ans[n - 1]*sen(wn*t) + bns[n - 1]*cos(wn*t)) 
+                + sen((n*pi*x)/L)*(cn*q*cos(q*t) - dn*q*sen(q*t))
 
             }else if (casedamping == 3) {
-                 beeds[beed].y += (bns[n - 1] * Math.exp((gamma + wn) * t) + ans[n - 1] * Math.exp((gamma - wn) * t)) * sen(n * pi * x / L)
-                 beeds[beed].velocity += ((gamma + wn) * bns[n - 1] * Math.exp((gamma + wn) * t) + (gamma - wn) * ans[n - 1] * Math.exp((gamma - wn) * t)) * sen(n * pi * x / L)
+                 beeds[beed].y += (bns[n - 1] * Math.exp((gamma + wn) * t) + ans[n - 1] * Math.exp((gamma - wn) * t) + cn*sen(q*t) + dn*cos(q*t)) * sen(n * pi * x / L)
+                 beeds[beed].velocity += ((gamma + wn) * bns[n - 1] * Math.exp((gamma + wn) * t) + (gamma - wn) * ans[n - 1] * Math.exp((gamma - wn) * t) + cn*q*cos(q*t) - dn*q*sen(q*t)) * sen(n * pi * x / L)
             }
        
         }
