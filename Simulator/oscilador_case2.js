@@ -13,8 +13,8 @@ function start() {
     tension = 80
     density = 0.02
     v = (Math.sqrt(tension/density))
-    L = 230
-    beedsnumber = 60//(L/500)*250
+    L = 250
+    beedsnumber = 80//(L/500)*250
     radius = (L/beedsnumber)/2
     modos = 19 //beedsnumber/4.3 
     ans = []
@@ -28,8 +28,8 @@ function start() {
     dot = -1
     gamma = -0
     mousedown = false
-    amp = 3
-    q = 2
+    amp = 15
+    q = 3.4
     //Math.exp(gamma*t) //f()
     c = document.getElementById('canvas').getContext('2d')
     canv = document.getElementById('canvas')
@@ -69,12 +69,17 @@ function start() {
                 break
         }
        
-         if (this.casedamping == 1) {
-                an = -(2*beeds[0].velocity)/(n*pi)
-                bn = -(2*beeds[0].y)/(n*pi)
-        }else if (this.casedamping == 3) {
-                bn = -(this.beeds[0].y)/(n*pi) - (this.beeds[0].velocity)/(n*pi*w) + (this.beeds[0].y*gamma)/(n*pi*w)
-                an = -(this.beeds[0].y)/(n*pi) + (this.beeds[0].velocity)/(n*pi*w) - (this.beeds[0].y*gamma)/(n*pi*w)
+        let denom = n * pi * (((n*pi*v/L)**2 - q**2)**2 + 4 * gamma**2 * q**2)
+
+        let cn = (2 * amp * q**2 * ((n*pi*v/L)**2 - q**2 - 4 * gamma**2)) / denom
+        let dn = (4 * amp * gamma * q * (n*pi*v/L)**2) / denom
+
+         if (casedamping == 1) {
+                an = -q*cn - (2*amp*q)/(n*pi)// -(2*beeds[0].velocity)/(n*pi)
+                bn = -dn //-(2*beeds[0].y)/(n*pi)
+        }else if (casedamping == 3) {
+                bn = -amp*q/(n*pi*w) - dn/2 - (q*cn - gamma*dn)/(2*w)
+                an = amp*q/(n*pi*w) - dn/2 + (q*cn - gamma*dn)/(2*w)//-(this.beeds[0].y)/(n*pi) + (this.beeds[0].velocity)/(n*pi*w) - (this.beeds[0].y*gamma)/(n*pi*w)
         }
 
         for (beed in beeds) {
@@ -124,9 +129,9 @@ function start() {
             //tension += 0.1
             gamma = Number(document.getElementById('damping').value)*-1
             v = (Math.sqrt(tension/density))
-            timer = 0
-            t = 0
-            update()
+            //timer = 0
+            //t = 0
+            //update()
             changetension = false
             changedamping = false
         }
@@ -164,8 +169,8 @@ function start() {
       document.getElementById('par3').innerText = 't: ' + t + ' tension: ' + tension
       
             //if (beed != 0) {
-            this.beeds[beed].y = amp*sen(q*t)
-            this.beeds[beed].velocity = amp*q*cos(q*t)
+            this.beeds[beed].y = amp*sen(q*t)*(1 - x/L)
+            this.beeds[beed].velocity = amp*q*cos(q*t)*(1 - x/L)
             for (n = 1; n <= modos; n++) {
         
             switch (((n*pi*v)/L)**2 - gamma**2 > 0) {

@@ -67,12 +67,12 @@ function start() {
                 break
         }
        
-         if (this.casedamping == 1) {
+         if (casedamping == 1) {
                 an = -(2*beeds[0].velocity)/(n*pi)
                 bn = -(2*beeds[0].y)/(n*pi)
-        }else if (this.casedamping == 3) {
-                bn = -(this.beeds[0].y)/(n*pi) - (this.beeds[0].velocity)/(n*pi*w) + (this.beeds[0].y*gamma)/(n*pi*w)
-                an = -(this.beeds[0].y)/(n*pi) + (this.beeds[0].velocity)/(n*pi*w) - (this.beeds[0].y*gamma)/(n*pi*w)
+        }else if (casedamping == 3) {
+                bn = -(beeds[0].y)/(n*pi) - (beeds[0].velocity)/(n*pi*w) + (beeds[0].y*gamma)/(n*pi*w)
+                an = -(beeds[0].y)/(n*pi) + (beeds[0].velocity)/(n*pi*w) - (beeds[0].y*gamma)/(n*pi*w)
         }
 
         for (beed in beeds) {
