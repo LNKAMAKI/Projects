@@ -75,11 +75,13 @@ function start() {
         let dn = (4 * amp * gamma * q * (n*pi*v/L)**2) / denom
 
          if (casedamping == 1) {
-                an = -q*cn - (2*amp*q)/(n*pi)// -(2*beeds[0].velocity)/(n*pi)
-                bn = -dn //-(2*beeds[0].y)/(n*pi)
+                an = -q*cn  - (2*beeds[0].velocity)/(n*pi) // - (2*amp*q)/(n*pi)
+                bn = -dn -(2*beeds[0].y)/(n*pi)
         }else if (casedamping == 3) {
-                bn = -amp*q/(n*pi*w) - dn/2 - (q*cn - gamma*dn)/(2*w)
-                an = amp*q/(n*pi*w) - dn/2 + (q*cn - gamma*dn)/(2*w)//-(this.beeds[0].y)/(n*pi) + (this.beeds[0].velocity)/(n*pi*w) - (this.beeds[0].y*gamma)/(n*pi*w)
+                bn = - dn/2 - (q*cn - gamma*dn)/(2*w) - (beeds[0].y)/(n*pi) - (beeds[0].velocity)/(n*pi*w) + (beeds[0].y*gamma)/(n*pi*w)
+                // -amp*q/(n*pi*w)
+                an = - dn/2 + (q*cn - gamma*dn)/(2*w) - (beeds[0].y)/(n*pi) + (beeds[0].velocity)/(n*pi*w) - (beeds[0].y*gamma)/(n*pi*w)
+                //amp*q/(n*pi*w)
         }
 
         for (beed in beeds) {
@@ -121,22 +123,6 @@ function start() {
                 doty.push(mousey2)
             }
 
-         if ((mousedown == true && dot != -1)) {
-            if (doty.length == 1) {
-            //console.log('doty',doty.length)
-            if (dot != -1) {
-            }
-            //tension += 0.1
-            gamma = Number(document.getElementById('damping').value)*-1
-            v = (Math.sqrt(tension/density))
-            //timer = 0
-            //t = 0
-            //update()
-            changetension = false
-            changedamping = false
-        }
-        }
-
          if (changetension == true || changedamping == true) {
             //console.log('doty',doty.length)
             if (dot != -1) {
@@ -144,7 +130,6 @@ function start() {
             //tension += 0.1
             gamma = Number(document.getElementById('damping').value)*-1
             v = (Math.sqrt(tension/density))
-            timer = 0
             t = 0
             update()
             changetension = false
@@ -165,12 +150,12 @@ function start() {
         
       // if (beed != dot) { 
       //document.getElementById('par1').innerText = 
-      //document.getElementById('par2').innerText = 'timer: ' + timer
+      document.getElementById('par2').innerText = 'timer: ' + timer
       document.getElementById('par3').innerText = 't: ' + t + ' tension: ' + tension
       
             //if (beed != 0) {
-            this.beeds[beed].y = amp*sen(q*t)*(1 - x/L)
-            this.beeds[beed].velocity = amp*q*cos(q*t)*(1 - x/L)
+            this.beeds[beed].y = amp*sen(q*timer)*(1 - x/L)
+            this.beeds[beed].velocity = amp*q*cos(q*timer)*(1 - x/L)
             for (n = 1; n <= modos; n++) {
         
             switch (((n*pi*v)/L)**2 - gamma**2 > 0) {
@@ -452,7 +437,7 @@ function changeTension() {
 }
 
 function f() {
-    return Math.exp(gamma*timer)
+    return Math.exp(gamma*t)
 }
 
 
