@@ -60,29 +60,30 @@ function start() {
          bns = []
      for (n = 1; n <= modos; n++) {
         casedamping = 1
-        switch (((n*pi*v)/L)**2 - gamma**2 > 0) {
+        kn = n*pi/L // (2*n + 1)*pi/(2*L)
+        switch ((kn*v)**2 - gamma**2 > 0) {
             case true:
-                w = (((n*pi*v)/L)**2 - gamma**2)**(1/2)
+                w = ((kn*v)**2 - gamma**2)**(1/2)
                 casedamping = 1
                 break
             case false:
-                w = (gamma**2 - ((n*pi*v)/L)**2)**(1/2) 
+                w = (gamma**2 - (kn*v)**2)**(1/2) 
                 casedamping = 3
                 break
         }
        
-        let denom = n * pi * (((n*pi*v/L)**2 - q**2)**2 + 4 * gamma**2 * q**2)
+        let denom = n * pi * (((kn*v)**2 - q**2)**2 + 4 * gamma**2 * q**2)
 
-        let cn = (2 * amp * q**2 * ((n*pi*v/L)**2 - q**2 - 4 * gamma**2)) / denom
-        let dn = (4 * amp * gamma * q * (n*pi*v/L)**2) / denom
+        let cn = (2 * amp * q**2 * ((kn*v)**2 - q**2 - 4 * gamma**2)) / denom
+        let dn = (4 * amp * gamma * q * (kn*v)**2) / denom
 
         let phi = q * timer
         let cn2 = cn*cos(phi) - dn*sen(phi)
         let dn2 = cn*sen(phi) + dn*cos(phi)
 
         if (casedamping == 1) {
-            an = -q*cn2 - (2*beeds[0].velocity)/(n*pi)
-            bn = -dn2   - (2*beeds[0].y)/(n*pi)
+            an = -q*cn2 - ((2*beeds[0].velocity)/L)*(1/kn)
+            bn = -dn2 - ((2*beeds[0].y)/L)*(1/kn)
         } else if (casedamping == 3) {
             bn = -dn2/2 - (q*cn2 - gamma*dn2)/(2*w) - (beeds[0].y)/(n*pi) - (beeds[0].velocity)/(n*pi*w) + (beeds[0].y*gamma)/(n*pi*w)
             an = -dn2/2 + (q*cn2 - gamma*dn2)/(2*w) - (beeds[0].y)/(n*pi) + (beeds[0].velocity)/(n*pi*w) - (beeds[0].y*gamma)/(n*pi*w)
