@@ -85,8 +85,8 @@ function start() {
             an = -q*cn2 - ((2*beeds[0].velocity)/L)*(1/kn)
             bn = -dn2 - ((2*beeds[0].y)/L)*(1/kn)
         } else if (casedamping == 3) {
-            bn = -dn2/2 - (q*cn2 - gamma*dn2)/(2*w) - (beeds[0].y)/(n*pi) - (beeds[0].velocity)/(n*pi*w) + (beeds[0].y*gamma)/(n*pi*w)
-            an = -dn2/2 + (q*cn2 - gamma*dn2)/(2*w) - (beeds[0].y)/(n*pi) + (beeds[0].velocity)/(n*pi*w) - (beeds[0].y*gamma)/(n*pi*w)
+            bn = -dn2/2 - (q*cn2 - gamma*dn2)/(2*w) + (1/kn)*(-(this.beeds[0].y)/L - (this.beeds[0].velocity)/(w*L) + (this.beeds[0].y*gamma)/(w*L))
+            an = -dn2/2 + (q*cn2 - gamma*dn2)/(2*w) + (1/kn)*(-(this.beeds[0].y)/L + (this.beeds[0].velocity)/(w*L) - (this.beeds[0].y*gamma)/(w*L))
         }
         /*
          if (casedamping == 1) {
@@ -106,11 +106,11 @@ function start() {
             xf = beeds[beed].xsup // limite superior
             xi = beeds[beed].xinf // limite inferior
             if (casedamping == 1) {
-                an += (2/(L))*velocity*(-(L/(n*pi))*(cos((n*pi*xf)/L) - cos((n*pi*xi)/L)))
-                bn += (2/L)*y*(-(L/(n*pi))*(cos((n*pi*xf)/L) - cos((n*pi*xi)/L)))
+                an += (2/L)*velocity*((-1/kn)*(cos(kn*xf) - cos(kn*xi)))
+                bn += (2/L)*y*((-1/kn)*(cos(kn*xf) - cos(kn*xi)))
             }else if (casedamping == 3) {
-                an += (((1 / L)*y - 1/(w * L)*velocity + (gamma/(w * L)) * y))*(-(L/(n*pi))*(cos((n*pi*xf)/L) - cos((n*pi*xi)/L)))
-                bn += (((1 / L)*y + 1/(w * L)*velocity - (gamma/(L * w)) * y))*(-(L/(n*pi))*(cos((n*pi*xf)/L) - cos((n*pi*xi)/L)))
+                an += (((1 / L)*y - 1/(w * L)*velocity + (gamma/(w * L)) * y))*(-(1/kn)*(cos(kn*xf) - cos(kn*xi)))
+                bn += (((1 / L)*y + 1/(w * L)*velocity - (gamma/(L * w)) * y))*(-(1/kn)*(cos(kn*xf) - cos(kn*xi)))
             }
         }
         if (casedamping == 1 || casedamping == 2) {
@@ -186,32 +186,32 @@ function start() {
             beeds[beed].y = amp*sen(q*timer)*(1 - x/L)
             beeds[beed].velocity = amp*q*cos(q*timer)*(1 - x/L)
             for (n = 1; n <= modos; n++) {
-        
-            switch (((n*pi*v)/L)**2 - gamma**2 > 0) {
+            kn = n*pi/L // (2*n + 1)*pi/(2*L)
+            switch ((kn*v)**2 - gamma**2 > 0) {
             case true:
-                wn = (((n*pi*v)/L)**2 - gamma**2)**(1/2)
+                wn = ((kn*v)**2 - gamma**2)**(1/2)
                 casedamping = 1
                 break
             case false:
-                wn = (gamma**2 - ((n*pi*v)/L)**2)**(1/2) 
+                wn = (gamma**2 - (kn*v)**2)**(1/2) 
                 casedamping = 3
                 break
         }
        
-        let denom = n * pi * (((n*pi*v/L)**2 - q**2)**2 + 4 * gamma**2 * q**2)
+        let denom = n * pi * (((kn*v)**2 - q**2)**2 + 4 * gamma**2 * q**2)
 
-        let cn = (2 * amp * q**2 * ((n*pi*v/L)**2 - q**2 - 4 * gamma**2)) / denom
-        let dn = (4 * amp * gamma * q * (n*pi*v/L)**2) / denom
+        let cn = (2 * amp * q**2 * ((kn*v)**2 - q**2 - 4 * gamma**2)) / denom
+        let dn = (4 * amp * gamma * q * (kn*v)**2) / denom
 
 
             if (casedamping == 1) {
-                beeds[beed].y += sen((n*pi*x)/L)*(f()*(ans[n - 1]*sen(wn*t) + bns[n - 1]*cos(wn*t)) + cn*sen(q*timer) + dn*cos(q*timer))
-                beeds[beed].velocity += f()*wn*sen((n*pi*x)/L)*(ans[n - 1]*cos(wn*t) - bns[n - 1]*sen(wn*t)) +  gamma*f()*sen((n*pi*x)/L)*(ans[n - 1]*sen(wn*t) + bns[n - 1]*cos(wn*t)) 
-                + sen((n*pi*x)/L)*(cn*q*cos(q*timer) - dn*q*sen(q*timer))
+                beeds[beed].y += sen(kn*x)*(f()*(ans[n - 1]*sen(wn*t) + bns[n - 1]*cos(wn*t)) + cn*sen(q*timer) + dn*cos(q*timer))
+                beeds[beed].velocity += f()*wn*sen(kn*x)*(ans[n - 1]*cos(wn*t) - bns[n - 1]*sen(wn*t)) +  gamma*f()*sen(kn*x)*(ans[n - 1]*sen(wn*t) + bns[n - 1]*cos(wn*t)) 
+                + sen(kn*x)*(cn*q*cos(q*timer) - dn*q*sen(q*timer))
 
             }else if (casedamping == 3) {
-                 beeds[beed].y += (bns[n - 1] * Math.exp((gamma + wn) * t) + ans[n - 1] * Math.exp((gamma - wn) * t) + cn*sen(q*timer) + dn*cos(q*timer)) * sen(n * pi * x / L)
-                 beeds[beed].velocity += ((gamma + wn) * bns[n - 1] * Math.exp((gamma + wn) * t) + (gamma - wn) * ans[n - 1] * Math.exp((gamma - wn) * t) + cn*q*cos(q*timer) - dn*q*sen(q*timer)) * sen(n * pi * x / L)
+                 beeds[beed].y += (bns[n - 1] * Math.exp((gamma + wn) * t) + ans[n - 1] * Math.exp((gamma - wn) * t) + cn*sen(q*timer) + dn*cos(q*timer)) * sen(kn*x)
+                 beeds[beed].velocity += ((gamma + wn) * bns[n - 1] * Math.exp((gamma + wn) * t) + (gamma - wn) * ans[n - 1] * Math.exp((gamma - wn) * t) + cn*q*cos(q*timer) - dn*q*sen(q*timer)) * sen(kn*x)
             }
        
         }
