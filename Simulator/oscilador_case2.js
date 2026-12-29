@@ -2,6 +2,8 @@ let nan = 1
 //let timer = 0
 let changetension = false
 let changedamping = false
+let changefrequency = false
+let changeamplitude = false
 let doty = []
 let nowdot = -1
 let still = false
@@ -28,7 +30,7 @@ function start() {
     dot = -1
     gamma = -0
     mousedown = false
-    amp = 10
+    amp = 5
     q = 4
     //Math.exp(gamma*t) //f()
     c = document.getElementById('canvas').getContext('2d')
@@ -136,7 +138,7 @@ function start() {
                 doty.push(mousey2)
             }
 
-         if (changetension == true || changedamping == true) {
+         if (changetension == true || changedamping == true || changefrequency == true || changeamplitude) {
             //console.log('doty',doty.length)
             if (dot != -1) {
             }
@@ -144,9 +146,17 @@ function start() {
             gamma = Number(document.getElementById('damping').value)*-1
             v = (Math.sqrt(tension/density))
             t = 0
+            timer = (q*timer)/(Number(document.getElementById('frequency').value))
+            q = Number(document.getElementById('frequency').value)
+            //amp2*sen(q*timer2) = amp*sen(q*timer)
+            //timer = (Math.asin(amp*sen(q*timer)/Number(document.getElementById('amplitude').value)))/q
+            amp = Number(document.getElementById('amplitude').value)
+            //timer = Math.asin((amp*sen(q*timer))/amp2)
             update()
             changetension = false
             changedamping = false
+            changefrequency = false
+            changeamplitude = false
         }
 
 
@@ -233,7 +243,7 @@ function start() {
             c.fillStyle = 'blue'
         }
         c.fill()
-        c.lineWidth = '0.6'
+        c.lineWidth = '0.3'
         c.strokeStyle = 'black'
         c.stroke()
         c.closePath()
@@ -450,6 +460,17 @@ function changeDamping() {
 function changeTension() {
     changetension = true
     tension = Number(document.getElementById('tension').value)
+}
+
+// quando a frequência muda
+function changeFrequency() {
+    changefrequency = true
+    //q = Number(document.getElementById('frequency').value)
+}
+
+function changeAmplitude() {
+    changeamplitude = true
+    //q = Number(document.getElementById('frequency').value)
 }
 
 function f() {
