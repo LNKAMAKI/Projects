@@ -60,7 +60,7 @@ function start() {
          bns = []
      for (n = 1; n <= modos; n++) {
         casedamping = 1
-        kn = n*pi/L // (2*n + 1)*pi/(2*L)
+        kn = n*pi/L //(2*n + 1)*pi/(2*L)
         switch ((kn*v)**2 - gamma**2 > 0) {
             case true:
                 w = ((kn*v)**2 - gamma**2)**(1/2)
@@ -175,8 +175,8 @@ function start() {
         
       // if (beed != dot) { 
       //document.getElementById('par1').innerText = 
-      document.getElementById('par2').innerText = 'timer: ' + timer
-      document.getElementById('par3').innerText = 't: ' + t + ' tension: ' + tension
+      //document.getElementById('par2').innerText = 'timer: ' + timer
+      //document.getElementById('par3').innerText = 't: ' + t + ' tension: ' + tension
       
          if (beed == 0) {
             beeds[beed].y = amp*sen(q*timer)
