@@ -251,15 +251,26 @@ function start() {
 
     beedpos = beeds[0].y + yinitial
     
+    
+
      c.beginPath()
-        c.lineWidth = '0.9'
+        c.lineWidth = '0.6'
         c.fillStyle = '#B5B6B9'
-        comp = 15
-        alt = 7
-        c.fillRect(xinitial - comp,beedpos + radius,comp + 2,alt)
-        c.strokeRect(xinitial - comp,beedpos + radius, comp + 2,alt)
+        comp = 2
+        alt = 80
+        c.fillRect(xinitial - comp + radius,beedpos + radius,comp + 2,150 - beedpos - radius - 38)
+        c.strokeStyle = 'black'
+        c.strokeRect(xinitial - comp + radius,beedpos + radius,comp + 2,150 - beedpos - radius - 38)
         c.fill()
 
+         c.beginPath()
+            c.strokeStyle = 'black'
+            c.lineWidth = '2'
+            c.arc(xinitial + radius/2,127,16,0,2*Math.PI)
+            c.stroke()
+            c.fill()
+
+    /*
         c.beginPath()
         c.fillStyle = '#B5B6B9'
         comp = 15
@@ -287,6 +298,7 @@ function start() {
         c.fillStyle = 'black' 
         c.fillRect(xinitial - comp - comp2,beedpos - alt,comp2/2,alt2/3)
         c.fill()
+        */
 
         beedpos = yinitial
 
