@@ -10,6 +10,7 @@ let still = false
 ys = []
 dy = 0
 mousey2 = 0
+case_osc = 1
 function start() {
     func2 = 0
     tension = 80
@@ -58,9 +59,10 @@ function start() {
         //document.getElementById('par4').innerText = ''
          ans = []
          bns = []
-     for (n = 0; n <= modos; n++) {
+     for (n = 1; n <= modos; n++) {
         casedamping = 1
-        kn = (2*n + 1)*pi/(2*L)
+        //kn = (2*n + 1)*pi/(2*L)
+        kn = n*pi/L
         switch ((kn*v)**2 - gamma**2 > 0) {
             case true:
                 w = ((kn*v)**2 - gamma**2)**(1/2)
@@ -161,11 +163,17 @@ function start() {
             beeds[beed].velocity = amp*q*cos(q*timer)
          }
             if (beed != 0) {
-            beeds[beed].y = amp*sen(q*timer) //*(1 - x/L)
-            beeds[beed].velocity = amp*q*cos(q*timer) //*(1 - x/L)
+                if (case_osc == 1) {
+                    beeds[beed].y = amp*sen(q*timer)*(1 - x/L)
+                    beeds[beed].velocity = amp*q*cos(q*timer)*(1 - x/L)
+                }else{
+                    beeds[beed].y = amp*sen(q*timer)
+                    beeds[beed].velocity = amp*q*cos(q*timer)
+                }
 
-            for (n = 0; n <= modos; n++) {
-            kn = (2*n + 1)*pi/(2*L)
+            for (n = 1; n <= modos; n++) {
+            //kn = (2*n + 1)*pi/(2*L)
+            kn = n*pi/L
             switch ((kn*v)**2 - gamma**2 > 0) {
             case true:
                 wn = ((kn*v)**2 - gamma**2)**(1/2)
@@ -182,7 +190,7 @@ function start() {
         let cn = (2 * amp * q**2 * ((kn*v)**2 - q**2 - 4 * gamma**2)) / denom
         let dn = (4 * amp * gamma * q * (kn*v)**2) / denom
 
-            nr = n
+            nr = case_osc == 1? n - 1:n
             if (casedamping == 1) {
                 beeds[beed].y += sen(kn*x)*(f()*(ans[nr]*sen(wn*t) + bns[nr]*cos(wn*t)) + cn*sen(q*timer) + dn*cos(q*timer))
                 beeds[beed].velocity += f()*wn*sen(kn*x)*(ans[nr]*cos(wn*t) - bns[nr]*sen(wn*t)) +  gamma*f()*sen(kn*x)*(ans[nr]*sen(wn*t) + bns[nr]*cos(wn*t)) 
