@@ -4,6 +4,7 @@ let changetension = false
 let changedamping = false
 let changefrequency = false
 let changeamplitude = false
+let changecase = false
 let doty = []
 let nowdot = -1
 let still = false
@@ -29,7 +30,7 @@ function start() {
     xinitial = 40 // espaçamento horizontal
     pi = Math.PI
     dot = -1
-    gamma = -0
+    gamma = -0.1
     mousedown = false
     amp = 5
     q = 4
@@ -59,10 +60,13 @@ function start() {
         //document.getElementById('par4').innerText = ''
          ans = []
          bns = []
-     for (n = 1; n <= modos; n++) {
+         startn = case_osc === 1? 1:0
+         beeds[0].y = amp*sen(q*timer)
+         beeds[0].velocity = amp*q*cos(q*timer)
+     for (n = startn; n <= modos; n++) {
         casedamping = 1
         //kn = (2*n + 1)*pi/(2*L)
-        kn = n*pi/L
+        kn = case_osc == 1 ?  n*pi/L : (2*n + 1)*pi/(2*L)
         switch ((kn*v)**2 - gamma**2 > 0) {
             case true:
                 w = ((kn*v)**2 - gamma**2)**(1/2)
@@ -171,9 +175,9 @@ function start() {
                     beeds[beed].velocity = amp*q*cos(q*timer)
                 }
 
-            for (n = 1; n <= modos; n++) {
+            for (n = startn; n <= modos; n++) {
             //kn = (2*n + 1)*pi/(2*L)
-            kn = n*pi/L
+            kn = case_osc == 1 ?  n*pi/L : (2*n + 1)*pi/(2*L)
             switch ((kn*v)**2 - gamma**2 > 0) {
             case true:
                 wn = ((kn*v)**2 - gamma**2)**(1/2)
@@ -218,11 +222,12 @@ function start() {
 },0)
 
    setInterval(() => {
-     if (changedamping == true || changefrequency == true || changetension == true || changeamplitude) {
+     if (changedamping == true || changefrequency == true || changetension == true || changeamplitude == true || changecase == true) {
             //console.log('doty',doty.length)
             if (dot != -1) {
             }
             //tension += 0.1
+            case_osc = Number(document.getElementById('case').value)
             gamma = Number(document.getElementById('damping').value)*-1
             tension = Number(document.getElementById('tension').value)
             v = (Math.sqrt(tension/density))
@@ -238,7 +243,8 @@ function start() {
             changedamping = false
             changefrequency = false
             changeamplitude = false
-        }
+            changecase = false
+     }
 
 },400)
 
@@ -489,6 +495,11 @@ function changeTension() {
 // quando a frequência muda
 function changeFrequency() {
     changefrequency = true
+    //q = Number(document.getElementById('frequency').value)
+}
+
+function changeCase() {
+    changecase = true
     //q = Number(document.getElementById('frequency').value)
 }
 

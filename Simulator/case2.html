@@ -107,14 +107,24 @@
                 font-size: 18px;
             }
 
+            #case {
+                width: 2rem;
+            }
           </style>  
 </head>
 
 <body onload="start()">
-    <script src="oscilador_case2.js"></script>
+    <script src="oscilador_case3.js"></script>
     <div id="sim">
         <canvas id="canvas"></canvas>
         <div id="tab">
+            <div id="parameter">
+                <p class="title">Case</p>
+                <p class="slide">
+                    1<input type="range" name="" id="case" min="1" max="2" step="1" value="1" oninput="changeCase()">2
+                </p>
+            </div>
+
             <div id="parameter">
                 <p class="title">Damping</p>
                 <p class="slide">
@@ -132,7 +142,7 @@
             <div id="parameter">
                 <p class="title">Frequency</p>
                 <p class="slide">
-                    low<input type="range" name="" id="frequency" min="0.5" max="5" step="0.1" value="3" oninput="changeFrequency()">high
+                    low<input type="range" name="" id="frequency" min="0.001" max="5" step="0.1" value="3" oninput="changeFrequency()">high
                 </p>
             </div>
 

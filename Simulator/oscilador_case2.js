@@ -10,7 +10,6 @@ let still = false
 ys = []
 dy = 0
 mousey2 = 0
-case_osc = 1
 function start() {
     func2 = 0
     tension = 80
@@ -61,34 +60,32 @@ function start() {
          bns = []
      for (n = 1; n <= modos; n++) {
         casedamping = 1
-        //kn = (2*n + 1)*pi/(2*L)
-        kn = n*pi/L
-        switch ((kn*v)**2 - gamma**2 > 0) {
+        switch (((n*pi*v)/L)**2 - gamma**2 > 0) {
             case true:
-                w = ((kn*v)**2 - gamma**2)**(1/2)
+                w = (((n*pi*v)/L)**2 - gamma**2)**(1/2)
                 casedamping = 1
                 break
             case false:
-                w = (gamma**2 - (kn*v)**2)**(1/2) 
+                w = (gamma**2 - ((n*pi*v)/L)**2)**(1/2) 
                 casedamping = 3
                 break
         }
        
-        let denom = L * kn * (((kn*v)**2 - q**2)**2 + 4 * gamma**2 * q**2) // n * pi * (((kn*v)**2 - q**2)**2 + 4 * gamma**2 * q**2)
+        let denom = n * pi * (((n*pi*v/L)**2 - q**2)**2 + 4 * gamma**2 * q**2)
 
-        let cn = (2 * amp * q**2 * ((kn*v)**2 - q**2 - 4 * gamma**2)) / denom
-        let dn = (4 * amp * gamma * q * (kn*v)**2) / denom
+        let cn = (2 * amp * q**2 * ((n*pi*v/L)**2 - q**2 - 4 * gamma**2)) / denom
+        let dn = (4 * amp * gamma * q * (n*pi*v/L)**2) / denom
 
         let phi = q * timer
         let cn2 = cn*cos(phi) - dn*sen(phi)
         let dn2 = cn*sen(phi) + dn*cos(phi)
 
         if (casedamping == 1) {
-            an = -q*cn2 - ((2*beeds[0].velocity)/L)*(1/kn)
-            bn = -dn2 - ((2*beeds[0].y)/L)*(1/kn)
+            an = -q*cn2 - (2*beeds[0].velocity)/(n*pi)
+            bn = -dn2   - (2*beeds[0].y)/(n*pi)
         } else if (casedamping == 3) {
-            bn = -dn2/2 - (q*cn2 - gamma*dn2)/(2*w) + (1/kn)*(-(beeds[0].y)/L - (beeds[0].velocity)/(w*L) + (beeds[0].y*gamma)/(w*L))
-            an = -dn2/2 + (q*cn2 - gamma*dn2)/(2*w) + (1/kn)*(-(beeds[0].y)/L + (beeds[0].velocity)/(w*L) - (beeds[0].y*gamma)/(w*L))
+            bn = -dn2/2 - (q*cn2 - gamma*dn2)/(2*w) - (beeds[0].y)/(n*pi) - (beeds[0].velocity)/(n*pi*w) + (beeds[0].y*gamma)/(n*pi*w)
+            an = -dn2/2 + (q*cn2 - gamma*dn2)/(2*w) - (beeds[0].y)/(n*pi) + (beeds[0].velocity)/(n*pi*w) - (beeds[0].y*gamma)/(n*pi*w)
         }
         /*
          if (casedamping == 1) {
@@ -108,11 +105,11 @@ function start() {
             xf = beeds[beed].xsup // limite superior
             xi = beeds[beed].xinf // limite inferior
             if (casedamping == 1) {
-                an += (2/L)*velocity*((-1/kn)*(cos(kn*xf) - cos(kn*xi)))
-                bn += (2/L)*y*((-1/kn)*(cos(kn*xf) - cos(kn*xi)))
+                an += (2/(L))*velocity*(-(L/(n*pi))*(cos((n*pi*xf)/L) - cos((n*pi*xi)/L)))
+                bn += (2/L)*y*(-(L/(n*pi))*(cos((n*pi*xf)/L) - cos((n*pi*xi)/L)))
             }else if (casedamping == 3) {
-                an += (((1 / L)*y - 1/(w * L)*velocity + (gamma/(w * L)) * y))*(-(1/kn)*(cos(kn*xf) - cos(kn*xi)))
-                bn += (((1 / L)*y + 1/(w * L)*velocity - (gamma/(L * w)) * y))*(-(1/kn)*(cos(kn*xf) - cos(kn*xi)))
+                an += (((1 / L)*y - 1/(w * L)*velocity + (gamma/(w * L)) * y))*(-(L/(n*pi))*(cos((n*pi*xf)/L) - cos((n*pi*xi)/L)))
+                bn += (((1 / L)*y + 1/(w * L)*velocity - (gamma/(L * w)) * y))*(-(L/(n*pi))*(cos((n*pi*xf)/L) - cos((n*pi*xi)/L)))
             }
         }
         if (casedamping == 1 || casedamping == 2) {
@@ -141,6 +138,28 @@ function start() {
                 doty.push(mousey2)
             }
 
+         if (changetension == true || changedamping == true || changefrequency == true || changeamplitude) {
+            //console.log('doty',doty.length)
+            if (dot != -1) {
+            }
+            //tension += 0.1
+            gamma = Number(document.getElementById('damping').value)*-1
+            v = (Math.sqrt(tension/density))
+            t = 0
+            timer = (q*timer)/(Number(document.getElementById('frequency').value))
+            q = Number(document.getElementById('frequency').value)
+            //amp2*sen(q*timer2) = amp*sen(q*timer)
+            //timer = (Math.asin(amp*sen(q*timer)/Number(document.getElementById('amplitude').value)))/q
+            amp = Number(document.getElementById('amplitude').value)
+            //timer = Math.asin((amp*sen(q*timer))/amp2)
+            update()
+            changetension = false
+            changedamping = false
+            changefrequency = false
+            changeamplitude = false
+        }
+
+
         //this.document.getElementById('par1').innerText = 'wn: ' + (pi * v)/L 
         //this.document.getElementById('par2').innerText = ' gamma: ' + gamma
         //this.document.getElementById('par3').innerText = ' caso: ' + casedamping
@@ -155,50 +174,43 @@ function start() {
         
       // if (beed != dot) { 
       //document.getElementById('par1').innerText = 
-      //document.getElementById('par2').innerText = 'timer: ' + timer
-      //document.getElementById('par3').innerText = 't: ' + t + ' tension: ' + tension
+      document.getElementById('par2').innerText = 'timer: ' + timer
+      document.getElementById('par3').innerText = 't: ' + t + ' tension: ' + tension
       
          if (beed == 0) {
             beeds[beed].y = amp*sen(q*timer)
             beeds[beed].velocity = amp*q*cos(q*timer)
          }
             if (beed != 0) {
-                if (case_osc == 1) {
-                    beeds[beed].y = amp*sen(q*timer)*(1 - x/L)
-                    beeds[beed].velocity = amp*q*cos(q*timer)*(1 - x/L)
-                }else{
-                    beeds[beed].y = amp*sen(q*timer)
-                    beeds[beed].velocity = amp*q*cos(q*timer)
-                }
-
+            beeds[beed].y = amp*sen(q*timer)*(1 - x/L)
+            beeds[beed].velocity = amp*q*cos(q*timer)*(1 - x/L)
             for (n = 1; n <= modos; n++) {
-            //kn = (2*n + 1)*pi/(2*L)
-            kn = n*pi/L
-            switch ((kn*v)**2 - gamma**2 > 0) {
+        
+            switch (((n*pi*v)/L)**2 - gamma**2 > 0) {
             case true:
-                wn = ((kn*v)**2 - gamma**2)**(1/2)
+                wn = (((n*pi*v)/L)**2 - gamma**2)**(1/2)
                 casedamping = 1
                 break
             case false:
-                wn = (gamma**2 - (kn*v)**2)**(1/2) 
+                wn = (gamma**2 - ((n*pi*v)/L)**2)**(1/2) 
                 casedamping = 3
                 break
         }
        
-        let denom = L * kn * (((kn*v)**2 - q**2)**2 + 4 * gamma**2 * q**2) //n * pi * (((kn*v)**2 - q**2)**2 + 4 * gamma**2 * q**2)
+        let denom = n * pi * (((n*pi*v/L)**2 - q**2)**2 + 4 * gamma**2 * q**2)
 
-        let cn = (2 * amp * q**2 * ((kn*v)**2 - q**2 - 4 * gamma**2)) / denom
-        let dn = (4 * amp * gamma * q * (kn*v)**2) / denom
+        let cn = (2 * amp * q**2 * ((n*pi*v/L)**2 - q**2 - 4 * gamma**2)) / denom
+        let dn = (4 * amp * gamma * q * (n*pi*v/L)**2) / denom
 
-            nr = case_osc == 1? n - 1:n
+
             if (casedamping == 1) {
-                beeds[beed].y += sen(kn*x)*(f()*(ans[nr]*sen(wn*t) + bns[nr]*cos(wn*t)) + cn*sen(q*timer) + dn*cos(q*timer))
-                beeds[beed].velocity += f()*wn*sen(kn*x)*(ans[nr]*cos(wn*t) - bns[nr]*sen(wn*t)) +  gamma*f()*sen(kn*x)*(ans[nr]*sen(wn*t) + bns[nr]*cos(wn*t)) 
-                + sen(kn*x)*(cn*q*cos(q*timer) - dn*q*sen(q*timer))
+                beeds[beed].y += sen((n*pi*x)/L)*(f()*(ans[n - 1]*sen(wn*t) + bns[n - 1]*cos(wn*t)) + cn*sen(q*timer) + dn*cos(q*timer))
+                beeds[beed].velocity += f()*wn*sen((n*pi*x)/L)*(ans[n - 1]*cos(wn*t) - bns[n - 1]*sen(wn*t)) +  gamma*f()*sen((n*pi*x)/L)*(ans[n - 1]*sen(wn*t) + bns[n - 1]*cos(wn*t)) 
+                + sen((n*pi*x)/L)*(cn*q*cos(q*timer) - dn*q*sen(q*timer))
 
             }else if (casedamping == 3) {
-                 beeds[beed].y += (bns[nr] * Math.exp((gamma + wn) * t) + ans[nr] * Math.exp((gamma - wn) * t) + cn*sen(q*timer) + dn*cos(q*timer)) * sen(kn*x)
-                 beeds[beed].velocity += ((gamma + wn) * bns[nr] * Math.exp((gamma + wn) * t) + (gamma - wn) * ans[nr] * Math.exp((gamma - wn) * t) + cn*q*cos(q*timer) - dn*q*sen(q*timer)) * sen(kn*x)
+                 beeds[beed].y += (bns[n - 1] * Math.exp((gamma + wn) * t) + ans[n - 1] * Math.exp((gamma - wn) * t) + cn*sen(q*timer) + dn*cos(q*timer)) * sen(n * pi * x / L)
+                 beeds[beed].velocity += ((gamma + wn) * bns[n - 1] * Math.exp((gamma + wn) * t) + (gamma - wn) * ans[n - 1] * Math.exp((gamma - wn) * t) + cn*q*cos(q*timer) - dn*q*sen(q*timer)) * sen(n * pi * x / L)
             }
        
         }
@@ -217,30 +229,6 @@ function start() {
     drawWave()
 },0)
 
-   setInterval(() => {
-     if (changedamping == true || changefrequency == true || changetension == true || changeamplitude) {
-            //console.log('doty',doty.length)
-            if (dot != -1) {
-            }
-            //tension += 0.1
-            gamma = Number(document.getElementById('damping').value)*-1
-            tension = Number(document.getElementById('tension').value)
-            v = (Math.sqrt(tension/density))
-            t = 0
-            timer = (q*timer)/(Number(document.getElementById('frequency').value))
-            q = Number(document.getElementById('frequency').value)
-            //amp2*sen(q*timer2) = amp*sen(q*timer)
-            //timer = (Math.asin(amp*sen(q*timer)/Number(document.getElementById('amplitude').value)))/q
-            amp = Number(document.getElementById('amplitude').value)
-            //timer = Math.asin((amp*sen(q*timer))/amp2)
-            update()
-            changetension = false
-            changedamping = false
-            changefrequency = false
-            changeamplitude = false
-        }
-
-},400)
 
     // desenhar onda
    function drawWave() {
@@ -477,13 +465,13 @@ window.addEventListener('mouseup', function (event) {
 // quando o atrito muda
 function changeDamping() {
     changedamping = true
-    //gamma = Number(document.getElementById('damping').value)*-1
+    gamma = Number(document.getElementById('damping').value)*-1
 }
 
 // quando a tensão muda
 function changeTension() {
     changetension = true
-    //tension = Number(document.getElementById('tension').value)
+    tension = Number(document.getElementById('tension').value)
 }
 
 // quando a frequência muda
@@ -516,4 +504,3 @@ function sen(number) {
 function cos(number) {
     return Math.cos(number)
 }
-
