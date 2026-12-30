@@ -139,28 +139,6 @@ function start() {
                 doty.push(mousey2)
             }
 
-         if (changetension == true || changedamping == true || changefrequency == true || changeamplitude) {
-            //console.log('doty',doty.length)
-            if (dot != -1) {
-            }
-            //tension += 0.1
-            gamma = Number(document.getElementById('damping').value)*-1
-            v = (Math.sqrt(tension/density))
-            t = 0
-            timer = (q*timer)/(Number(document.getElementById('frequency').value))
-            q = Number(document.getElementById('frequency').value)
-            //amp2*sen(q*timer2) = amp*sen(q*timer)
-            //timer = (Math.asin(amp*sen(q*timer)/Number(document.getElementById('amplitude').value)))/q
-            amp = Number(document.getElementById('amplitude').value)
-            //timer = Math.asin((amp*sen(q*timer))/amp2)
-            update()
-            changetension = false
-            changedamping = false
-            changefrequency = false
-            changeamplitude = false
-        }
-
-
         //this.document.getElementById('par1').innerText = 'wn: ' + (pi * v)/L 
         //this.document.getElementById('par2').innerText = ' gamma: ' + gamma
         //this.document.getElementById('par3').innerText = ' caso: ' + casedamping
@@ -231,6 +209,30 @@ function start() {
     drawWave()
 },0)
 
+   setInterval(() => {
+     if (changedamping == true || changefrequency == true || changetension == true || changeamplitude) {
+            //console.log('doty',doty.length)
+            if (dot != -1) {
+            }
+            //tension += 0.1
+            gamma = Number(document.getElementById('damping').value)*-1
+            tension = Number(document.getElementById('tension').value)
+            v = (Math.sqrt(tension/density))
+            t = 0
+            timer = (q*timer)/(Number(document.getElementById('frequency').value))
+            q = Number(document.getElementById('frequency').value)
+            //amp2*sen(q*timer2) = amp*sen(q*timer)
+            //timer = (Math.asin(amp*sen(q*timer)/Number(document.getElementById('amplitude').value)))/q
+            amp = Number(document.getElementById('amplitude').value)
+            //timer = Math.asin((amp*sen(q*timer))/amp2)
+            update()
+            changetension = false
+            changedamping = false
+            changefrequency = false
+            changeamplitude = false
+        }
+
+},400)
 
     // desenhar onda
    function drawWave() {
@@ -467,13 +469,13 @@ window.addEventListener('mouseup', function (event) {
 // quando o atrito muda
 function changeDamping() {
     changedamping = true
-    gamma = Number(document.getElementById('damping').value)*-1
+    //gamma = Number(document.getElementById('damping').value)*-1
 }
 
 // quando a tensão muda
 function changeTension() {
     changetension = true
-    tension = Number(document.getElementById('tension').value)
+    //tension = Number(document.getElementById('tension').value)
 }
 
 // quando a frequência muda
