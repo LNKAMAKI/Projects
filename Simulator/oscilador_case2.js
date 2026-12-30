@@ -58,9 +58,9 @@ function start() {
         //document.getElementById('par4').innerText = ''
          ans = []
          bns = []
-     for (n = 1; n <= modos; n++) {
+     for (n = 0; n <= modos; n++) {
         casedamping = 1
-        kn = n*pi/L //(2*n + 1)*pi/(2*L)
+        kn = (2*n + 1)*pi/(2*L)
         switch ((kn*v)**2 - gamma**2 > 0) {
             case true:
                 w = ((kn*v)**2 - gamma**2)**(1/2)
@@ -72,7 +72,7 @@ function start() {
                 break
         }
        
-        let denom = n * pi * (((kn*v)**2 - q**2)**2 + 4 * gamma**2 * q**2)
+        let denom = L * kn * (((kn*v)**2 - q**2)**2 + 4 * gamma**2 * q**2) // n * pi * (((kn*v)**2 - q**2)**2 + 4 * gamma**2 * q**2)
 
         let cn = (2 * amp * q**2 * ((kn*v)**2 - q**2 - 4 * gamma**2)) / denom
         let dn = (4 * amp * gamma * q * (kn*v)**2) / denom
@@ -85,8 +85,8 @@ function start() {
             an = -q*cn2 - ((2*beeds[0].velocity)/L)*(1/kn)
             bn = -dn2 - ((2*beeds[0].y)/L)*(1/kn)
         } else if (casedamping == 3) {
-            bn = -dn2/2 - (q*cn2 - gamma*dn2)/(2*w) + (1/kn)*(-(this.beeds[0].y)/L - (this.beeds[0].velocity)/(w*L) + (this.beeds[0].y*gamma)/(w*L))
-            an = -dn2/2 + (q*cn2 - gamma*dn2)/(2*w) + (1/kn)*(-(this.beeds[0].y)/L + (this.beeds[0].velocity)/(w*L) - (this.beeds[0].y*gamma)/(w*L))
+            bn = -dn2/2- (q*cn2 - gamma*dn2)/(2*w) + (1/kn)*(-(beeds[0].y)/L - (beeds[0].velocity)/(w*L) + (beeds[0].y*gamma)/(w*L))
+            an = -dn2/2 + (q*cn2 - gamma*dn2)/(2*w) + (1/kn)*(-(beeds[0].y)/L + (beeds[0].velocity)/(w*L) - (beeds[0].y*gamma)/(w*L))
         }
         /*
          if (casedamping == 1) {
@@ -183,10 +183,11 @@ function start() {
             beeds[beed].velocity = amp*q*cos(q*timer)
          }
             if (beed != 0) {
-            beeds[beed].y = amp*sen(q*timer)*(1 - x/L)
-            beeds[beed].velocity = amp*q*cos(q*timer)*(1 - x/L)
+            beeds[beed].y = amp*sen(q*timer) //*(1 - x/L)
+            beeds[beed].velocity = amp*q*cos(q*timer) //*(1 - x/L)
+
             for (n = 1; n <= modos; n++) {
-            kn = n*pi/L // (2*n + 1)*pi/(2*L)
+            kn = (2*n + 1)*pi/(2*L)
             switch ((kn*v)**2 - gamma**2 > 0) {
             case true:
                 wn = ((kn*v)**2 - gamma**2)**(1/2)
@@ -198,7 +199,7 @@ function start() {
                 break
         }
        
-        let denom = n * pi * (((kn*v)**2 - q**2)**2 + 4 * gamma**2 * q**2)
+        let denom = L * kn * (((kn*v)**2 - q**2)**2 + 4 * gamma**2 * q**2) //n * pi * (((kn*v)**2 - q**2)**2 + 4 * gamma**2 * q**2)
 
         let cn = (2 * amp * q**2 * ((kn*v)**2 - q**2 - 4 * gamma**2)) / denom
         let dn = (4 * amp * gamma * q * (kn*v)**2) / denom
